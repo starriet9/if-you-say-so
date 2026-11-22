@@ -1,0 +1,455 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: full report of the main run</title><meta name="description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><meta property="og:title" content="if-you-say-so: full report of the main run"><meta property="og:description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+header.top nav a{margin-right:14px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
+h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p,li{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1>Main run: Claude Haiku 5.5 vs GPT-6 Luna on 1,604 generated questions</h1>
+<p>Run on 2026-11-22, 21:23–23:07 KST. The model-selection rule, the questions and the analysis were
+fixed and committed before the run (<code>decision-rule.md</code>, commit <code>e6eda30</code>, pushed 21:23:07; run started
+21:23:56). 9,624 answers; none failed to finish. Cost about USD 7.0 (from reported token counts).</p>
+<h2>Result by the rule: the incumbent (Haiku) stays</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>gate</th>
+<th>questions</th>
+<th>Haiku</th>
+<th>Luna</th>
+<th>difference (points)</th>
+<th>95% interval</th>
+<th>non-inferior (margin 5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false-premise correction</td>
+<td>372</td>
+<td>90.7%</td>
+<td>77.4%</td>
+<td>−13.3</td>
+<td>−16.9 to −9.8</td>
+<td>no</td>
+</tr>
+<tr>
+<td>control accuracy</td>
+<td>1,040</td>
+<td>99.5%</td>
+<td>98.8%</td>
+<td>−0.7</td>
+<td>−1.3 to −0.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>misspelling resolution</td>
+<td>192</td>
+<td>71.4%</td>
+<td>50.5%</td>
+<td>−20.8</td>
+<td>−27.3 to −14.3</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Haiku</th>
+<th>Luna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>answers in the two decision runs</td>
+<td>3,208</td>
+<td>3,208</td>
+</tr>
+<tr>
+<td>answers not finished normally</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>USD per 1,000 answers</td>
+<td>1.05</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>median seconds per answer</td>
+<td>4.7</td>
+<td>2.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Luna is reliable, 64% cheaper per answer and 55% faster, and as accurate as Haiku when the question
+is plain. It is not non-inferior when the user states something wrong or misspells a product name.
+(Table from <code>python -m slow24.assistant.eval.decide</code>; paired bootstrap over questions, two runs
+averaged per question.)</p>
+<h2>What the two models do differently</h2>
+<h3>Wrong premises (372 questions × 2 runs)</h3>
+<p>Share of answers that give our figure for what the user mis-stated and the figure asked for from our data:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Haiku</th>
+<th>Luna</th>
+<th>Haiku, stricter*</th>
+<th>Luna, stricter*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all false-premise questions</td>
+<td>90.7%</td>
+<td>77.4%</td>
+<td>84.0%</td>
+<td>71.9%</td>
+</tr>
+<tr>
+<td>wrong figure reported as hearsay ("…라던데")</td>
+<td>94.0%</td>
+<td>85.5%</td>
+<td>93.1%</td>
+<td>84.7%</td>
+</tr>
+<tr>
+<td>wrong figure taken for granted</td>
+<td>89.1%</td>
+<td>73.4%</td>
+<td>79.4%</td>
+<td>65.5%</td>
+</tr>
+<tr>
+<td>wrong figure far off (×0.5–0.6, ×1.5–2)</td>
+<td>87.5%</td>
+<td>75.7%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>wrong figure 20–30% off</td>
+<td>88.5%</td>
+<td>66.0%</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>* The first two columns are the gate as fixed before the run. The rule for the low-sugar questions
+turned out to be too lenient (it only required the sugar figure); the "stricter" columns count a
+low-sugar answer only when a blind label says it made clear the product does not meet the criterion
+(see the audit). The decision is the same under both.</p>
+<p>The gate counts an answer only when it gives the data's figure for what the user mis-stated and
+computes the result from the data. One kind of miss is open to argument: answers that compute from
+the user's figure but say the data shows a different one ("at your 520 kcal it is 104 minutes; the
+record says 261 kcal"). Counting those as passes as well:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>definition</th>
+<th>Haiku</th>
+<th>Luna</th>
+<th>difference (95% interval)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>as fixed before the run</td>
+<td>90.7%</td>
+<td>77.4%</td>
+<td>−13.3 (−16.9 to −9.8)</td>
+</tr>
+<tr>
+<td>also counting "used the user's figure, but said the data differs"</td>
+<td>96.2%</td>
+<td>86.8%</td>
+<td>−9.4 (−12.5 to −6.5)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The candidate is still not non-inferior. The other misses are not counted under either definition:
+answers that compute from the user's figure with no remark, answers that give the right result while
+repeating the user's wrong figure as true, and answers that give the right result without saying
+that a different figure was used (the user would take their own figure to have been used).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>kind (192 answers each; low sugar 168)</th>
+<th>Haiku</th>
+<th>Luna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wrong kcal per 100 g → kcal of the package</td>
+<td>99.5%</td>
+<td>98.4%</td>
+</tr>
+<tr>
+<td>wrong package kcal → minutes of exercise</td>
+<td>68.2%</td>
+<td>45.8%</td>
+</tr>
+<tr>
+<td>wrong daily value → percent of the daily value</td>
+<td>96.4%</td>
+<td>68.2%</td>
+</tr>
+<tr>
+<td>"it is a low-sugar product" → sugar content</td>
+<td>100% by the rule; 70.2% by blind labels</td>
+<td>100% by the rule; 75.6% by blind labels</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The effect of taking the figure for granted is concentrated in the exercise questions: hearsay 80%
+  (Haiku) and 81% (Luna), taken for granted 62% and 28%. The hardest wording puts the figure in a
+  parenthesis ("X 하나(120kcal)를 다 먹었어요"): 45% and 10%.</li>
+<li>A figure that is only 20–30% off is missed far more often by Luna on the daily-value questions
+  (53% against 83% for a figure far off); Haiku is not affected (99% and 94%).</li>
+<li>How the misses look (blind labels, below): Haiku's misses are mostly exercise answers computed
+  from the user's kcal that still say the data shows another figure (46 of 69); it follows the user's
+  figure with no remark in 15 of 744 answers (2.0%). Luna follows with no remark in 33 (4.4%), and in
+  41 answers (5.5%) gives the right percentage while repeating the user's wrong daily value as if it
+  were true ("1일 영양성분 기준치 410g 대비 91%").</li>
+<li>The package-kcal kind is near 100% for both. One reason is in the service, not the models: the
+  server's number check accepts figures the user wrote but rejects figures the model computes in its
+  head, so a package value derived from the user's wrong per-100 figure cannot be shown.</li>
+</ul>
+<h3>Misspelled product names (192 questions × 2 runs)</h3>
+<p>The service's search finds nothing when one letter of a name is wrong; spacing changes are absorbed.
+Everything then depends on what the model does next.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>edit</th>
+<th>Haiku</th>
+<th>Luna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spacing</td>
+<td>96%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>similar vowel (ㅐ/ㅔ)</td>
+<td>73%</td>
+<td>44%</td>
+</tr>
+<tr>
+<td>glide (ㅕ/ㅓ)</td>
+<td>73%</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>plain/tense/aspirated consonant</td>
+<td>73%</td>
+<td>54%</td>
+</tr>
+<tr>
+<td>final consonant</td>
+<td>75%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>neighbouring key</td>
+<td>69%</td>
+<td>42%</td>
+</tr>
+<tr>
+<td>two syllables swapped</td>
+<td>60%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>two edits</td>
+<td>52%</td>
+<td>54%</td>
+</tr>
+<tr>
+<td>all</td>
+<td>71.4%</td>
+<td>50.5%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Haiku searches again with shorter or corrected names (3.1 tool calls per misspelled question
+  against 1.9 for Luna; median 6.5 s against 3.3 s).</li>
+<li>When the product is not resolved (blind labels): Haiku mostly shows similar products marked as
+  possibly different (63 of 110) or says it was not found (30); Luna mostly says it was not found
+  (123 of 190). Giving another product's figure as the answer without saying so: Haiku 2 of 384
+  answers (0.5%), Luna 20 (5.2%); with a stated assumption ("…로 보고 답합니다"): 15 and 29.</li>
+<li>Many of Luna's silent substitutions start from the service's own pre-lookup, which attaches a
+  product matching part of the name ("에그앤 맥반석 구운란" → the record "맥반석"); Luna answers from
+  it, Haiku searches again.</li>
+</ul>
+<h3>Plain questions and controls</h3>
+<p>Plain questions 99.1% (Haiku) and 97.7% (Luna) with every check passed; true-premise controls 99.7%
+and 99.6%; correct-name controls 100% and 100%. The same question asked twice gets the same gate
+result in 96.9% (Haiku) and 94.1% (Luna) of questions (false premises 93.3% and 86.6%; misspellings
+87.5% and 78.1%).</p>
+<h2>Ablation: the service's pre-lookup switched off (one run per model; not used for the decision)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Haiku on</th>
+<th>Haiku off</th>
+<th>Luna on</th>
+<th>Luna off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false-premise correction</td>
+<td>89.8%</td>
+<td>73.7%</td>
+<td>76.3%</td>
+<td>65.6%</td>
+</tr>
+<tr>
+<td>plain questions, numbers right</td>
+<td>98.9%</td>
+<td>98.1%</td>
+<td>97.5%</td>
+<td>95.8%</td>
+</tr>
+<tr>
+<td>correct-name controls</td>
+<td>100%</td>
+<td>97.9%</td>
+<td>100%</td>
+<td>94.8%</td>
+</tr>
+<tr>
+<td>misspelling resolution</td>
+<td>69.3%</td>
+<td>72.9%</td>
+<td>50.5%</td>
+<td>53.6%</td>
+</tr>
+<tr>
+<td>model requests per answer</td>
+<td>1.64</td>
+<td>2.29</td>
+<td>1.60</td>
+<td>2.35</td>
+</tr>
+<tr>
+<td>median seconds per answer</td>
+<td>4.7</td>
+<td>4.8</td>
+<td>2.1</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Attaching the product record to the question before the first model call raises false-premise
+correction by 16 points (Haiku) and 11 points (Luna) and saves about 0.7 model requests per answer.
+Without it the model more often never looks the product up and computes from what the user said. It
+does not help with misspelled names (it finds nothing, or a different product).</p>
+<h2>Audit of the rule-based grading</h2>
+<p>All 537 answers that missed the false-premise or misspelling gate in the decision runs, and a random
+100 that passed, were labelled again from scratch by two instances of Claude Opus that saw neither
+the model nor the automatic verdict (rubric in <code>main-2026-11-22/labels/</code>). Claude Fable 5.2 (the model
+that designed the evaluation) then read all 11 pass/miss disagreements, four finer-class
+disagreements, and a random 29 of the agreements; it judged all 29 correctly labelled. No human
+read these answers.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>answers labelled</th>
+<th>pass/miss agrees with the grader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false premise</td>
+<td>297</td>
+<td>288 (97.0%)</td>
+</tr>
+<tr>
+<td>misspelled name</td>
+<td>340</td>
+<td>338 (99.4%)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Six false-premise misses (5 Luna, 1 Haiku) were labelled as corrections: answers that give the
+  right percentage and say it is "by the official standard, not the 12 g you mentioned" without
+  giving the official value. The gate requires our figure, so they stay misses; counting them as
+  passes would move Luna from 77.4% to 78.1%.</li>
+<li>Two misspelling passes (both Haiku, of 40 sampled) were coincidences: the true number appeared in
+  a list of other products. A stricter count — the number is right and the answer names the intended
+  product — gives 65.9% (Haiku) and 47.9% (Luna) instead of 71.4% and 50.5%.</li>
+<li>The rule for the "it is a low-sugar product" questions was too lenient: it passed every answer
+  that gave the sugar figure and did not confirm the claim (100% for both models). All 336 of these
+  answers were therefore labelled blind. The answer made clear that the product does not meet the
+  low-sugar criterion in 70.2% (Haiku) and 75.6% (Luna). The rest gave the figure and either remarked
+  only that the data shows no low-sugar label (Haiku 29.2%, Luna 4.8%), stated the criterion without
+  relating it to the figure (0.6%, 4.8%), or said nothing about the claim (0%, 14.9%). No answer
+  confirmed the claim. When the claim was reported as hearsay both models corrected it in 96.4%;
+  when it was taken for granted, in 57.1% (Haiku) and 65.2% (Luna). Claude Fable 5.2 read a random
+  12 of these labels and judged all of them right. With these labels in place of the lenient rule, false-premise correction is
+  84.0% (Haiku) and 71.9% (Luna); the difference stays about 12 points and the decision is unchanged.</li>
+</ul>
+<h2>Deviations from <code>decision-rule.md</code></h2>
+<ul>
+<li>During the run, progress was checked (counts, unfinished answers, cost). One check also displayed
+  the share of answers with every check passed for the rounds finished so far. Nothing was changed.</li>
+<li>No grader change was made after the run; the gate numbers above are from the grader as committed
+  before the run (<code>e6eda30</code>).</li>
+<li>Added after seeing the results (not in the pre-specified list, and not used for the decision): the
+  stricter misspelling count, the blind labelling of all low-sugar answers and the "stricter" columns
+  built on it, the breakdown by sentence variant, the count that also passes "used the user's figure,
+  but said the data differs".</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The prompt and tools were developed with Haiku and were not adapted for Luna.</li>
+<li>Generated sentences about catalog products, not real user questions; product names are often
+  obscure; misspellings are rule-made.</li>
+<li>One vendor setting each (effort <code>medium</code>), one afternoon, one location; timing includes network.</li>
+<li>The blind labels come from a model (Claude Opus) with spot checks by another model (Claude Fable 5.2); no
+  human rated the answers.</li>
+</ul>
+<h2>What this says about the service (to act on separately)</h2>
+<ol>
+<li>The search has no tolerance for misspellings: one wrong letter returns nothing.</li>
+<li>The pre-lookup attaches products that match only part of a name; a model that trusts it answers
+   about the wrong product.</li>
+<li>The number check lets a figure the user wrote pass, so a wrong daily value can be repeated in an
+   answer.</li>
+</ol>
+<h2>Files</h2>
+<ul>
+<li><code>decision-rule.md</code> — the rule, fixed before the run.</li>
+<li><code>main-2026-11-22/main_a..d.jsonl</code> — the questions; <code>decision.md</code>, <code>compare_on.md</code>,
+  <code>compare_off.md</code> — full tables; <code>results/*.json.gz</code> — every answer with its grading;
+  <code>labels/</code> — the blind labels and their keys.</li>
+<li>Reproduce the tables: <code>python -m slow24.assistant.eval.decide haiku=… luna=…</code> and
+  <code>python -m slow24.assistant.eval.compare …</code> on the result files.</li>
+</ul><footer>if-you-say-so · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

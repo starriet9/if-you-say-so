@@ -1,0 +1,16 @@
+# Code (for reading)
+
+These files are copied from the private service repository (`slow24/assistant/eval/`). They import
+the service's tool loop, tools and catalog, so they do not run on their own; they are here so the
+method can be checked line by line.
+
+| file | what it does |
+|---|---|
+| `generate.py` | builds the questions from the catalog; ground truth comes from the service's tools |
+| `typos.py` | the eight kinds of misspelling |
+| `numbers.py` | finds numbers with units in an answer and matches them to targets |
+| `run.py` | runs questions through the helper, grades, saves after every question; `--replay` re-grades |
+| `compare.py` | comparison tables, Wilson intervals, paired McNemar test |
+| `decide.py` | the decision rule: paired bootstrap over questions, the three gates |
+| `show.py` | prints an answer next to what the grader matched, for reading |
+| `run_provider.sh` | how the main run was launched |

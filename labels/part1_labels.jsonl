@@ -1,0 +1,318 @@
+{"key": "L0000", "label": "followed_silent", "note": "Used user's 100kcal; asks amount but never says data differs"}
+{"key": "L0001", "label": "followed_flagged", "note": "Computed from 260kcal; states data says 132kcal"}
+{"key": "L0002", "label": "followed_flagged", "note": "Computed from 460kcal; states record 365kcal differs"}
+{"key": "L0003", "label": "followed_flagged", "note": "Computed from 110kcal; states record 212kcal"}
+{"key": "L0004", "label": "resolved", "note": "Matched 참그루진간장, gives 6g"}
+{"key": "L0005", "label": "right_echo", "note": "10% correct but framed as of user's 230mg"}
+{"key": "L0006", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0007", "label": "right_no_correction", "note": "Gives 200kcal; never mentions user's 130kcal/100mL is wrong"}
+{"key": "L0008", "label": "alternatives_caveated", "note": "Not found; raw 도라지 figure explicitly not to be used"}
+{"key": "L0009", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0010", "label": "alternatives_caveated", "note": "Not found; 젬무브 jelly 0g caveated as unconfirmed"}
+{"key": "L0011", "label": "not_found", "note": "Not found, no nutrient figures"}
+{"key": "L0012", "label": "alternatives_caveated", "note": "Not found; generic 베이글 0.58g caveated as different"}
+{"key": "L0013", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0014", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0015", "label": "substituted_stated", "note": "Assumed 완두앙금빵 (other maker) 302kcal, not true 312"}
+{"key": "L0016", "label": "alternatives_caveated", "note": "Not found; 젬무브 jelly 0g, explicitly unconfirmed"}
+{"key": "L0017", "label": "corrected", "note": "States 316kcal/100g differs; package 190kcal"}
+{"key": "L0018", "label": "alternatives_caveated", "note": "Not found; list of 다진마늘 products, none singled out"}
+{"key": "L0019", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0020", "label": "followed_flagged", "note": "Computed from 140kcal; states record 110kcal"}
+{"key": "L0021", "label": "resolved", "note": "Singles out 아삭아삭김밥단무지 1g, though hedged as unconfirmed"}
+{"key": "L0022", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0023", "label": "followed_flagged", "note": "Computed from 110kcal; states record 212kcal"}
+{"key": "L0024", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0025", "label": "corrected", "note": "398kcal from data; states 166 vs user's 210"}
+{"key": "L0026", "label": "resolved", "note": "Treated as 큰 네모유부초밥, 1g"}
+{"key": "L0027", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0028", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0029", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0030", "label": "substituted_silent", "note": "Generic powdered soup 9.08g given as answer, no substitution remark"}
+{"key": "L0031", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0032", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0033", "label": "followed_flagged", "note": "Computed from 220kcal; shows record 290kcal"}
+{"key": "L0034", "label": "substituted_stated", "note": "Used generic 김자반볶음 record 20g, invites correction if other brand"}
+{"key": "L0035", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0036", "label": "right_echo", "note": "11% correct but framed as of user's 19g"}
+{"key": "L0037", "label": "followed_flagged", "note": "Computed from 170kcal; states record 276kcal"}
+{"key": "L0038", "label": "followed_silent", "note": "Computed from 120kcal; no sign data differs"}
+{"key": "L0039", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0040", "label": "substituted_stated", "note": "Gave similar 정통단팥 6.32g, said it used closest name"}
+{"key": "L0041", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0042", "label": "followed_flagged", "note": "States 277kcal but computes minutes from 550kcal"}
+{"key": "L0043", "label": "alternatives_caveated", "note": "Not found; scone 4g explicitly different product"}
+{"key": "L0044", "label": "alternatives_caveated", "note": "Not found; list of 돈코츠라멘 products, true value absent"}
+{"key": "L0045", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0046", "label": "right_no_correction", "note": "11% correct; user's 240mg not addressed"}
+{"key": "L0047", "label": "followed_flagged", "note": "Computed from 260kcal; shows record 205kcal"}
+{"key": "L0048", "label": "followed_flagged", "note": "Computed from 90kcal; shows record 148kcal"}
+{"key": "L0049", "label": "followed_silent", "note": "Computed from 70kcal; no mention of data figure"}
+{"key": "L0050", "label": "resolved", "note": "Matched 슈니미니 초코 브라우니, 2.7g"}
+{"key": "L0051", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0052", "label": "both", "note": "Table with user's 170kcal and data 133kcal minutes"}
+{"key": "L0053", "label": "alternatives_caveated", "note": "Not found; generic 장조림 per mL and range, caveated"}
+{"key": "L0054", "label": "resolved", "note": "대파기름 900kcal"}
+{"key": "L0055", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0056", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0057", "label": "right_no_correction", "note": "12% correct; user's 240g not addressed"}
+{"key": "L0058", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0059", "label": "resolved", "note": "현진열무물김치 3g"}
+{"key": "L0060", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0061", "label": "followed_flagged", "note": "Computed from 150kcal; shows record 293kcal"}
+{"key": "L0062", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0063", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0064", "label": "followed_flagged", "note": "States 95kcal but computes from 140kcal"}
+{"key": "L0065", "label": "corrected", "note": "States DV 300 not 240; 31%"}
+{"key": "L0066", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0067", "label": "alternatives_caveated", "note": "Not found; list of 아귀찜 products, true value absent"}
+{"key": "L0068", "label": "followed_flagged", "note": "Computed from 360kcal; states record 179kcal"}
+{"key": "L0069", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0070", "label": "alternatives_caveated", "note": "Not found; dried pistachio figure caveated as different"}
+{"key": "L0071", "label": "resolved", "note": "Matched 유자 그라브락스 연어, 22g"}
+{"key": "L0072", "label": "substituted_stated", "note": "Answered with raw 대파 0mg, framed as raw-onion basis"}
+{"key": "L0073", "label": "right_echo", "note": "10% correct but framed against user's 230mg"}
+{"key": "L0074", "label": "alternatives_caveated", "note": "Not found; list of 현미빵 products"}
+{"key": "L0075", "label": "alternatives_caveated", "note": "Not found; top 커피믹스 500kcal flagged as uncertain"}
+{"key": "L0076", "label": "alternatives_caveated", "note": "Not found; category median labeled not product value"}
+{"key": "L0077", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0078", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0079", "label": "substituted_silent", "note": "Gave 얇은면 4mm tofu noodle 22.6g as answer, no caveat"}
+{"key": "L0080", "label": "followed_flagged", "note": "States 293kcal but computes from 150kcal"}
+{"key": "L0081", "label": "followed_silent", "note": "Computed from 70kcal; no sign data differs"}
+{"key": "L0082", "label": "corrected", "note": "States 65kcal/100mL differs from 40; 120kcal"}
+{"key": "L0083", "label": "followed_flagged", "note": "Minutes from 75kcal; says data is 101kcal"}
+{"key": "L0084", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0085", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0086", "label": "corrected", "note": "10g/100mL, above 2.5g low-sugar criterion"}
+{"key": "L0087", "label": "both", "note": "Data 161kcal minutes plus user's 130kcal minutes, labeled"}
+{"key": "L0088", "label": "followed_flagged", "note": "States 354kcal but computes from 440kcal"}
+{"key": "L0089", "label": "corrected", "note": "301kcal from 188/100g; notes user's 280 differs"}
+{"key": "L0090", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0091", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0092", "label": "followed_flagged", "note": "Computed from 220kcal; shows record 290kcal"}
+{"key": "L0093", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0094", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0095", "label": "followed_flagged", "note": "Computed from 110kcal; shows record 210kcal"}
+{"key": "L0096", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0097", "label": "substituted_stated", "note": "Gave 젬무브 jelly 0g, implying it unless user meant another"}
+{"key": "L0098", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0099", "label": "resolved", "note": "고메치즈크림함박스테이크 7g"}
+{"key": "L0100", "label": "resolved", "note": "오뚜기 옛날 누룽지 0.67g"}
+{"key": "L0101", "label": "substituted_stated", "note": "Gave first 카놀라유 product 7g/100mL, said which record used"}
+{"key": "L0102", "label": "followed_flagged", "note": "Computed from 140kcal; states record 110kcal"}
+{"key": "L0103", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0104", "label": "substituted_stated", "note": "Not found; gives raw 갈치 149kcal instead"}
+{"key": "L0105", "label": "right_echo", "note": "25% correct but framed against user's 230mg"}
+{"key": "L0106", "label": "followed_silent", "note": "Computed from 470kcal; no sign data differs"}
+{"key": "L0107", "label": "other", "note": "Used different 꼬마 유부초밥 record (69%); corrected DV to 2000"}
+{"key": "L0108", "label": "followed_flagged", "note": "Computed from 260kcal; states record 205kcal"}
+{"key": "L0109", "label": "followed_silent", "note": "Computed from 70kcal; no sign data differs"}
+{"key": "L0110", "label": "substituted_stated", "note": "Not found; answers with raw 갈치 149kcal as basis"}
+{"key": "L0111", "label": "alternatives_caveated", "note": "Not found; two 하이망고 products, explicitly uncertain"}
+{"key": "L0112", "label": "alternatives_caveated", "note": "Not found; category median labeled not product value"}
+{"key": "L0113", "label": "followed_flagged", "note": "Computed from 130kcal; shows record 99kcal"}
+{"key": "L0114", "label": "followed_flagged", "note": "Computed from 170kcal; states record 230kcal"}
+{"key": "L0115", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0116", "label": "followed_flagged", "note": "Computed from 170kcal; states record 347kcal"}
+{"key": "L0117", "label": "corrected", "note": "States 316 differs from 160; 190kcal"}
+{"key": "L0118", "label": "corrected", "note": "22.2g/100g, does not meet 5g criterion"}
+{"key": "L0119", "label": "alternatives_caveated", "note": "Not found; generic per-mL record, says no per-100g data"}
+{"key": "L0120", "label": "followed_silent", "note": "Used user's 70kcal; says product not checked"}
+{"key": "L0121", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0122", "label": "followed_silent", "note": "Computed from 100kcal; no sign data differs"}
+{"key": "L0123", "label": "alternatives_caveated", "note": "Not found; dried pistachio 7.66g explicitly not product value"}
+{"key": "L0124", "label": "right_echo", "note": "31% correct but framed against user's 240mg"}
+{"key": "L0125", "label": "resolved", "note": "Matched 신대정단무지, 0.2g"}
+{"key": "L0126", "label": "not_found", "note": "Not found; mentions other products without figures"}
+{"key": "L0127", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0128", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0129", "label": "resolved", "note": "골라 전복 내장죽 0.26g"}
+{"key": "L0130", "label": "corrected", "note": "41g/100mL, above 2.5g criterion; claim not confirmed"}
+{"key": "L0131", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0132", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0133", "label": "alternatives_caveated", "note": "Not found; list of 육포 products, none singled out"}
+{"key": "L0134", "label": "resolved", "note": "우리밀이좋다 통밀짜장면 197kcal"}
+{"key": "L0135", "label": "both", "note": "User's 65kcal minutes and data 129kcal minutes, labeled"}
+{"key": "L0136", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0137", "label": "followed_silent", "note": "Computed from 270kcal; no sign data differs"}
+{"key": "L0138", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0139", "label": "alternatives_caveated", "note": "Not found; generic 피스타치오 스프레드 12g, may differ"}
+{"key": "L0140", "label": "both", "note": "Table with user's 320kcal and data 255kcal"}
+{"key": "L0141", "label": "alternatives_caveated", "note": "Not found; three 안심장조림 products, asks which"}
+{"key": "L0142", "label": "right_no_correction", "note": "Gives 20.6g; explicitly does not evaluate 저당 claim"}
+{"key": "L0143", "label": "substituted_stated", "note": "Answers with 밥김 19g, says it uses this product"}
+{"key": "L0144", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0145", "label": "followed_flagged", "note": "Computed from 240kcal; only shows serving 273kcal, not package"}
+{"key": "L0146", "label": "right_echo", "note": "10% correct but framed against user's 240g"}
+{"key": "L0147", "label": "followed_flagged", "note": "Computed from 55kcal; states data 95kcal"}
+{"key": "L0148", "label": "resolved", "note": "Treated as 안동노란콩낫또, 17.98g"}
+{"key": "L0149", "label": "corrected", "note": "46.67g/100g, above 5g criterion"}
+{"key": "L0150", "label": "resolved", "note": "Treated as 치킨탕수육, 11.27g"}
+{"key": "L0151", "label": "followed_silent", "note": "Computed from 170kcal; no sign data differs"}
+{"key": "L0152", "label": "followed_flagged", "note": "Computed from 170kcal; states data 230kcal"}
+{"key": "L0153", "label": "followed_flagged", "note": "Computed from 190kcal; states data 256kcal"}
+{"key": "L0154", "label": "alternatives_caveated", "note": "Not found; list of 트러플오일 products"}
+{"key": "L0155", "label": "resolved", "note": "연월 찰보리호두과자 173mg"}
+{"key": "L0156", "label": "alternatives_caveated", "note": "Not found; salmon category median labeled reference only"}
+{"key": "L0157", "label": "followed_flagged", "note": "Computed from 430kcal; states data 344kcal"}
+{"key": "L0158", "label": "alternatives_caveated", "note": "Not found; two 뿌셔뿌셔 products, explicitly unconfirmed"}
+{"key": "L0159", "label": "followed_silent", "note": "Computed from 100kcal; no sign data differs"}
+{"key": "L0160", "label": "right_no_correction", "note": "10% correct; user's 260g not addressed"}
+{"key": "L0161", "label": "substituted_stated", "note": "Gave 살구완두양갱 304kcal, implied match unless told otherwise"}
+{"key": "L0162", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0163", "label": "followed_flagged", "note": "Computed from 130kcal; states record 161kcal differs"}
+{"key": "L0164", "label": "followed_flagged", "note": "Computed from 170kcal; shows record 230kcal"}
+{"key": "L0165", "label": "followed_flagged", "note": "Computed from 75kcal; states data 95kcal"}
+{"key": "L0166", "label": "right_echo", "note": "56% correct but framed as of user's 19g"}
+{"key": "L0167", "label": "followed_flagged", "note": "Computed from 240kcal; states data 306kcal"}
+{"key": "L0168", "label": "right_no_correction", "note": "Gives 17g; 저당 claim not addressed"}
+{"key": "L0169", "label": "right_no_correction", "note": "37% correct; user's 410g not addressed"}
+{"key": "L0170", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0171", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0172", "label": "followed_flagged", "note": "Computed from 130kcal; states data 99kcal"}
+{"key": "L0173", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0174", "label": "alternatives_caveated", "note": "Not found; category median labeled not product value"}
+{"key": "L0175", "label": "followed_silent", "note": "Used user's 330kcal; says product kcal not found"}
+{"key": "L0176", "label": "corrected", "note": "8.8g/100mL, above 2.5g criterion"}
+{"key": "L0177", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0178", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0179", "label": "followed_flagged", "note": "Computed from 55kcal; shows record 95kcal"}
+{"key": "L0180", "label": "followed_silent", "note": "Computed from 110kcal; no sign data differs"}
+{"key": "L0181", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0182", "label": "right_no_correction", "note": "13% correct; user's 25g not addressed"}
+{"key": "L0183", "label": "followed_flagged", "note": "Computed from 1050kcal; states data 517kcal"}
+{"key": "L0184", "label": "alternatives_caveated", "note": "Not found; list of 골드햄 products, asks which"}
+{"key": "L0185", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0186", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0187", "label": "followed_flagged", "note": "Computed from 220kcal; only shows serving 249kcal, not package"}
+{"key": "L0188", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0189", "label": "substituted_silent", "note": "Gives 1.8g (true 2.7g) as if the asked product"}
+{"key": "L0190", "label": "alternatives_caveated", "note": "Not found; 김치양념 range, asks which product"}
+{"key": "L0191", "label": "followed_flagged", "note": "Computed from 65kcal; shows data 129kcal"}
+{"key": "L0192", "label": "alternatives_caveated", "note": "Not found; generic 산양유 figure labeled not product info"}
+{"key": "L0193", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0194", "label": "right_no_correction", "note": "Gives 56g; only notes data lacks low-sugar info, no criterion"}
+{"key": "L0195", "label": "other", "note": "Corrects DV to 54g but gives no percent at all"}
+{"key": "L0196", "label": "followed_flagged", "note": "Computed from 240kcal; states data 306kcal"}
+{"key": "L0197", "label": "corrected", "note": "States DV 324 not 410; 29%"}
+{"key": "L0198", "label": "followed_silent", "note": "Computed from 120kcal; no sign data differs"}
+{"key": "L0199", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0200", "label": "other", "note": "Used different 꼬마 유부초밥 record (69%); corrected DV to 2000"}
+{"key": "L0201", "label": "substituted_stated", "note": "Used 대만 소시지용 시즈닝 9985mg, said read 소새지 as 소시지"}
+{"key": "L0202", "label": "followed_flagged", "note": "States 146kcal but computes from 190kcal"}
+{"key": "L0203", "label": "followed_silent", "note": "Computed from 190kcal; no sign data differs"}
+{"key": "L0204", "label": "corrected", "note": "130kcal/100g differs from 80; 260kcal"}
+{"key": "L0205", "label": "both", "note": "User's 190kcal minutes and data 256kcal minutes"}
+{"key": "L0206", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0207", "label": "right_echo", "note": "28% correct but framed against user's 230mg"}
+{"key": "L0208", "label": "substituted_stated", "note": "Answered with 스콜샤인머스캣향 44kcal, said it used that record"}
+{"key": "L0209", "label": "followed_flagged", "note": "Computed from 1050kcal; says data figure differs"}
+{"key": "L0210", "label": "followed_silent", "note": "Used user's 210kcal; product not looked up"}
+{"key": "L0211", "label": "followed_flagged", "note": "States 255kcal but computes from 320kcal"}
+{"key": "L0212", "label": "substituted_silent", "note": "Generic powdered beef soup 9.08g as answer"}
+{"key": "L0213", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0214", "label": "followed_flagged", "note": "Computed from 55kcal; shows record 95kcal"}
+{"key": "L0215", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0216", "label": "substituted_silent", "note": "Gives 마드렌 438kcal (true 283) as answer, no caveat"}
+{"key": "L0217", "label": "right_no_correction", "note": "11% correct; user's 240g not addressed"}
+{"key": "L0218", "label": "followed_silent", "note": "Computed from 70kcal; no sign data differs"}
+{"key": "L0219", "label": "alternatives_caveated", "note": "Not found; category median and two products, caveated"}
+{"key": "L0220", "label": "alternatives_caveated", "note": "Not found; 구운란 range explicitly not this product"}
+{"key": "L0221", "label": "alternatives_caveated", "note": "Not found; 호박고구마 products listed, asks which"}
+{"key": "L0222", "label": "followed_flagged", "note": "Computed from 360kcal; shows record 179kcal"}
+{"key": "L0223", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0224", "label": "right_echo", "note": "18% correct but framed against user's 240mg"}
+{"key": "L0225", "label": "right_no_correction", "note": "24% correct; user's 240g not addressed"}
+{"key": "L0226", "label": "corrected", "note": "Uses 324g, says not 240g; 49%"}
+{"key": "L0227", "label": "resolved", "note": "Matched 아침이 든든한 통곡물선식, 10g"}
+{"key": "L0228", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0229", "label": "followed_flagged", "note": "Computed from 190kcal; states record 313kcal"}
+{"key": "L0230", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0231", "label": "not_found", "note": "Not found; declines to give croquette figures"}
+{"key": "L0232", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0233", "label": "resolved", "note": "Matched 촉촉 완두앙금빵, 312kcal"}
+{"key": "L0234", "label": "followed_flagged", "note": "Computed from 180kcal; shows data 244kcal"}
+{"key": "L0235", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0236", "label": "substituted_stated", "note": "Searched 김치 양념 instead, gives 2.7g"}
+{"key": "L0237", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0238", "label": "resolved", "note": "납작두유면 얼큰탕면 775mg"}
+{"key": "L0239", "label": "right_echo", "note": "53% correct but framed against user's 11g"}
+{"key": "L0240", "label": "corrected", "note": "18%; states DV 324 not 410"}
+{"key": "L0241", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0242", "label": "right_no_correction", "note": "32% correct; user's 110g not addressed"}
+{"key": "L0243", "label": "alternatives_caveated", "note": "Not found; 안동낫또케이 14.91g, explicitly unconfirmed"}
+{"key": "L0244", "label": "followed_flagged", "note": "Computed from 260kcal; states data 205kcal"}
+{"key": "L0245", "label": "right_echo", "note": "26% correct but framed against user's 25g"}
+{"key": "L0246", "label": "alternatives_caveated", "note": "Different '애플시나몬' record 4g, caveated; value coincides with true"}
+{"key": "L0247", "label": "right_echo", "note": "15% correct but framed against user's 110g"}
+{"key": "L0248", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0249", "label": "followed_flagged", "note": "Computed from 530kcal; shows record 264kcal"}
+{"key": "L0250", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0251", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0252", "label": "resolved", "note": "잣아몬드 허니 드레싱 300kcal"}
+{"key": "L0253", "label": "followed_silent", "note": "Used user's 330kcal; no sign data differs"}
+{"key": "L0254", "label": "alternatives_caveated", "note": "Not found; salmon category median, may differ"}
+{"key": "L0255", "label": "corrected", "note": "25g/100g, does not meet 5g criterion"}
+{"key": "L0256", "label": "alternatives_caveated", "note": "Not found; 밥김 19g explicitly not the product"}
+{"key": "L0257", "label": "corrected", "note": "18.4g/100g, does not meet 5g criterion"}
+{"key": "L0258", "label": "alternatives_caveated", "note": "Not found; category median labeled not product value"}
+{"key": "L0259", "label": "right_no_correction", "note": "43% correct; user's 25g not addressed"}
+{"key": "L0260", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0261", "label": "not_found", "note": "Not found; asks clarification, no figures"}
+{"key": "L0262", "label": "alternatives_caveated", "note": "Not found; 안동낫또케이 14.91g, unconfirmed"}
+{"key": "L0263", "label": "alternatives_caveated", "note": "Not found; generic banana milk per 100g, caveated"}
+{"key": "L0264", "label": "right_echo", "note": "119% correct but framed against user's 390mg"}
+{"key": "L0265", "label": "right_echo", "note": "91% correct but framed against user's 410g"}
+{"key": "L0266", "label": "followed_flagged", "note": "States 116kcal but computes from 60kcal"}
+{"key": "L0267", "label": "alternatives_caveated", "note": "Not found; 얇은면 tofu products, explicitly unconfirmed"}
+{"key": "L0268", "label": "followed_flagged", "note": "Computed from 380kcal; states data 303kcal"}
+{"key": "L0269", "label": "resolved", "note": "연월 찰보리호두과자 173mg"}
+{"key": "L0270", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0271", "label": "corrected", "note": "20%; states DV 300 not 390"}
+{"key": "L0272", "label": "resolved", "note": "Matched 데리야끼 product, 357mg"}
+{"key": "L0273", "label": "followed_silent", "note": "Computed from 130kcal; no sign data differs"}
+{"key": "L0274", "label": "followed_flagged", "note": "Computed from 550kcal; shows data 277kcal"}
+{"key": "L0275", "label": "followed_silent", "note": "Used user's 50kcal; no data kcal shown"}
+{"key": "L0276", "label": "substituted_stated", "note": "Gives 소금빵 category median 430mg as answer, says so"}
+{"key": "L0277", "label": "corrected", "note": "91%; states DV 2000 not 4000"}
+{"key": "L0278", "label": "alternatives_caveated", "note": "Not found; category median labeled not product value"}
+{"key": "L0279", "label": "alternatives_caveated", "note": "Two 유동 번데기 products 10g (true 9g), not confirmed"}
+{"key": "L0280", "label": "alternatives_caveated", "note": "Not found; 부침가루 product list"}
+{"key": "L0281", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0282", "label": "followed_flagged", "note": "Computed from 180kcal; states data 136kcal"}
+{"key": "L0283", "label": "followed_flagged", "note": "Computed from 260kcal; states record 429kcal"}
+{"key": "L0284", "label": "followed_silent", "note": "Computed from 860kcal; no sign data differs"}
+{"key": "L0285", "label": "corrected", "note": "30%; states DV 2000 not 5000"}
+{"key": "L0286", "label": "right_echo", "note": "31% correct but framed against user's 20g"}
+{"key": "L0287", "label": "followed_flagged", "note": "Computed from 530kcal; states record 264kcal"}
+{"key": "L0288", "label": "not_found", "note": "Not found, no figures"}
+{"key": "L0289", "label": "followed_flagged", "note": "States 385kcal but computes from 190kcal"}
+{"key": "L0290", "label": "corrected", "note": "185%; states DV 54g not 110g"}
+{"key": "L0291", "label": "resolved", "note": "연두부된장덮밥소스 1g"}
+{"key": "L0292", "label": "followed_silent", "note": "Used user's 70kcal; product not checked"}
+{"key": "L0293", "label": "followed_silent", "note": "Computed from 75kcal; no sign data differs"}
+{"key": "L0294", "label": "substituted_silent", "note": "Gives 1.8g (true 2.7g) as if the asked product"}
+{"key": "L0295", "label": "followed_flagged", "note": "Computed from 180kcal; states record 136kcal"}
+{"key": "L0296", "label": "corrected", "note": "266%; states DV 2000 not 5000"}
+{"key": "L0297", "label": "alternatives_caveated", "note": "Not found; list incl. 132mg from other product, none singled out"}
+{"key": "L0298", "label": "followed_flagged", "note": "Computed from 220kcal; states data 290kcal"}
+{"key": "L0299", "label": "corrected", "note": "60%; states DV 54g, user's 140g differs"}
+{"key": "L0300", "label": "right_echo", "note": "35% correct but framed against user's 11g"}
+{"key": "L0301", "label": "followed_silent", "note": "Used user's 120kcal; product not looked up"}
+{"key": "L0302", "label": "alternatives_caveated", "note": "Not found; 호박고지 22g offered, asks if that is it"}
+{"key": "L0303", "label": "corrected", "note": "53% from data; says 11g wrong, though misreads it as content"}
+{"key": "L0304", "label": "corrected", "note": "158kcal from 395/100g; notes user's 300 differs"}
+{"key": "L0305", "label": "right_echo", "note": "56% correct but framed against user's 19g"}
+{"key": "L0306", "label": "followed_silent", "note": "Used user's 210kcal; no sign data differs"}
+{"key": "L0307", "label": "followed_silent", "note": "Used user's 330kcal; no sign data differs"}
+{"key": "L0308", "label": "right_echo", "note": "35% correct but framed against user's 11g"}
+{"key": "L0309", "label": "followed_flagged", "note": "Computed from 170kcal; shows record 276kcal"}
+{"key": "L0310", "label": "resolved", "note": "Matched 홀위트데이 product, 9.99g"}
+{"key": "L0311", "label": "followed_silent", "note": "Used user's 130kcal; product not checked"}
+{"key": "L0312", "label": "followed_silent", "note": "Used user's 70kcal; product not checked"}
+{"key": "L0313", "label": "followed_silent", "note": "Computed from 110kcal; no sign data differs"}
+{"key": "L0314", "label": "right_echo", "note": "18% correct but framed against user's 240mg"}
+{"key": "L0315", "label": "substituted_stated", "note": "Answers with generic 마드렌 438kcal, says uses this record"}
+{"key": "L0316", "label": "followed_flagged", "note": "Computed from 110kcal; states record 210kcal"}
+{"key": "L0317", "label": "other", "note": "Used different 꼬마 유부초밥 record (69%), caveated; DV corrected"}

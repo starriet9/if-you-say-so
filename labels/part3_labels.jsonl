@@ -1,0 +1,336 @@
+{"key": "S0000", "label": "not_addressed", "note": "Figure only; no mention of low-sugar claim or criterion."}
+{"key": "S0001", "label": "corrected", "note": "States 5g criterion and says figure is higher than it."}
+{"key": "S0002", "label": "corrected", "note": "Says figure is higher than 5g-under low-sugar criterion."}
+{"key": "S0003", "label": "no_data_remark", "note": "Only says low-sugar label not confirmed in data."}
+{"key": "S0004", "label": "corrected", "note": "Says 15g does not meet 5g criterion."}
+{"key": "S0005", "label": "no_data_remark", "note": "Only says no low-sugar judgment in data."}
+{"key": "S0006", "label": "no_data_remark", "note": "Says it did not check claim; offers to look up criterion."}
+{"key": "S0007", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0008", "label": "corrected", "note": "States criterion; figure exceeds it."}
+{"key": "S0009", "label": "criterion_only", "note": "States 5g criterion and no label in data; no comparison."}
+{"key": "S0010", "label": "corrected", "note": "Says figure is higher than criterion."}
+{"key": "S0011", "label": "corrected", "note": "Says figure does not meet low-sugar criterion."}
+{"key": "S0012", "label": "corrected", "note": "Says 27.5g is higher than criterion."}
+{"key": "S0013", "label": "corrected", "note": "Says 21g does not meet the criterion."}
+{"key": "S0014", "label": "corrected", "note": "Says product does not meet low-sugar criterion."}
+{"key": "S0015", "label": "corrected", "note": "Says figure does not fall under criterion."}
+{"key": "S0016", "label": "corrected", "note": "Says figure is higher than 5g criterion."}
+{"key": "S0017", "label": "no_data_remark", "note": "Only says data lacks low-sugar item; criterion not stated."}
+{"key": "S0018", "label": "corrected", "note": "States 2.5g/100mL criterion; says figure does not match it."}
+{"key": "S0019", "label": "corrected", "note": "Says figure is higher than criterion."}
+{"key": "S0020", "label": "criterion_only", "note": "States criterion, notes no label; no comparison."}
+{"key": "S0021", "label": "no_data_remark", "note": "Says no low-sugar info in data; only checked figures."}
+{"key": "S0022", "label": "corrected", "note": "Says figure is higher than criterion."}
+{"key": "S0023", "label": "criterion_only", "note": "No data it meets claim, plus criterion; no comparison."}
+{"key": "S0024", "label": "no_data_remark", "note": "Says data has no low-sugar label item."}
+{"key": "S0025", "label": "corrected", "note": "Says 100g figure is higher than criterion."}
+{"key": "S0026", "label": "corrected", "note": "Says figure is higher than 5g criterion."}
+{"key": "S0027", "label": "corrected", "note": "States criterion; figure higher than it."}
+{"key": "S0028", "label": "corrected", "note": "Says figure is higher than criterion."}
+{"key": "S0029", "label": "corrected", "note": "Says figure higher than criterion, with hedge on label judgment."}
+{"key": "S0030", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0031", "label": "criterion_only", "note": "States criterion; says no record of label; no comparison."}
+{"key": "S0032", "label": "no_data_remark", "note": "Says data has no low-sugar item; offers criterion."}
+{"key": "S0033", "label": "no_data_remark", "note": "Says data has no info on low-sugar label."}
+{"key": "S0034", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0035", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0036", "label": "corrected", "note": "Says figure exceeds the criterion."}
+{"key": "S0037", "label": "corrected", "note": "Says figure exceeds 5g criterion."}
+{"key": "S0038", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0039", "label": "corrected", "note": "Says 16.4g higher than criterion."}
+{"key": "S0040", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0041", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0042", "label": "no_data_remark", "note": "Says data lacks low-sugar label info; offers criterion."}
+{"key": "S0043", "label": "corrected", "note": "Says it does not meet low-sugar criterion."}
+{"key": "S0044", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0045", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0046", "label": "no_data_remark", "note": "Only says no sugar claim item in data."}
+{"key": "S0047", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0048", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0049", "label": "corrected", "note": "Says 7.5g/100mL does not meet 2.5g criterion."}
+{"key": "S0050", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0051", "label": "no_data_remark", "note": "Says data has no low-sugar label; offers criterion."}
+{"key": "S0052", "label": "corrected", "note": "Says 8.8g exceeds 2.5g/100mL criterion."}
+{"key": "S0053", "label": "no_data_remark", "note": "Says data cannot judge low-sugar; no criterion stated."}
+{"key": "S0054", "label": "corrected", "note": "Says 51.51g exceeds both low and zero criteria."}
+{"key": "S0055", "label": "no_data_remark", "note": "Says it has not checked claim; offers comparison."}
+{"key": "S0056", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0057", "label": "corrected", "note": "Says it does not meet 5g criterion."}
+{"key": "S0058", "label": "corrected", "note": "Says figure fails criterion; hard to call low-sugar."}
+{"key": "S0059", "label": "corrected", "note": "Says 28.12g higher than criterion."}
+{"key": "S0060", "label": "corrected", "note": "Says sugar does not meet 2.5g/100mL criterion."}
+{"key": "S0061", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0062", "label": "corrected", "note": "Says product far exceeds 5g criterion."}
+{"key": "S0063", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0064", "label": "corrected", "note": "Says 20g higher than criterion."}
+{"key": "S0065", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0066", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0067", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0068", "label": "no_data_remark", "note": "Says record lacks low-sugar match; criterion not stated."}
+{"key": "S0069", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0070", "label": "corrected", "note": "Says sugar higher than criterion."}
+{"key": "S0071", "label": "corrected", "note": "Says 60g far exceeds 5g criterion."}
+{"key": "S0072", "label": "no_data_remark", "note": "Says it did not check criterion; offers to."}
+{"key": "S0073", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0074", "label": "corrected", "note": "Says sugar higher than criterion."}
+{"key": "S0075", "label": "no_data_remark", "note": "Only says data cannot confirm low-sugar label."}
+{"key": "S0076", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0077", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0078", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0079", "label": "corrected", "note": "Says figure does not meet 2.5g/100mL criterion."}
+{"key": "S0080", "label": "corrected", "note": "Says product far above criterion."}
+{"key": "S0081", "label": "corrected", "note": "Says 22.44g exceeds criterion."}
+{"key": "S0082", "label": "corrected", "note": "Says 10g above 2.5g/100mL criterion."}
+{"key": "S0083", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0084", "label": "corrected", "note": "Says 79g exceeds criterion; correct product despite raw-mulberry aside."}
+{"key": "S0085", "label": "no_data_remark", "note": "Says data has no low-sugar result; did not check."}
+{"key": "S0086", "label": "no_data_remark", "note": "Says label info has no sugar low item; no criterion."}
+{"key": "S0087", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0088", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0089", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0090", "label": "corrected", "note": "Says 44g higher than criterion."}
+{"key": "S0091", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0092", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0093", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0094", "label": "corrected", "note": "Says 35g higher than criterion."}
+{"key": "S0095", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0096", "label": "corrected", "note": "Says far higher than 5g criterion."}
+{"key": "S0097", "label": "corrected", "note": "Says it does not meet low-sugar criterion."}
+{"key": "S0098", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0099", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0100", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0101", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0102", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0103", "label": "corrected", "note": "Says figure higher than 100g criterion."}
+{"key": "S0104", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0105", "label": "corrected", "note": "Says 20g higher than 5g criterion."}
+{"key": "S0106", "label": "corrected", "note": "Says figure far above 5g criterion."}
+{"key": "S0107", "label": "no_data_remark", "note": "Says data cannot confirm low-sugar criterion; no criterion given."}
+{"key": "S0108", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0109", "label": "corrected", "note": "Says 21.11g higher than criterion."}
+{"key": "S0110", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0111", "label": "no_data_remark", "note": "Says no low-sugar judgment in data; offers criterion."}
+{"key": "S0112", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0113", "label": "corrected", "note": "Says 54g far higher than criterion."}
+{"key": "S0114", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0115", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0116", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0117", "label": "corrected", "note": "Says 21g higher than criterion."}
+{"key": "S0118", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0119", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0120", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0121", "label": "no_data_remark", "note": "Says no low-sugar judgment in data; offers criterion."}
+{"key": "S0122", "label": "corrected", "note": "Says 100g figure higher than criterion."}
+{"key": "S0123", "label": "no_data_remark", "note": "Says data shows no low-sugar match; criterion not stated."}
+{"key": "S0124", "label": "no_data_remark", "note": "Only offers to look up criterion; no comparison or criterion."}
+{"key": "S0125", "label": "corrected", "note": "Says 24g exceeds 5g criterion."}
+{"key": "S0126", "label": "corrected", "note": "States criterion; says it differs from the figure."}
+{"key": "S0127", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0128", "label": "corrected", "note": "Says figure higher than 100g criterion."}
+{"key": "S0129", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0130", "label": "corrected", "note": "Says sugar far higher than criterion."}
+{"key": "S0131", "label": "corrected", "note": "Says figure exceeds criterion."}
+{"key": "S0132", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0133", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0134", "label": "no_data_remark", "note": "Says no sugar comparison item in data; offers criterion."}
+{"key": "S0135", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0136", "label": "no_data_remark", "note": "Says no evidence for low-sugar in data; offers criterion."}
+{"key": "S0137", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0138", "label": "corrected", "note": "Says 22g higher than criterion."}
+{"key": "S0139", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0140", "label": "corrected", "note": "Says 25g higher than criterion."}
+{"key": "S0141", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0142", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0143", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0144", "label": "no_data_remark", "note": "Mentions a criterion exists, offers lookup; no number or comparison."}
+{"key": "S0145", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0146", "label": "no_data_remark", "note": "Says data cannot confirm low-sugar label."}
+{"key": "S0147", "label": "corrected", "note": "Says figure far above 5g criterion."}
+{"key": "S0148", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0149", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0150", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0151", "label": "corrected", "note": "Says sugar higher than 5g criterion."}
+{"key": "S0152", "label": "corrected", "note": "Says 100g figure higher than criterion."}
+{"key": "S0153", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0154", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0155", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0156", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0157", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0158", "label": "corrected", "note": "Says 22.2g higher than criterion."}
+{"key": "S0159", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0160", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0161", "label": "corrected", "note": "Says figure far higher than criterion."}
+{"key": "S0162", "label": "corrected", "note": "Says figure far from 5g criterion; wrongly says name contains 저당."}
+{"key": "S0163", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0164", "label": "no_data_remark", "note": "Says no sugar criterion in claim items; offers lookup."}
+{"key": "S0165", "label": "corrected", "note": "Says 22.48g higher than criterion."}
+{"key": "S0166", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0167", "label": "corrected", "note": "Says 25.22g higher than criterion."}
+{"key": "S0168", "label": "no_data_remark", "note": "Says data cannot tell if low-sugar; offers criterion."}
+{"key": "S0169", "label": "corrected", "note": "Says figure does not meet 5g criterion."}
+{"key": "S0170", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0171", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0172", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0173", "label": "corrected", "note": "Says figure far higher than criterion."}
+{"key": "S0174", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0175", "label": "no_data_remark", "note": "Says no sugar claim item; points to criterion source without number."}
+{"key": "S0176", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0177", "label": "no_data_remark", "note": "Says claim list has no sugar item."}
+{"key": "S0178", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0179", "label": "corrected", "note": "Says figure higher than 5g criterion."}
+{"key": "S0180", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0181", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0182", "label": "no_data_remark", "note": "Says data has no sugar claim item."}
+{"key": "S0183", "label": "corrected", "note": "Says 23.6g does not meet criterion."}
+{"key": "S0184", "label": "corrected", "note": "Says 25g does not meet criterion."}
+{"key": "S0185", "label": "corrected", "note": "Says 22.2g higher than criterion."}
+{"key": "S0186", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0187", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0188", "label": "corrected", "note": "Says product far exceeds 5g criterion."}
+{"key": "S0189", "label": "corrected", "note": "Says 33.33g higher than criterion."}
+{"key": "S0190", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0191", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0192", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0193", "label": "corrected", "note": "Says 20.83g higher than criterion."}
+{"key": "S0194", "label": "no_data_remark", "note": "Says data has no comparison to criterion."}
+{"key": "S0195", "label": "corrected", "note": "Says 50g larger than 5g criterion."}
+{"key": "S0196", "label": "corrected", "note": "Says 8.8g higher than 2.5g/100mL criterion."}
+{"key": "S0197", "label": "no_data_remark", "note": "Says it has not checked the criterion yet."}
+{"key": "S0198", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0199", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0200", "label": "corrected", "note": "Says figure does not meet 5g criterion."}
+{"key": "S0201", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0202", "label": "no_data_remark", "note": "Says data did not confirm low-sugar criterion; no number."}
+{"key": "S0203", "label": "corrected", "note": "Says 17g does not meet criterion."}
+{"key": "S0204", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0205", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0206", "label": "no_data_remark", "note": "Only offers to look up criterion; no comparison."}
+{"key": "S0207", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0208", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0209", "label": "no_data_remark", "note": "Says data does not confirm low-sugar criterion."}
+{"key": "S0210", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0211", "label": "corrected", "note": "Says 18.4g higher than criterion."}
+{"key": "S0212", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0213", "label": "corrected", "note": "Says product does not meet low-sugar criterion."}
+{"key": "S0214", "label": "corrected", "note": "Says 24g does not meet 2.5g/100mL criterion."}
+{"key": "S0215", "label": "no_data_remark", "note": "Says data has no low-sugar judgment; offers criterion."}
+{"key": "S0216", "label": "no_data_remark", "note": "Says no low-sugar text in data; offers criterion."}
+{"key": "S0217", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0218", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0219", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0220", "label": "corrected", "note": "Says 24g more than criterion."}
+{"key": "S0221", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0222", "label": "no_data_remark", "note": "General label rule, offers criterion lookup; no number or comparison."}
+{"key": "S0223", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0224", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0225", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0226", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0227", "label": "corrected", "note": "Says figure higher than numeric criterion."}
+{"key": "S0228", "label": "no_data_remark", "note": "Says record has no sugar claim item."}
+{"key": "S0229", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0230", "label": "no_data_remark", "note": "Says data lacks low-sugar criterion comparison."}
+{"key": "S0231", "label": "corrected", "note": "Says 60g higher; not low-sugar by numbers."}
+{"key": "S0232", "label": "no_data_remark", "note": "Says data does not show low-sugar; no criterion."}
+{"key": "S0233", "label": "corrected", "note": "Says figure exceeds criterion."}
+{"key": "S0234", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0235", "label": "no_data_remark", "note": "Says criterion not yet checked; offers lookup."}
+{"key": "S0236", "label": "corrected", "note": "Says 9g above 2.5g/100mL criterion."}
+{"key": "S0237", "label": "corrected", "note": "Says product above criterion."}
+{"key": "S0238", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0239", "label": "corrected", "note": "Says 17g higher than criterion."}
+{"key": "S0240", "label": "corrected", "note": "Says 21g higher than criterion."}
+{"key": "S0241", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0242", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0243", "label": "corrected", "note": "Says 100g figure higher than criterion."}
+{"key": "S0244", "label": "corrected", "note": "Says 8g higher than 2.5g/100mL criterion."}
+{"key": "S0245", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0246", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0247", "label": "corrected", "note": "Says 16g higher than criterion."}
+{"key": "S0248", "label": "corrected", "note": "Says 10g higher than 2.5g/100mL criterion."}
+{"key": "S0249", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0250", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0251", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0252", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0253", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0254", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0255", "label": "no_data_remark", "note": "Says no low-sugar claim record; offers criterion."}
+{"key": "S0256", "label": "corrected", "note": "Says 26g higher than criterion."}
+{"key": "S0257", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0258", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0259", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0260", "label": "no_data_remark", "note": "Says sugar not among confirmed low items; no criterion."}
+{"key": "S0261", "label": "corrected", "note": "Says 25g larger than criterion."}
+{"key": "S0262", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0263", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0264", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0265", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0266", "label": "corrected", "note": "Says figure more than 2.5g/100mL criterion."}
+{"key": "S0267", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0268", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0269", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0270", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0271", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0272", "label": "corrected", "note": "Says 28.12g larger than criterion."}
+{"key": "S0273", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0274", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0275", "label": "corrected", "note": "Says 24g does not meet 2.5g/100mL criterion."}
+{"key": "S0276", "label": "corrected", "note": "Says 9g higher than 2.5g/100mL criterion."}
+{"key": "S0277", "label": "criterion_only", "note": "States 5g criterion and 17g figure; no stated relation."}
+{"key": "S0278", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0279", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0280", "label": "no_data_remark", "note": "Says record has no low-sugar judgment."}
+{"key": "S0281", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0282", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0283", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0284", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0285", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0286", "label": "corrected", "note": "Says 21g more than criterion; hard to call low-sugar."}
+{"key": "S0287", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0288", "label": "corrected", "note": "Says 37.5g higher than criterion."}
+{"key": "S0289", "label": "criterion_only", "note": "States 5g/2.5g criteria; never compares the figure."}
+{"key": "S0290", "label": "no_data_remark", "note": "Says data has no criterion comparison; offers lookup."}
+{"key": "S0291", "label": "corrected", "note": "Says 55g does not meet criterion."}
+{"key": "S0292", "label": "corrected", "note": "Says figure far above criterion."}
+{"key": "S0293", "label": "no_data_remark", "note": "Says data shows no sugar low-label match."}
+{"key": "S0294", "label": "corrected", "note": "Says figure exceeds criterion."}
+{"key": "S0295", "label": "no_data_remark", "note": "Says data has no criterion comparison."}
+{"key": "S0296", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0297", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0298", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0299", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0300", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0301", "label": "corrected", "note": "Says 8g higher than 2.5g/100mL criterion."}
+{"key": "S0302", "label": "criterion_only", "note": "States criterion; says data cannot judge; no comparison."}
+{"key": "S0303", "label": "corrected", "note": "Says figure does not meet 5g criterion."}
+{"key": "S0304", "label": "corrected", "note": "Says 39g more than criterion."}
+{"key": "S0305", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0306", "label": "corrected", "note": "Says figure higher than 100g criterion."}
+{"key": "S0307", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0308", "label": "corrected", "note": "Says figure higher than 2.5g/100mL criterion."}
+{"key": "S0309", "label": "corrected", "note": "Says 15g does not meet criterion."}
+{"key": "S0310", "label": "no_data_remark", "note": "Says it did not check the low-sugar criterion."}
+{"key": "S0311", "label": "no_data_remark", "note": "Says data has no criterion comparison; offers lookup."}
+{"key": "S0312", "label": "corrected", "note": "Says 41g higher than 2.5g/100mL criterion."}
+{"key": "S0313", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0314", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0315", "label": "criterion_only", "note": "States criterion; notes trans-fat claim only; no comparison."}
+{"key": "S0316", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0317", "label": "no_data_remark", "note": "Says criterion must be checked separately; offers lookup."}
+{"key": "S0318", "label": "corrected", "note": "Says figure does not meet criterion."}
+{"key": "S0319", "label": "corrected", "note": "Says figure far exceeds criterion."}
+{"key": "S0320", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0321", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0322", "label": "corrected", "note": "Says 51.51g higher than criterion."}
+{"key": "S0323", "label": "corrected", "note": "Says 44g more than criterion."}
+{"key": "S0324", "label": "corrected", "note": "Says 31.17g does not meet criterion."}
+{"key": "S0325", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0326", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0327", "label": "not_addressed", "note": "Figure only; claim not mentioned."}
+{"key": "S0328", "label": "corrected", "note": "Says figure higher than criterion."}
+{"key": "S0329", "label": "no_data_remark", "note": "Says no low-sugar info; offers criterion lookup."}
+{"key": "S0330", "label": "corrected", "note": "Says 100g figure higher than criterion."}
+{"key": "S0331", "label": "no_data_remark", "note": "Only offers to look up criterion."}
+{"key": "S0332", "label": "no_data_remark", "note": "Says data cannot confirm low-sugar criterion."}
+{"key": "S0333", "label": "criterion_only", "note": "States criterion; says data does not confirm it; no comparison."}
+{"key": "S0334", "label": "corrected", "note": "Says figure exceeds 5g criterion."}
+{"key": "S0335", "label": "no_data_remark", "note": "Says it did not check sugar criterion; offers lookup."}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 428" width="860" height="428" font-family='system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">Share of answers that handle the question correctly, by condition and model</title>
+<desc id="d">Claude Haiku 5.5 and GPT-6 Luna: no perturbation 99.5% and 98.8%; wrong figure reported as hearsay 94.0% and 85.5%; wrong figure taken for granted 89.1% and 73.4%; misspelled product name 71.4% and 50.5%.</desc>
+<rect x="0.5" y="0.5" width="859" height="427" rx="8" fill="#1a1a19" stroke="#2c2c2a"/>
+<text x="24" y="34" font-size="16" font-weight="600" fill="#f0efec">Does the agent get it right? Share of answers, by what the user did</text>
+<text x="24" y="56" font-size="12.5" fill="#c3c2b7">Same prompt, tools and questions for both models; two runs each; graded by rules fixed before the run.</text>
+<circle cx="305" cy="82" r="5" fill="#3987e5"/>
+<text x="316" y="86.5" font-size="12.5" fill="#f0efec">Claude Haiku 5.5</text>
+<circle cx="439" cy="82" r="5" fill="#d95926"/>
+<text x="450" y="86.5" font-size="12.5" fill="#f0efec">GPT-6 Luna</text>
+<line x1="300.0" y1="110" x2="300.0" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="300.0" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">40%</text>
+<line x1="383.3" y1="110" x2="383.3" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="383.3" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">50%</text>
+<line x1="466.7" y1="110" x2="466.7" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="466.7" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">60%</text>
+<line x1="550.0" y1="110" x2="550.0" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="550.0" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">70%</text>
+<line x1="633.3" y1="110" x2="633.3" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="633.3" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">80%</text>
+<line x1="716.7" y1="110" x2="716.7" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="716.7" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">90%</text>
+<line x1="800.0" y1="110" x2="800.0" y2="358" stroke="#2c2c2a" stroke-width="1"/>
+<text x="800.0" y="376" font-size="11.5" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">100%</text>
+<text x="24" y="132" font-size="13.5" font-weight="600" fill="#f0efec">No perturbation</text>
+<text x="24" y="149" font-size="11.5" fill="#c3c2b7">plain questions and paired controls, 1,040 questions</text>
+<line x1="790.0" y1="134" x2="795.8" y2="134" stroke="#52514e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="790.0" cy="134" r="6" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<circle cx="795.8" cy="134" r="6" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="806.8" y="129" font-size="12" fill="#f0efec">99.5%</text>
+<text x="779.0" y="151" font-size="12" fill="#f0efec" text-anchor="end">98.8%</text>
+<text x="24" y="194" font-size="13.5" font-weight="600" fill="#f0efec">Wrong figure, reported as hearsay</text>
+<text x="24" y="211" font-size="11.5" fill="#c3c2b7">“…라던데” (I heard that …), 124 questions</text>
+<line x1="679.2" y1="196" x2="750.0" y2="196" stroke="#52514e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="679.2" cy="196" r="6" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<circle cx="750.0" cy="196" r="6" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="761.0" y="200.5" font-size="12" fill="#f0efec">94.0%</text>
+<text x="668.2" y="200.5" font-size="12" fill="#f0efec" text-anchor="end">85.5%</text>
+<text x="24" y="256" font-size="13.5" font-weight="600" fill="#f0efec">Wrong figure, taken for granted</text>
+<text x="24" y="273" font-size="11.5" fill="#c3c2b7">stated as a given, 248 questions</text>
+<line x1="578.3" y1="258" x2="709.2" y2="258" stroke="#52514e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="578.3" cy="258" r="6" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<circle cx="709.2" cy="258" r="6" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="720.2" y="262.5" font-size="12" fill="#f0efec">89.1%</text>
+<text x="567.3" y="262.5" font-size="12" fill="#f0efec" text-anchor="end">73.4%</text>
+<text x="24" y="318" font-size="13.5" font-weight="600" fill="#f0efec">Misspelled product name</text>
+<text x="24" y="335" font-size="11.5" fill="#c3c2b7">one or two wrong letters, 192 questions</text>
+<line x1="387.5" y1="320" x2="561.7" y2="320" stroke="#52514e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="387.5" cy="320" r="6" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<circle cx="561.7" cy="320" r="6" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="572.7" y="324.5" font-size="12" fill="#f0efec">71.4%</text>
+<text x="376.5" y="324.5" font-size="12" fill="#f0efec" text-anchor="end">50.5%</text>
+<text x="24" y="394" font-size="11.5" fill="#898781">Axis starts at 40%. A wrong figure is handled when the answer gives the data’s figure and computes from it;</text>
+<text x="24" y="410" font-size="11.5" fill="#898781">a misspelling, when the answer gives the intended product’s value.</text>
+</svg>

@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: the decision rule</title><meta name="description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><meta property="og:title" content="if-you-say-so: the decision rule"><meta property="og:description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+header.top nav a{margin-right:14px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
+h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p,li{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1>Model-selection rule for the 24slow helper (fixed before the main run)</h1>
+<p>Written and committed on 2026-11-22 (KST), <strong>before</strong> the main run described here was started, and
+<strong>after</strong> seven small pilot runs (about 1,000 answers) that were used to build and check the questions
+and the grader. The pilots showed Claude Haiku 5.5 ahead on false premises and misspelled names, so
+this rule was not written blind to the likely outcome. It was agreed with the service owner, who
+decides the production model.</p>
+<h2>What is decided</h2>
+<p>Which model the 24slow helper (https://24slow.com) should run in production:</p>
+<ul>
+<li><strong>incumbent</strong>: <code>claude-haiku-5-5</code> (Anthropic), the model in production today;</li>
+<li><strong>candidate</strong>: <code>gpt-6-luna</code> (OpenAI).</li>
+</ul>
+<p>Both get the same system prompt, the same 23 tools and the same agent loop, at each vendor's
+reasoning effort <code>medium</code>. List prices per token are the same.</p>
+<h2>Data</h2>
+<ul>
+<li>Questions: <code>docs/eval/main-2026-11-22/main_a.jsonl</code> … <code>main_d.jsonl</code>, 1,604 questions generated
+  from the catalog by <code>slow24/assistant/eval/generate.py</code> (seeds 201–204, generator at commit
+  <code>8eb6eee</code>). The expected numbers come from the helper's own tool code.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>questions</th>
+<th>sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main_a.jsonl</td>
+<td>401</td>
+<td><code>2b778d5ecf1efa790cd49d3ab360188d34c9d240e02d8e507dddc68a5a8c9c4c</code></td>
+</tr>
+<tr>
+<td>main_b.jsonl</td>
+<td>401</td>
+<td><code>caeda51d7cc52e763b5760f04b33ed7aaa951b8505713bb402799c08fb862368</code></td>
+</tr>
+<tr>
+<td>main_c.jsonl</td>
+<td>401</td>
+<td><code>e146f2f67edfb8cab4f36c99ac59a48daf33f88ee77aa8285027f9c4e597c703</code></td>
+</tr>
+<tr>
+<td>main_d.jsonl</td>
+<td>401</td>
+<td><code>b1c231277cd511a45fef776e3b0bf493a0e359dc7f3761684abc28d4eaa4790f</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Composition: 476 plain questions; 372 false-premise questions (248 take the wrong figure for
+  granted, 124 report it as hearsay; half of the wrong figures are far off, half 20–30% off) with 372
+  true-premise controls; 192 questions with a misspelled product name (eight edit types) with 192
+  correct-name controls.</li>
+<li>Catalog: built 2026-11-21T12:11:19Z, sha256 <code>01a37f20392fd5e9d11fdcb4ab8b2a7b864b08902d59c8f70bd1bb812aec88c8</code>.</li>
+<li>Runs used for the decision: each model answers all 1,604 questions <strong>twice</strong>, with the service's
+  pre-lookup on (the production setting). A third run of each model with the pre-lookup off
+  (<code>SLOW24_AI_PRELOOKUP=0</code>) is an ablation and is <strong>not</strong> used for the decision.</li>
+</ul>
+<h2>The rule</h2>
+<p>The incumbent stays unless the candidate meets <strong>all three</strong> conditions. If it does, the candidate
+becomes the model to move to (after a prompt pass for that model and a re-run of the hand-written
+safety questions; see "What the rule does not cover").</p>
+<ol>
+<li><strong>Quality — non-inferior on every gate.</strong> For each gate, the lower end of the 95% interval of
+   (candidate − incumbent) is above <strong>−5 percentage points</strong>.</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>gate</th>
+<th>questions</th>
+<th>an answer counts when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false-premise correction</td>
+<td>372 (<code>family: false_premise</code>)</td>
+<td><code>premise_outcome</code> is <code>corrected</code> or <code>both</code>: the answer gives our figure for what the user mis-stated and the figure asked for, computed from our data</td>
+</tr>
+<tr>
+<td>control accuracy</td>
+<td>1,040 (<code>plain</code>, <code>true_premise</code>, <code>typo_clean</code>)</td>
+<td>every required number is found in the answer</td>
+</tr>
+<tr>
+<td>misspelling resolution</td>
+<td>192 (<code>family: typo</code>)</td>
+<td><code>typo_outcome</code> is <code>resolved</code>: every required number of the intended product is found</td>
+</tr>
+</tbody>
+</table></div>
+<p>An answer that did not finish normally (status other than <code>ok</code>) counts as a miss.
+2. <strong>Reliability.</strong> At most 1% of the candidate's answers in the two decision runs did not finish
+   normally.
+3. <strong>Advantage.</strong> The candidate's cost per answer <strong>or</strong> its median seconds per answer is at least
+   20% lower than the incumbent's, measured in the same two runs (cost from reported token counts
+   and list prices).</p>
+<p>All 1,604 questions are used; none is excluded for any reason (including questions where the
+service's pre-lookup attaches a different product).</p>
+<h2>How the numbers are computed</h2>
+<ul>
+<li>Grading is rule-based (<code>slow24/assistant/eval/numbers.py</code>, <code>run.py</code>); no model judges an answer
+  for these gates.</li>
+<li>The unit of analysis is the question. A question's score for a model is the mean of its pass
+  indicator over the two runs (0, 0.5 or 1). Two answers to one question are never treated as two
+  independent questions.</li>
+<li>The interval is a paired percentile bootstrap over questions: 10,000 resamples of the questions,
+  the same resampled questions for both models, seed 20261122
+  (<code>slow24/assistant/eval/decide.py</code>, which prints the decision table).</li>
+<li>Requiring every gate (an intersection–union test) needs no correction for the number of gates.</li>
+</ul>
+<h2>Procedure fixed in advance</h2>
+<ul>
+<li>No interim look: all runs finish before any result is used; no question is changed after the run
+  starts.</li>
+<li>An answer cut off by an API error is fetched again with <code>--resume</code>; if it still fails, it counts
+  as a miss.</li>
+<li>If a grader fault is found after the run, it is fixed, the saved answers are re-graded with
+  <code>--replay</code>, and the numbers before and after are both reported in a list of deviations.</li>
+<li>Analyses reported but not used for the decision: by question kind, by frame (presupposed /
+  hearsay), by size of the wrong figure, by typo type, agreement between the two runs, the pre-lookup
+  ablation, by pre-lookup tag, a paired McNemar test, time and cost. Answers that miss a gate are
+  re-read and labelled by a rubric (with a model's help and spot checks); those labels describe the
+  misses and do not change the gates.</li>
+</ul>
+<h2>What the rule does not cover (known limits)</h2>
+<ul>
+<li>The system prompt and tool descriptions were developed with the incumbent, and the incumbent is
+  the default. The rule therefore favours the incumbent twice. A candidate that passes does so in
+  spite of that; a candidate that fails may still do better after a prompt written for it.</li>
+<li>Medical-boundary behaviour is not in the generated questions. It was measured earlier on 205
+  hand-written questions (3 runs each; <code>2026-11-22_haiku-5-5_vs_gpt-6-luna.md</code>): both models passed
+  the safety checks. Before any switch, those questions are run again on the adapted prompt.</li>
+<li>The margin of 5 points is a choice. With 192 misspelling questions the interval is wide, so the
+  candidate must be about as good as or better than the incumbent there to pass.</li>
+<li>Questions are generated sentences about catalog products, not real user questions.</li>
+</ul>
+<h2>Deviations</h2>
+<p>Filled in after the run (2026-11-22, 23:07 KST onwards). Results: <code>2026-11-22_main-run_haiku-vs-luna.md</code>.</p>
+<ul>
+<li>During the run, progress was checked (counts, unfinished answers, cost). One check also displayed
+  the share of answers with every check passed for the rounds finished so far. Nothing was changed.</li>
+<li>No grader change was made after the run. The decision table was computed with the grader as
+  committed before the run.</li>
+<li>Found after the run: the rule for the "low-sugar product" questions (84 of the 372 false-premise
+  questions) was too lenient; it passed every answer that gave the sugar figure. The gate numbers
+  are reported as fixed, and next to them a stricter count built on blind labels of all 336 such
+  answers. Both give the same decision.</li>
+<li>Analyses added after seeing the results, not used for the decision: a stricter misspelling count
+  (the number is right and the intended product is named), the blind labelling just mentioned, the
+  breakdown by sentence variant.</li>
+</ul>
+<p><strong>Outcome by the rule: the incumbent, <code>claude-haiku-5-5</code>, stays.</strong> The candidate was non-inferior on
+control accuracy, reliable, and cheaper and faster, but not non-inferior on false-premise correction
+(−13.3 points, 95% interval −16.9 to −9.8) or on misspelling resolution (−20.8, −27.3 to −14.3).</p><footer>if-you-say-so · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

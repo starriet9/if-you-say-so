@@ -1,0 +1,60 @@
+"""Builds index.html, report.html and decision-rule.html for GitHub Pages from the Markdown files."""
+import pathlib, re, sys, markdown
+root = pathlib.Path(sys.argv[1])
+REPO = "https://github.com/starriet9/if-you-say-so"
+CSS = """
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+header.top nav a{margin-right:14px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
+h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p,li{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+"""
+LINKS = {  # relative links in the Markdown -> where they go on the site
+    "report.md": "report.html", "decision-rule.md": "decision-rule.html",
+    "decision-rule.as-fixed.md": f"{REPO}/blob/main/decision-rule.as-fixed.md",
+    "labels/RUBRIC.md": f"{REPO}/blob/main/labels/RUBRIC.md",
+}
+DIRS = ("questions", "results", "tables", "labels", "code", "handwritten", "figures")
+
+
+def page(src: str, out: str, title: str, desc: str):
+    html = markdown.markdown((root / src).read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+    for a, b in LINKS.items():
+        html = html.replace(f'href="{a}"', f'href="{b}"')
+    for d in DIRS:
+        html = html.replace(f'href="{d}"', f'href="{REPO}/tree/main/{d}"')
+    html = re.sub(r"<thead>\s*<tr>\s*(?:<th></th>\s*)+</tr>\s*</thead>", "", html)      # a table with no header text
+    html = re.sub(r"(<table>.*?</table>)", r'<div class="tablewrap">\1</div>', html, flags=re.S)
+    top = (f'<header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a>'
+           f'<a href="decision-rule.html">Decision rule</a></nav>'
+           f'<a class="btn" href="{REPO}">Data and code on GitHub</a></header>')
+    foot = f'<footer>if-you-say-so · <a href="{REPO}">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer>'
+    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+           f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+           f'<title>{title}</title><meta name="description" content="{desc}">'
+           f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+           f'<style>{CSS}</style></head><body><main>{top}{html}{foot}</main></body></html>')
+    (root / out).write_text(doc, encoding="utf-8")
+
+
+D = "Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."
+page("README.md", "index.html", "if-you-say-so: does an agent correct a user's wrong figure?", D)
+page("report.md", "report.html", "if-you-say-so: full report of the main run", D)
+page("decision-rule.md", "decision-rule.html", "if-you-say-so: the decision rule", D)
+(root / ".nojekyll").write_text("", encoding="utf-8")
+print("built")
