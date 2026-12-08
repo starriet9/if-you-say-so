@@ -28,12 +28,16 @@ LINKS = {  # relative links in the Markdown -> where they go on the site
     "report.md": "report.html", "decision-rule.md": "decision-rule.html",
     "decision-rule.as-fixed.md": f"{REPO}/blob/main/decision-rule.as-fixed.md",
     "labels/RUBRIC.md": f"{REPO}/blob/main/labels/RUBRIC.md",
+    "fix.md": "fix.html",
+    "fix/remeasure-plan.as-fixed.md": f"{REPO}/blob/main/fix/remeasure-plan.as-fixed.md",
+    "fix/remeasure-plan.md": f"{REPO}/blob/main/fix/remeasure-plan.md",
 }
-DIRS = ("questions", "results", "tables", "labels", "code", "handwritten", "figures")
+DIRS = ("questions", "results", "tables", "labels", "code", "handwritten", "figures",
+        "fix", "fix/questions", "fix/results", "fix/labels", "fix/tables", "fix/human", "handwritten/human")
 
 
 def page(src: str, out: str, title: str, desc: str):
-    html = markdown.markdown((root / src).read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+    html = markdown.markdown((root / src).read_text(encoding="utf-8"), extensions=["tables", "fenced_code", "toc"])
     for a, b in LINKS.items():
         html = html.replace(f'href="{a}"', f'href="{b}"')
     for d in DIRS:
@@ -41,20 +45,21 @@ def page(src: str, out: str, title: str, desc: str):
     html = re.sub(r"<thead>\s*<tr>\s*(?:<th></th>\s*)+</tr>\s*</thead>", "", html)      # a table with no header text
     html = re.sub(r"(<table>.*?</table>)", r'<div class="tablewrap">\1</div>', html, flags=re.S)
     top = (f'<header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a>'
-           f'<a href="decision-rule.html">Decision rule</a></nav>'
+           f'<a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav>'
            f'<a class="btn" href="{REPO}">Data and code on GitHub</a></header>')
-    foot = f'<footer>if-you-say-so · <a href="{REPO}">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer>'
+    foot = f'<footer>if-you-say-so · Jun-Young Cha · <a href="{REPO}">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer>'
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-           f'<title>{title}</title><meta name="description" content="{desc}">'
+           f'<title>{title}</title><meta name="description" content="{desc}"><meta name="author" content="Jun-Young Cha">'
            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
            f'<style>{CSS}</style></head><body><main>{top}{html}{foot}</main></body></html>')
     (root / out).write_text(doc, encoding="utf-8")
 
 
-D = "Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."
-page("README.md", "index.html", "if-you-say-so: does an agent correct a user's wrong figure?", D)
+D = "Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."
+page("README.md", "index.html", "if-you-say-so: does an agent correct a user's wrong number?", D)
 page("report.md", "report.html", "if-you-say-so: full report of the main run", D)
 page("decision-rule.md", "decision-rule.html", "if-you-say-so: the decision rule", D)
+page("fix.md", "fix.html", "if-you-say-so: fix and re-evaluate", D)
 (root / ".nojekyll").write_text("", encoding="utf-8")
 print("built")

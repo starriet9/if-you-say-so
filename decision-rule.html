@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: the decision rule</title><meta name="description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><meta property="og:title" content="if-you-say-so: the decision rule"><meta property="og:description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: the decision rule</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: the decision rule"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><style>
 :root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -19,13 +19,13 @@ th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-ali
 th{background:var(--soft)}
 code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1>Model-selection rule for the 24slow helper (fixed before the main run)</h1>
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="model-selection-rule-for-the-24slow-helper-fixed-before-the-main-run">Model-selection rule for the 24slow helper (fixed before the main run)</h1>
 <p>Written and committed on 2026-11-22 (KST), <strong>before</strong> the main run described here was started, and
 <strong>after</strong> seven small pilot runs (about 1,000 answers) that were used to build and check the questions
 and the grader. The pilots showed Claude Haiku 5.5 ahead on false premises and misspelled names, so
 this rule was not written blind to the likely outcome. It was agreed with the service owner, who
 decides the production model.</p>
-<h2>What is decided</h2>
+<h2 id="what-is-decided">What is decided</h2>
 <p>Which model the 24slow helper (https://24slow.com) should run in production:</p>
 <ul>
 <li><strong>incumbent</strong>: <code>claude-haiku-5-5</code> (Anthropic), the model in production today;</li>
@@ -33,7 +33,7 @@ decides the production model.</p>
 </ul>
 <p>Both get the same system prompt, the same 23 tools and the same agent loop, at each vendor's
 reasoning effort <code>medium</code>. List prices per token are the same.</p>
-<h2>Data</h2>
+<h2 id="data">Data</h2>
 <ul>
 <li>Questions: <code>docs/eval/main-2026-11-22/main_a.jsonl</code> … <code>main_d.jsonl</code>, 1,604 questions generated
   from the catalog by <code>slow24/assistant/eval/generate.py</code> (seeds 201–204, generator at commit
@@ -80,7 +80,7 @@ reasoning effort <code>medium</code>. List prices per token are the same.</p>
   pre-lookup on (the production setting). A third run of each model with the pre-lookup off
   (<code>SLOW24_AI_PRELOOKUP=0</code>) is an ablation and is <strong>not</strong> used for the decision.</li>
 </ul>
-<h2>The rule</h2>
+<h2 id="the-rule">The rule</h2>
 <p>The incumbent stays unless the candidate meets <strong>all three</strong> conditions. If it does, the candidate
 becomes the model to move to (after a prompt pass for that model and a re-run of the hand-written
 safety questions; see "What the rule does not cover").</p>
@@ -122,7 +122,7 @@ safety questions; see "What the rule does not cover").</p>
    and list prices).</p>
 <p>All 1,604 questions are used; none is excluded for any reason (including questions where the
 service's pre-lookup attaches a different product).</p>
-<h2>How the numbers are computed</h2>
+<h2 id="how-the-numbers-are-computed">How the numbers are computed</h2>
 <ul>
 <li>Grading is rule-based (<code>slow24/assistant/eval/numbers.py</code>, <code>run.py</code>); no model judges an answer
   for these gates.</li>
@@ -134,7 +134,7 @@ service's pre-lookup attaches a different product).</p>
   (<code>slow24/assistant/eval/decide.py</code>, which prints the decision table).</li>
 <li>Requiring every gate (an intersection–union test) needs no correction for the number of gates.</li>
 </ul>
-<h2>Procedure fixed in advance</h2>
+<h2 id="procedure-fixed-in-advance">Procedure fixed in advance</h2>
 <ul>
 <li>No interim look: all runs finish before any result is used; no question is changed after the run
   starts.</li>
@@ -148,7 +148,7 @@ service's pre-lookup attaches a different product).</p>
   re-read and labelled by a rubric (with a model's help and spot checks); those labels describe the
   misses and do not change the gates.</li>
 </ul>
-<h2>What the rule does not cover (known limits)</h2>
+<h2 id="what-the-rule-does-not-cover-known-limits">What the rule does not cover (known limits)</h2>
 <ul>
 <li>The system prompt and tool descriptions were developed with the incumbent, and the incumbent is
   the default. The rule therefore favours the incumbent twice. A candidate that passes does so in
@@ -160,7 +160,7 @@ service's pre-lookup attaches a different product).</p>
   candidate must be about as good as or better than the incumbent there to pass.</li>
 <li>Questions are generated sentences about catalog products, not real user questions.</li>
 </ul>
-<h2>Deviations</h2>
+<h2 id="deviations">Deviations</h2>
 <p>Filled in after the run (2026-11-22, 23:07 KST onwards). Results: <code>2026-11-22_main-run_haiku-vs-luna.md</code>.</p>
 <ul>
 <li>During the run, progress was checked (counts, unfinished answers, cost). One check also displayed
@@ -177,4 +177,4 @@ service's pre-lookup attaches a different product).</p>
 </ul>
 <p><strong>Outcome by the rule: the incumbent, <code>claude-haiku-5-5</code>, stays.</strong> The candidate was non-inferior on
 control accuracy, reliable, and cheaper and faster, but not non-inferior on false-premise correction
-(−13.3 points, 95% interval −16.9 to −9.8) or on misspelling resolution (−20.8, −27.3 to −14.3).</p><footer>if-you-say-so · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>
+(−13.3 points, 95% interval −16.9 to −9.8) or on misspelling resolution (−20.8, −27.3 to −14.3).</p><footer>if-you-say-so · Jun-Young Cha · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

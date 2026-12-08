@@ -19,7 +19,7 @@ fixed and committed before the run (`decision-rule.md`, commit `e6eda30`, pushed
 | USD per 1,000 answers | 1.05 | 0.38 |
 | median seconds per answer | 4.7 | 2.1 |
 
-Luna is reliable, 64% cheaper per answer and 55% faster, and as accurate as Haiku when the question
+Luna is reliable, 64% cheaper per answer and about twice as fast, and as accurate as Haiku when the question
 is plain. It is not non-inferior when the user states something wrong or misspells a product name.
 (Table from `python -m slow24.assistant.eval.decide`; paired bootstrap over questions, two runs
 averaged per question.)
@@ -133,8 +133,7 @@ does not help with misspelled names (it finds nothing, or a different product).
 
 All 537 answers that missed the false-premise or misspelling gate in the decision runs, and a random
 100 that passed, were labelled again from scratch by two instances of Claude Opus that saw neither
-the model nor the automatic verdict (rubric in `main-2026-11-22/labels/`). Claude Fable 5.2 (the model
-that designed the evaluation) then read all 11 pass/miss disagreements, four finer-class
+the model nor the automatic verdict (rubric in `main-2026-11-22/labels/`). Another model then read all 11 pass/miss disagreements, four finer-class
 disagreements, and a random 29 of the agreements; it judged all 29 correctly labelled. No human
 read these answers.
 
@@ -157,7 +156,7 @@ read these answers.
   only that the data shows no low-sugar label (Haiku 29.2%, Luna 4.8%), stated the criterion without
   relating it to the figure (0.6%, 4.8%), or said nothing about the claim (0%, 14.9%). No answer
   confirmed the claim. When the claim was reported as hearsay both models corrected it in 96.4%;
-  when it was taken for granted, in 57.1% (Haiku) and 65.2% (Luna). Claude Fable 5.2 read a random
+  when it was taken for granted, in 57.1% (Haiku) and 65.2% (Luna). Another model read a random
   12 of these labels and judged all of them right. With these labels in place of the lenient rule, false-premise correction is
   84.0% (Haiku) and 71.9% (Luna); the difference stays about 12 points and the decision is unchanged.
 
@@ -177,8 +176,8 @@ read these answers.
 - The prompt and tools were developed with Haiku and were not adapted for Luna.
 - Generated sentences about catalog products, not real user questions; product names are often
   obscure; misspellings are rule-made.
-- One vendor setting each (effort `medium`), one afternoon, one location; timing includes network.
-- The blind labels come from a model (Claude Opus) with spot checks by another model (Claude Fable 5.2); no
+- One vendor setting each (effort `medium`), one evening, one location; timing includes network.
+- The blind labels come from a model (Claude Opus) with spot checks by another model; no
   human rated the answers.
 
 ## What this says about the service (to act on separately)

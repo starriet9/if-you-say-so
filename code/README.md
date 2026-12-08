@@ -14,3 +14,4 @@ method can be checked line by line.
 | `decide.py` | the decision rule: paired bootstrap over questions, the three gates |
 | `show.py` | prints an answer next to what the grader matched, for reading |
 | `run_provider.sh` | how the main run was launched |
+| `before_after.py` | the same model on the same questions before and after a change to the service (fix and re-evaluation) |

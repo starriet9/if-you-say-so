@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 304" width="272" height="304" font-family='system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">Agreement on 40 answers</title>
+<desc id="d">Agreement on 40 answers. The two model judges with each other, six classes: 40 of 40. The human (the author) with the model judges, resolved or not: 39 of 40; six classes: 30 of 40.</desc>
+<rect x="0.5" y="0.5" width="271" height="303" rx="8" fill="#fcfcfb" stroke="#e1e0d9"/>
+<text x="16" y="25" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#898781">4 · CHECK THE MODEL JUDGES</text>
+<text x="16" y="46" font-size="14.5" font-weight="600" fill="#0b0b0b">Agreement on 40 answers</text>
+<text x="16" y="63" font-size="11.5" fill="#52514e">judged blind by the author</text>
+<text x="16" y="90" font-size="12.5" font-weight="600" fill="#0b0b0b">Model judge vs. model judge</text>
+<text x="16" y="105" font-size="11" fill="#52514e">what the answer did, six classes</text>
+<text x="256.0" y="90.0" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">40 of 40</text>
+<rect x="16" y="112" width="240" height="8" rx="3" fill="#e1e0d9"/>
+<rect x="16" y="112" width="240.0" height="8" rx="3" fill="#52514e"/>
+<text x="16" y="144" font-size="12.5" font-weight="600" fill="#0b0b0b">Human vs. model judges</text>
+<text x="16" y="159" font-size="11" fill="#52514e">resolved or not</text>
+<text x="256.0" y="144.0" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">39 of 40</text>
+<rect x="16" y="166" width="240" height="8" rx="3" fill="#e1e0d9"/>
+<rect x="16" y="166" width="234.0" height="8" rx="3" fill="#52514e"/>
+<text x="16" y="198" font-size="12.5" font-weight="600" fill="#0b0b0b">Human vs. model judges</text>
+<text x="16" y="213" font-size="11" fill="#52514e">what the answer did, six classes</text>
+<text x="256.0" y="198.0" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">30 of 40</text>
+<rect x="16" y="220" width="240" height="8" rx="3" fill="#e1e0d9"/>
+<rect x="16" y="220" width="180.0" height="8" rx="3" fill="#52514e"/>
+<text x="16" y="275" font-size="11.5" fill="#52514e">Models agreeing with each other did not</text>
+<text x="16" y="290" font-size="11.5" fill="#52514e">show that the finer classes were right.</text>
+</svg>

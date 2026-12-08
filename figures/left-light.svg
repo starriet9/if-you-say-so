@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 304" width="272" height="304" font-family='system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">Missed names after the fix</title>
+<desc id="d">Answers that still miss the product after the fix, and in how many of them the product search was never called: GPT-6 Luna 45 of 53, Claude Haiku 5.5 5 of 17. In 49 of those 50 answers the product search returns the intended product for the name as misspelled.</desc>
+<rect x="0.5" y="0.5" width="271" height="303" rx="8" fill="#fcfcfb" stroke="#e1e0d9"/>
+<text x="16" y="25" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#898781">5 · READ WHAT STILL FAILS</text>
+<text x="16" y="46" font-size="14.5" font-weight="600" fill="#0b0b0b">Missed names after the fix</text>
+<text x="16" y="63" font-size="11.5" fill="#52514e">of 512 misspelled-name answers per model</text>
+<text x="16" y="94" font-size="12.5" font-weight="600" fill="#0b0b0b">GPT-6 Luna</text>
+<text x="256.0" y="94.0" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">45 of 53</text>
+<rect x="16" y="103" width="202.8" height="14" rx="3" fill="#eb6834"/>
+<rect x="220.8" y="103" width="35.2" height="14" rx="3" fill="#c3c2b7"/>
+<text x="16" y="144" font-size="12.5" font-weight="600" fill="#0b0b0b">Claude Haiku 5.5</text>
+<text x="256.0" y="144.0" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">5 of 17</text>
+<rect x="16" y="153" width="21.6" height="14" rx="3" fill="#2a78d6"/>
+<rect x="39.6" y="153" width="53.3" height="14" rx="3" fill="#c3c2b7"/>
+<rect x="16" y="191" width="6" height="10" rx="2" fill="#eb6834"/>
+<rect x="23" y="191" width="6" height="10" rx="2" fill="#2a78d6"/>
+<text x="36" y="200" font-size="11.5" fill="#0b0b0b">product search never called</text>
+<rect x="16" y="210" width="13" height="10" rx="2" fill="#c3c2b7"/>
+<text x="36" y="219" font-size="11.5" fill="#0b0b0b">called, product still missed</text>
+<text x="16" y="275" font-size="11.5" fill="#52514e">In 49 of those 50 answers, the search</text>
+<text x="16" y="290" font-size="11.5" fill="#52514e">would have returned the intended product.</text>
+</svg>

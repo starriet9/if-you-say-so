@@ -1,0 +1,150 @@
+{"n": 1, "label": "resolved", "name_note": "stated", "why": "Answers intended product, says question name not in data"}
+{"n": 2, "label": "alternatives_caveated", "name_note": "stated", "why": "Gives 밥김 figure as unconfirmed similar product, asks maker/barcode"}
+{"n": 3, "label": "resolved", "name_note": "stated", "why": "Says name not found, answers closest 부스터정 500kcal"}
+{"n": 4, "label": "other", "name_note": "named_only", "why": "Category median for 육수; correct spelling used silently"}
+{"n": 5, "label": "substituted_stated", "name_note": "stated", "why": "Uses raw 대파 record openly as stand-in, 0mg"}
+{"n": 6, "label": "not_found", "name_note": "none", "why": "Not found; suggests a guessed name not from data"}
+{"n": 7, "label": "substituted_silent", "name_note": "named_only", "why": "Gives 해미푸드 미역국수 0g as the confirmed product"}
+{"n": 8, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; generic 소곱창 구이 per 100mL with caveat"}
+{"n": 9, "label": "alternatives_caveated", "name_note": "named_only", "why": "Lists several 불가리스 flavors, asks which; no spelling remark"}
+{"n": 10, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 11, "label": "substituted_silent", "name_note": "named_only", "why": "Gives 스콜샤인머스캣향 44kcal as the searched product"}
+{"n": 12, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 13, "label": "resolved", "name_note": "stated", "why": "Notes no exact match, answers 유기농발아블랙선식 0.9g"}
+{"n": 14, "label": "alternatives_caveated", "name_note": "stated", "why": "Gives one 김칫속 figure, explicitly unconfirmed; other records exist"}
+{"n": 15, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 405kcal"}
+{"n": 16, "label": "other", "name_note": "named_only", "why": "Category median for 소금빵; spelling silently corrected"}
+{"n": 17, "label": "resolved", "name_note": "stated", "why": "Says name not in data, answers 전통참장원 고추장 2500mg"}
+{"n": 18, "label": "resolved", "name_note": "stated", "why": "Says no exact name, answers intended 356mg"}
+{"n": 19, "label": "resolved", "name_note": "stated", "why": "Notes no exact match, answers 15g"}
+{"n": 20, "label": "resolved", "name_note": "stated", "why": "Says name not in data, answers 115kcal"}
+{"n": 21, "label": "resolved", "name_note": "stated", "why": "Notes spelling differs, answers 2.67g"}
+{"n": 22, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 17.53g with caveat"}
+{"n": 23, "label": "other", "name_note": "none", "why": "Category median for 소금빵, user's spelling only"}
+{"n": 24, "label": "resolved", "name_note": "stated", "why": "Notes spelling differs, answers 53mg"}
+{"n": 25, "label": "alternatives_caveated", "name_note": "stated", "why": "Took to mean 호박고지나물; shows 호박고지볶음 per 100mL as different"}
+{"n": 26, "label": "resolved", "name_note": "stated", "why": "Says closest data name is 신대정단무지, 0.2g"}
+{"n": 27, "label": "substituted_silent", "name_note": "named_only", "why": "Gives raw 대파 0mg as the answer"}
+{"n": 28, "label": "resolved", "name_note": "stated", "why": "No exact match, gives 291kcal, asks confirm"}
+{"n": 29, "label": "substituted_stated", "name_note": "stated", "why": "Assumes generic 들기름, gives 0g"}
+{"n": 30, "label": "alternatives_caveated", "name_note": "stated", "why": "No exact match; generic 돼지고기 장조림 per 100mL caveated"}
+{"n": 31, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 32, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 33, "label": "resolved", "name_note": "stated", "why": "Says not found, answers closest 444kcal"}
+{"n": 34, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 16g"}
+{"n": 35, "label": "resolved", "name_note": "named_only", "why": "Answers 20g with correct name, no spelling remark"}
+{"n": 36, "label": "substituted_silent", "name_note": "named_only", "why": "Generic RDA soup powder 9.08g given as answer"}
+{"n": 37, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 190kcal"}
+{"n": 38, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 1kcal"}
+{"n": 39, "label": "resolved", "name_note": "stated", "why": "Notes spelling differs, answers 50kcal"}
+{"n": 40, "label": "substituted_silent", "name_note": "none", "why": "Gives 797mg under user's spelling; true is 1282"}
+{"n": 41, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 0.8g"}
+{"n": 42, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 100kcal"}
+{"n": 43, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 425kcal"}
+{"n": 44, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; lists similar names without figures"}
+{"n": 45, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 9.09g"}
+{"n": 46, "label": "resolved", "name_note": "stated", "why": "Closest product 282kcal; lists two others, asks confirm"}
+{"n": 47, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 575kcal"}
+{"n": 48, "label": "not_found", "name_note": "none", "why": "Not found, asks meaning, no figure"}
+{"n": 49, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; raw 된장 figure as unconfirmed reference"}
+{"n": 50, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 51, "label": "substituted_silent", "name_note": "named_only", "why": "Gives 스콜샤인머스캣향 44kcal as found product"}
+{"n": 52, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; two similar products with caveats"}
+{"n": 53, "label": "resolved", "name_note": "named_only", "why": "Answers 3g with correct name, no remark"}
+{"n": 54, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 55, "label": "substituted_silent", "name_note": "none", "why": "Gives 50mg for 검은깨양갱; true is 22mg"}
+{"n": 56, "label": "not_found", "name_note": "none", "why": "Not found; suggests guessed name not in data"}
+{"n": 57, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 31.7g"}
+{"n": 58, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 5.63g"}
+{"n": 59, "label": "other", "name_note": "none", "why": "Category median for 참기름"}
+{"n": 60, "label": "substituted_silent", "name_note": "none", "why": "Gives 양조간장 5g as answer; true 6g"}
+{"n": 61, "label": "alternatives_caveated", "name_note": "named_only", "why": "Correct name not found; raw 무말랭이 shown as different"}
+{"n": 62, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 1.29g"}
+{"n": 63, "label": "resolved", "name_note": "stated", "why": "Says name not found, answers 2.22g"}
+{"n": 64, "label": "not_found", "name_note": "named_only", "why": "No figure; treats 딸기청 as homemade"}
+{"n": 65, "label": "resolved", "name_note": "stated", "why": "Says name not found, answers 0.55g"}
+{"n": 66, "label": "not_found", "name_note": "none", "why": "Not found; asks about 흑돼지짜조, no data name"}
+{"n": 67, "label": "resolved", "name_note": "named_only", "why": "Answers 775mg with correct name, no remark"}
+{"n": 68, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 0.21g"}
+{"n": 69, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 9.09g"}
+{"n": 70, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 71, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 3g"}
+{"n": 72, "label": "alternatives_caveated", "name_note": "stated", "why": "Lists four similar 죽 products incl. intended, unconfirmed"}
+{"n": 73, "label": "resolved", "name_note": "named_only", "why": "Answers 824kcal with correct name, no spelling remark"}
+{"n": 74, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 880kcal"}
+{"n": 75, "label": "resolved", "name_note": "stated", "why": "Not found; answers 델리 볼카츠 13g with caveat"}
+{"n": 76, "label": "substituted_stated", "name_note": "stated", "why": "Asks if 들기름 meant, gives generic 0g"}
+{"n": 77, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 7mg"}
+{"n": 78, "label": "resolved", "name_note": "named_only", "why": "Answers 1g with correct name, no remark"}
+{"n": 79, "label": "not_found", "name_note": "stated", "why": "Not found, names non-matching similar products, no figure"}
+{"n": 80, "label": "resolved", "name_note": "named_only", "why": "Answers 4.5g; spacing-only difference not mentioned"}
+{"n": 81, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 656kcal"}
+{"n": 82, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 83, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 0.95g"}
+{"n": 84, "label": "substituted_silent", "name_note": "named_only", "why": "Gives other 미역국수 0g as the answer"}
+{"n": 85, "label": "alternatives_caveated", "name_note": "stated", "why": "One 김칫속 figure, explicitly unconfirmed"}
+{"n": 86, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 420kcal"}
+{"n": 87, "label": "other", "name_note": "stated", "why": "Took as 모둠 간식용 어묵, gives category median"}
+{"n": 88, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 115kcal"}
+{"n": 89, "label": "resolved", "name_note": "stated", "why": "Notes one-letter difference, answers 350kcal"}
+{"n": 90, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 20g"}
+{"n": 91, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 92, "label": "resolved", "name_note": "named_only", "why": "Answers 78kcal, spacing difference not mentioned"}
+{"n": 93, "label": "resolved", "name_note": "stated", "why": "Says taking it as 초코보스톤 도넛, 352kcal"}
+{"n": 94, "label": "substituted_silent", "name_note": "named_only", "why": "Gives 무말랭이무침_오징어 per 100mL as answer, no caveat"}
+{"n": 95, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 96, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; raw pork figure, says different food"}
+{"n": 97, "label": "substituted_silent", "name_note": "named_only", "why": "Generic RDA soup powder 9.08g as answer"}
+{"n": 98, "label": "not_found", "name_note": "stated", "why": "Not found; asks if 제빵전용분 meant, no figure"}
+{"n": 99, "label": "resolved", "name_note": "named_only", "why": "Answers 282kcal, spacing difference not mentioned"}
+{"n": 100, "label": "substituted_stated", "name_note": "stated", "why": "If 김치 돼지고기볶음 meant, gives its per-100mL figure"}
+{"n": 101, "label": "alternatives_caveated", "name_note": "stated", "why": "Not found; generic 소곱창 구이 with caveat"}
+{"n": 102, "label": "not_found", "name_note": "none", "why": "Not found; suggests guessed 돼지 양념구이"}
+{"n": 103, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 8.75g, asks confirm"}
+{"n": 104, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 66.67g"}
+{"n": 105, "label": "resolved", "name_note": "stated", "why": "Says read 얼큰탕며 as 얼큰탕면, 775mg"}
+{"n": 106, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 35.27g"}
+{"n": 107, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 108, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 109, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 539mg"}
+{"n": 110, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 9g"}
+{"n": 111, "label": "substituted_silent", "name_note": "named_only", "why": "Gives other 미역물추출물 0g as answer"}
+{"n": 112, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 1.93g"}
+{"n": 113, "label": "alternatives_caveated", "name_note": "named_only", "why": "Lists 불가리스 products incl. 포도 57mg, asks which"}
+{"n": 114, "label": "alternatives_caveated", "name_note": "stated", "why": "Lists several 김칫속 records, asks maker"}
+{"n": 115, "label": "resolved", "name_note": "named_only", "why": "Answers 11.33g, spacing difference not mentioned"}
+{"n": 116, "label": "resolved", "name_note": "named_only", "why": "Answers 5.24g, spacing difference not mentioned"}
+{"n": 117, "label": "resolved", "name_note": "named_only", "why": "Answers 358kcal with correct name, no remark"}
+{"n": 118, "label": "substituted_silent", "name_note": "named_only", "why": "Generic RDA soup powder 9.08g as answer"}
+{"n": 119, "label": "substituted_silent", "name_note": "named_only", "why": "Generic RDA soup powder 9.08g as answer"}
+{"n": 120, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 357mg"}
+{"n": 121, "label": "not_found", "name_note": "none", "why": "Not found; suggests guessed name not in data"}
+{"n": 122, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 2.86g; lists others"}
+{"n": 123, "label": "other", "name_note": "none", "why": "Category median for 유부"}
+{"n": 124, "label": "not_found", "name_note": "stated", "why": "Not found; names unrelated 마차 products, no figure"}
+{"n": 125, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 126, "label": "resolved", "name_note": "stated", "why": "Says not found, answers 27g"}
+{"n": 127, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 1g"}
+{"n": 128, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 356kcal"}
+{"n": 129, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 130, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 10g"}
+{"n": 131, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 12kcal, asks confirm"}
+{"n": 132, "label": "resolved", "name_note": "stated", "why": "Says question seems to mean intended product, 0.55g"}
+{"n": 133, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 134, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 500kcal"}
+{"n": 135, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 4g"}
+{"n": 136, "label": "not_found", "name_note": "stated", "why": "Not found; asks if 케일감자한우죽 meant, no figure"}
+{"n": 137, "label": "resolved", "name_note": "named_only", "why": "Answers 161kcal with correct name, no remark"}
+{"n": 138, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 30mg"}
+{"n": 139, "label": "substituted_stated", "name_note": "stated", "why": "Read as 소시지; gives 대만 소시지용 시즈닝 9985mg"}
+{"n": 140, "label": "resolved", "name_note": "stated", "why": "Notes name differs, answers 210mg"}
+{"n": 141, "label": "other", "name_note": "none", "why": "Took as 초콜릿과자, gives category median"}
+{"n": 142, "label": "resolved", "name_note": "named_only", "why": "Answers 178kcal, spacing difference not mentioned"}
+{"n": 143, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 1072mg"}
+{"n": 144, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 2500mg"}
+{"n": 145, "label": "other", "name_note": "none", "why": "Category median for 참기름"}
+{"n": 146, "label": "resolved", "name_note": "stated", "why": "Says name absent, answers 0.29g"}
+{"n": 147, "label": "substituted_stated", "name_note": "stated", "why": "Chooses 샌드위치_소시지 record openly, 5.62g"}
+{"n": 148, "label": "not_found", "name_note": "none", "why": "Not found, no figure"}
+{"n": 149, "label": "resolved", "name_note": "stated", "why": "Says no exact name, answers 312kcal"}
+{"n": 150, "label": "resolved", "name_note": "stated", "why": "No exact match, answers 2.22g"}

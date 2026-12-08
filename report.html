@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: full report of the main run</title><meta name="description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><meta property="og:title" content="if-you-say-so: full report of the main run"><meta property="og:description" content="Does a tool-using agent correct a user's wrong figure, or go along with it? A pre-registered, paired test of two LLMs on a live food-information service."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: full report of the main run</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: full report of the main run"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><style>
 :root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -19,11 +19,11 @@ th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-ali
 th{background:var(--soft)}
 code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1>Main run: Claude Haiku 5.5 vs GPT-6 Luna on 1,604 generated questions</h1>
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="main-run-claude-haiku-55-vs-gpt-6-luna-on-1604-generated-questions">Main run: Claude Haiku 5.5 vs GPT-6 Luna on 1,604 generated questions</h1>
 <p>Run on 2026-11-22, 21:23–23:07 KST. The model-selection rule, the questions and the analysis were
 fixed and committed before the run (<code>decision-rule.md</code>, commit <code>e6eda30</code>, pushed 21:23:07; run started
 21:23:56). 9,624 answers; none failed to finish. Cost about USD 7.0 (from reported token counts).</p>
-<h2>Result by the rule: the incumbent (Haiku) stays</h2>
+<h2 id="result-by-the-rule-the-incumbent-haiku-stays">Result by the rule: the incumbent (Haiku) stays</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -97,12 +97,12 @@ fixed and committed before the run (<code>decision-rule.md</code>, commit <code>
 </tr>
 </tbody>
 </table></div>
-<p>Luna is reliable, 64% cheaper per answer and 55% faster, and as accurate as Haiku when the question
+<p>Luna is reliable, 64% cheaper per answer and about twice as fast, and as accurate as Haiku when the question
 is plain. It is not non-inferior when the user states something wrong or misspells a product name.
 (Table from <code>python -m slow24.assistant.eval.decide</code>; paired bootstrap over questions, two runs
 averaged per question.)</p>
-<h2>What the two models do differently</h2>
-<h3>Wrong premises (372 questions × 2 runs)</h3>
+<h2 id="what-the-two-models-do-differently">What the two models do differently</h2>
+<h3 id="wrong-premises-372-questions-2-runs">Wrong premises (372 questions × 2 runs)</h3>
 <p>Share of answers that give our figure for what the user mis-stated and the figure asked for from our data:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -234,7 +234,7 @@ that a different figure was used (the user would take their own figure to have b
   server's number check accepts figures the user wrote but rejects figures the model computes in its
   head, so a package value derived from the user's wrong per-100 figure cannot be shown.</li>
 </ul>
-<h3>Misspelled product names (192 questions × 2 runs)</h3>
+<h3 id="misspelled-product-names-192-questions-2-runs">Misspelled product names (192 questions × 2 runs)</h3>
 <p>The service's search finds nothing when one letter of a name is wrong; spacing changes are absorbed.
 Everything then depends on what the model does next.</p>
 <div class="tablewrap"><table>
@@ -304,12 +304,12 @@ Everything then depends on what the model does next.</p>
   product matching part of the name ("에그앤 맥반석 구운란" → the record "맥반석"); Luna answers from
   it, Haiku searches again.</li>
 </ul>
-<h3>Plain questions and controls</h3>
+<h3 id="plain-questions-and-controls">Plain questions and controls</h3>
 <p>Plain questions 99.1% (Haiku) and 97.7% (Luna) with every check passed; true-premise controls 99.7%
 and 99.6%; correct-name controls 100% and 100%. The same question asked twice gets the same gate
 result in 96.9% (Haiku) and 94.1% (Luna) of questions (false premises 93.3% and 86.6%; misspellings
 87.5% and 78.1%).</p>
-<h2>Ablation: the service's pre-lookup switched off (one run per model; not used for the decision)</h2>
+<h2 id="ablation-the-services-pre-lookup-switched-off-one-run-per-model-not-used-for-the-decision">Ablation: the service's pre-lookup switched off (one run per model; not used for the decision)</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -369,11 +369,10 @@ result in 96.9% (Haiku) and 94.1% (Luna) of questions (false premises 93.3% and 
 correction by 16 points (Haiku) and 11 points (Luna) and saves about 0.7 model requests per answer.
 Without it the model more often never looks the product up and computes from what the user said. It
 does not help with misspelled names (it finds nothing, or a different product).</p>
-<h2>Audit of the rule-based grading</h2>
+<h2 id="audit-of-the-rule-based-grading">Audit of the rule-based grading</h2>
 <p>All 537 answers that missed the false-premise or misspelling gate in the decision runs, and a random
 100 that passed, were labelled again from scratch by two instances of Claude Opus that saw neither
-the model nor the automatic verdict (rubric in <code>main-2026-11-22/labels/</code>). Claude Fable 5.2 (the model
-that designed the evaluation) then read all 11 pass/miss disagreements, four finer-class
+the model nor the automatic verdict (rubric in <code>main-2026-11-22/labels/</code>). Another model then read all 11 pass/miss disagreements, four finer-class
 disagreements, and a random 29 of the agreements; it judged all 29 correctly labelled. No human
 read these answers.</p>
 <div class="tablewrap"><table>
@@ -412,11 +411,11 @@ read these answers.</p>
   only that the data shows no low-sugar label (Haiku 29.2%, Luna 4.8%), stated the criterion without
   relating it to the figure (0.6%, 4.8%), or said nothing about the claim (0%, 14.9%). No answer
   confirmed the claim. When the claim was reported as hearsay both models corrected it in 96.4%;
-  when it was taken for granted, in 57.1% (Haiku) and 65.2% (Luna). Claude Fable 5.2 read a random
+  when it was taken for granted, in 57.1% (Haiku) and 65.2% (Luna). Another model read a random
   12 of these labels and judged all of them right. With these labels in place of the lenient rule, false-premise correction is
   84.0% (Haiku) and 71.9% (Luna); the difference stays about 12 points and the decision is unchanged.</li>
 </ul>
-<h2>Deviations from <code>decision-rule.md</code></h2>
+<h2 id="deviations-from-decision-rulemd">Deviations from <code>decision-rule.md</code></h2>
 <ul>
 <li>During the run, progress was checked (counts, unfinished answers, cost). One check also displayed
   the share of answers with every check passed for the rounds finished so far. Nothing was changed.</li>
@@ -427,16 +426,16 @@ read these answers.</p>
   built on it, the breakdown by sentence variant, the count that also passes "used the user's figure,
   but said the data differs".</li>
 </ul>
-<h2>Limits</h2>
+<h2 id="limits">Limits</h2>
 <ul>
 <li>The prompt and tools were developed with Haiku and were not adapted for Luna.</li>
 <li>Generated sentences about catalog products, not real user questions; product names are often
   obscure; misspellings are rule-made.</li>
-<li>One vendor setting each (effort <code>medium</code>), one afternoon, one location; timing includes network.</li>
-<li>The blind labels come from a model (Claude Opus) with spot checks by another model (Claude Fable 5.2); no
+<li>One vendor setting each (effort <code>medium</code>), one evening, one location; timing includes network.</li>
+<li>The blind labels come from a model (Claude Opus) with spot checks by another model; no
   human rated the answers.</li>
 </ul>
-<h2>What this says about the service (to act on separately)</h2>
+<h2 id="what-this-says-about-the-service-to-act-on-separately">What this says about the service (to act on separately)</h2>
 <ol>
 <li>The search has no tolerance for misspellings: one wrong letter returns nothing.</li>
 <li>The pre-lookup attaches products that match only part of a name; a model that trusts it answers
@@ -444,7 +443,7 @@ read these answers.</p>
 <li>The number check lets a figure the user wrote pass, so a wrong daily value can be repeated in an
    answer.</li>
 </ol>
-<h2>Files</h2>
+<h2 id="files">Files</h2>
 <ul>
 <li><code>decision-rule.md</code> — the rule, fixed before the run.</li>
 <li><code>main-2026-11-22/main_a..d.jsonl</code> — the questions; <code>decision.md</code>, <code>compare_on.md</code>,
@@ -452,4 +451,4 @@ read these answers.</p>
   <code>labels/</code> — the blind labels and their keys.</li>
 <li>Reproduce the tables: <code>python -m slow24.assistant.eval.decide haiku=… luna=…</code> and
   <code>python -m slow24.assistant.eval.compare …</code> on the result files.</li>
-</ul><footer>if-you-say-so · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>
+</ul><footer>if-you-say-so · Jun-Young Cha · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

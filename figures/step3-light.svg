@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" width="220" height="122" font-family='system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">3 · FIX THE SERVICE</title>
+<desc id="d">Misspelled names resolved, before → after the fix: Haiku 5.5 74 → 98%; Luna 56 → 87%.</desc>
+<rect x="0.5" y="0.5" width="219" height="121" rx="8" fill="#fcfcfb" stroke="#e1e0d9"/>
+<text x="14" y="23" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#898781">3 · FIX THE SERVICE</text>
+<text x="14" y="44" font-size="13.5" font-weight="600" fill="#0b0b0b">Misspelled names resolved</text>
+<text x="14" y="60" font-size="11" fill="#52514e">before → after the fix</text>
+<circle cx="19" cy="82" r="5" fill="#2a78d6"/>
+<text x="30" y="86" font-size="11.5" fill="#0b0b0b">Haiku 5.5</text>
+<text x="206.0" y="86.0" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">74 → 98%</text>
+<circle cx="19" cy="103" r="5" fill="#eb6834"/>
+<text x="30" y="107" font-size="11.5" fill="#0b0b0b">Luna</text>
+<text x="206.0" y="107.0" font-size="14" font-weight="600" fill="#0b0b0b" text-anchor="end" style="font-variant-numeric: tabular-nums">56 → 87%</text>
+</svg>

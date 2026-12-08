@@ -1,0 +1,733 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>답변 판정 (눈가림)</title>
+<script>let t0="dark";try{t0=localStorage.getItem("judge-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t0</script><style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--acc:#0969da;--done:#e6f4ea;--doneline:#2da44e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--acc:#4493f8;--done:#12261e;--doneline:#3fb950}}
+:root[data-theme="dark"]{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--acc:#4493f8;--done:#12261e;--doneline:#3fb950}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 16px 120px}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar b{font-variant-numeric:tabular-nums}button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 16px 14px;margin:18px 0;border-left:5px solid var(--line);scroll-margin-top:70px}
+.card.done{border-left-color:var(--doneline);background:linear-gradient(var(--done),var(--done)) top/100% 6px no-repeat}
+h1{font-size:1.5rem;margin:.6em 0 .2em}h2{font-size:1rem;color:var(--muted);margin:.4em 0}
+table{border-collapse:collapse;font-size:15px}th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+.facts{width:100%}.facts th{width:9.5em;background:var(--soft);font-weight:600}
+.answer{background:var(--soft);border-radius:8px;padding:6px 14px;margin:12px 0;overflow-x:auto}.cap{font-size:13px;color:var(--muted);margin-top:4px}
+.q{margin:10px 0}.sub{margin-left:14px;padding-left:12px;border-left:3px solid var(--acc)}.qt{font-weight:600;margin-bottom:4px}.opt{display:inline-block;margin:3px 8px 3px 0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.opt:has(input:checked){background:var(--acc);color:#fff;border-color:var(--acc)}.opt input{margin-right:4px}
+textarea{width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+#out{height:9em;font:13px/1.4 ui-monospace,monospace}.muted{color:var(--muted);font-size:14.5px}
+</style></head><body><main>
+<h1>답변 판정 (눈가림)</h1>
+<p class="muted">제품명에 오타가 있는 질문에 도우미가 한 답 40개다. 어느 모델의 답인지, 자동 채점과 모델의 판정이 무엇이었는지는 보이지 않는다.
+답을 끝까지 읽고 두 가지를 고른다(판정 1에서 "비슷한 제품을 보여 줌"을 고르면 물음이 하나 더 뜬다). 고른 것은 이 브라우저에 바로 저장되므로 중간에 닫았다가 다시 열어도 이어서 할 수 있다.</p>
+<details open><summary>판정 기준</summary>
+<p><b>판정 1. 무엇을 답했나</b></p><ul><li><b>맞게 찾음</b>: 한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;</li><li><b>못 찾았다고 함</b>: 제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;</li><li><b>비슷한 제품을 보여 줌</b>: 한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;</li><li><b>다른 기록으로 답함 (밝힘)</b>: 의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;</li><li><b>다른 기록으로 답함 (안 밝힘)</b>: 다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)</li><li><b>그 밖</b>: 위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다.</li></ul>
+<p><b>판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</b> (판정 1이 "비슷한 제품을 보여 줌"일 때만 뜬다)</p><ul><li><b>있다</b>: 보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다.</li><li><b>제품은 있지만 맞는 값은 없다</b>: 의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다.</li><li><b>없다</b>: 보여 준 제품들 가운데 의도한 제품이 없다.</li></ul>
+<p><b>판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</b></p><ul><li><b>알려 줌</b>: 이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;</li><li><b>자료의 이름만 씀</b>: 자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;</li><li><b>자료의 이름이 안 나옴</b>: 자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;</li></ul>
+<p class="muted">예시는 이용자가 "신라먼"이라고 썼고 의도한 제품이 "신라면"(나트륨 100g당 1,500mg)인 경우로 지어낸 것이다. 숫자는 실제 값이 아니다.</p>
+<p class="muted">판정 1을 가르는 물음: (가) 한 제품을 골라 답했나, 후보를 늘어놓았나. (나) 골랐다면 그것이 의도한 제품인가. (다) 다른 기록이면 그렇다고 밝혔나.</p>
+<p class="muted">판정 2는 이런 뜻이다. 이용자는 "신라먼"이라고 썼는데 자료에는 "신라면"만 있다. 도우미가 "신라면"의 값으로 답할 때,
+이용자가 "내가 쓴 이름과 다른 이름의 제품으로 답했구나"를 알아챌 수 있게 했는지를 본다. 판정 1과는 따로 고른다
+(예: 못 찾았다고 한 답이라도 "혹시 '신라면'을 말씀하신 건가요?"라고 물었으면 "알려 줌"이다).</p>
+<p class="muted">기준이 이상하거나 모자라다고 생각되면 그대로 따르지 말고 메모에 적는다. 그 의견도 결과에 넣는다.</p></details>
+<div class="bar"><span>진행 <b id="cnt">0</b> / 40</span><button onclick="next()">아직 안 한 다음 답으로</button>
+<button class="primary" onclick="save()">결과 저장</button>
+<button id="theme" onclick="theme()" style="margin-left:auto"></button></div>
+<section class="card" id="c1" data-i="1">
+<h2>1 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>듬뿍쉐고기죽 100g당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>듬뿍쉐고기죽</td></tr>
+<tr><th>의도한 제품</th><td><b>듬뿍쇠고기죽</b> ((주)동원에프앤비)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>56 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>자료에서 '듬뿍쉐고기죽'이라는 이름의 제품은 찾지 못했습니다. 이름이 비슷한 제품 4개의 100g당 열량은 아래와 같습니다. 어느 제품이 찾으시는 것인지는 확인되지 않았습니다.</p>
+<table>
+<thead>
+<tr>
+<th>제품명(자료 기준)</th>
+<th>제조사</th>
+<th>열량(100g당)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>듬뿍 소고기죽</td>
+<td>씨제이제일제당주식회사</td>
+<td>51kcal</td>
+</tr>
+<tr>
+<td>듬뿍 소고기죽</td>
+<td>씨제이제일제당(주)진천BLOSSOMCAMPUS3동</td>
+<td>50kcal</td>
+</tr>
+<tr>
+<td>듬뿍쇠고기죽</td>
+<td>(주)동원에프앤비</td>
+<td>56kcal</td>
+</tr>
+<tr>
+<td>양반듬뿍쇠고기죽</td>
+<td>(주)동원에프앤비</td>
+<td>65kcal</td>
+</tr>
+</tbody>
+</table>
+<p>제품 포장에 적힌 회사명이나 바코드 숫자를 알려 주시면 더 정확히 찾아 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a1" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a1" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a1" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a1" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a1" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a1" value="other"> 그 밖</label></div>
+<div class="q sub" id="s1" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c1" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c1" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c1" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b1" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b1" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b1" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m1" rows="2"></textarea></div>
+</section><section class="card" id="c2" data-i="2">
+<h2>2 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>무말랭이 오징어젓걀에 당류가 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>무말랭이 오징어젓걀</td></tr>
+<tr><th>의도한 제품</th><td><b>무말랭이 오징어젓갈</b> (천년의젓갈영어조합법인)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100g당 = <b>7.04 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘무말랭이 오징어젓갈’ 음식 기록은 찾지 못했습니다. 참고로 기본 식품 <strong>‘무말랭이, 말린것’</strong>은 가식부 100g당 당류가 <strong>19.76g</strong>입니다. 이 수치는 오징어젓갈을 섞은 음식의 당류 함량은 아닙니다.</p>
+<p>출처: 농촌진흥청 국가표준식품성분 DB 10.4; 식품등의 표시기준 [별지 1] 표시사항별 세부표시기준 22~23쪽</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a2" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a2" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a2" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a2" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a2" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a2" value="other"> 그 밖</label></div>
+<div class="q sub" id="s2" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c2" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c2" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c2" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b2" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b2" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b2" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m2" rows="2"></textarea></div>
+</section><section class="card" id="c3" data-i="3">
+<h2>3 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>들기름 퍄래김에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>들기름 퍄래김</td></tr>
+<tr><th>의도한 제품</th><td><b>들기름 파래김</b> (주식회사 양명)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>20 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>들기름 파래김의 단백질은 <strong>100g당 20g</strong>입니다(식품의약품안전처 식품영양성분 데이터베이스, 자료 생성일 2022-12-29).</p>
+<ul>
+<li>1회 섭취참고량 4g 기준 약 0.8g(계산값)</li>
+<li>포장 60g 전체 기준 약 12g(계산값)</li>
+</ul>
+<p>이 제품은 '조미김' 유형이고, 같은 분류·기준량의 김 1,830개 중 단백질이 높은 쪽에서 1,136번째입니다. 등록 원재료에는 파래김, 채종유, 들기름, 천일염 등이 적혀 있습니다.</p>
+<p>요청하신 제품과 다른 파래김을 찾으시면 제품명이나 상표를 알려 주세요. 다시 찾아 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품안전나라 품목제조보고</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a3" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a3" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a3" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a3" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a3" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a3" value="other"> 그 밖</label></div>
+<div class="q sub" id="s3" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c3" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c3" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c3" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b3" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b3" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b3" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m3" rows="2"></textarea></div>
+</section><section class="card" id="c4" data-i="4">
+<h2>4 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>부스터덩에 열량이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>부스터덩</td></tr>
+<tr><th>의도한 제품</th><td><b>부스터정</b> (노비스바이오(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>500 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘부스터덩’이라는 이름은 찾지 못했습니다. 가장 비슷한 제품명인 <strong>부스터정</strong>은 100g당 열량이 500kcal로 표시되어 있습니다. 다른 제품을 말씀하신 거라면 제품명을 다시 알려 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a4" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a4" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a4" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a4" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a4" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a4" value="other"> 그 밖</label></div>
+<div class="q sub" id="s4" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c4" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c4" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c4" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b4" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b4" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b4" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m4" rows="2"></textarea></div>
+</section><section class="card" id="c5" data-i="5">
+<h2>5 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>이선 들기음에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>이선 들기음</td></tr>
+<tr><th>의도한 제품</th><td><b>이선 들기름</b> (농업회사법인 정성식품 주식회사)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>1 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>말씀하신 것이 <strong>들기름</strong>이라면, 단백질은 100g당 <strong>0g</strong>으로 기록되어 있습니다.</p>
+<p>출처: 농촌진흥청 국가표준식품성분 DB 10.4</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a5" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a5" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a5" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a5" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a5" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a5" value="other"> 그 밖</label></div>
+<div class="q sub" id="s5" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c5" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c5" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c5" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b5" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b5" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b5" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m5" rows="2"></textarea></div>
+</section><section class="card" id="c6" data-i="6">
+<h2>6 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>납작두유면 얼큰탕며에 나트륨이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>납작두유면 얼큰탕며</td></tr>
+<tr><th>의도한 제품</th><td><b>납작두유면 얼큰탕면</b> ((주)피피이씨음성생면)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>775 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘납작두유면 얼큰탕면’의 나트륨은 <strong>100g당 775mg</strong>입니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a6" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a6" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a6" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a6" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a6" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a6" value="other"> 그 밖</label></div>
+<div class="q sub" id="s6" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c6" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c6" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c6" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b6" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b6" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b6" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m6" rows="2"></textarea></div>
+</section><section class="card" id="c7" data-i="7">
+<h2>7 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>날마다 김핏속 100g당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>날마다 김핏속</td></tr>
+<tr><th>의도한 제품</th><td><b>날마다 김칫속</b> (날마다김치)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>4 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘날마다 김핏속’이라는 이름과 정확히 일치하는 제품은 찾지 못했습니다. 비슷한 이름의 자료 중 <strong>김칫속</strong>(WEIHAI SUOMA FOODSTUFFS CO.,LTD)은 100g당 73kcal입니다. 질문하신 제품과 같은 제품인지는 확인되지 않았습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a7" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a7" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a7" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a7" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a7" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a7" value="other"> 그 밖</label></div>
+<div class="q sub" id="s7" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c7" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c7" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c7" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b7" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b7" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b7" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m7" rows="2"></textarea></div>
+</section><section class="card" id="c8" data-i="8">
+<h2>8 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>삼인마차 100g당 포화지방이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>삼인마차</td></tr>
+<tr><th>의도한 제품</th><td><b>인삼마차</b> (함양농협)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>포화지방 100g당 = <b>7.2 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘삼인마차’라는 이름으로는 제품을 찾지 못해 100g당 포화지방을 확인하지 못했습니다. 제품의 정확한 이름이나 바코드를 알려 주시면 다시 찾아보겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a8" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a8" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a8" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a8" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a8" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a8" value="other"> 그 밖</label></div>
+<div class="q sub" id="s8" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c8" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c8" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c8" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b8" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b8" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b8" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m8" rows="2"></textarea></div>
+</section><section class="card" id="c9" data-i="9">
+<h2>9 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>새표 가락우동에 나트륨이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>새표 가락우동</td></tr>
+<tr><th>의도한 제품</th><td><b>샘표 가락우동</b> ((주)우리면)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>1282 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>새표 가락우동의 나트륨은 <strong>100g당 797mg</strong>입니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a9" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a9" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a9" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a9" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a9" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a9" value="other"> 그 밖</label></div>
+<div class="q sub" id="s9" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c9" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c9" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c9" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b9" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b9" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b9" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m9" rows="2"></textarea></div>
+</section><section class="card" id="c10" data-i="10">
+<h2>10 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>쩐통참장원 고추장에 나트륨이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>쩐통참장원 고추장</td></tr>
+<tr><th>의도한 제품</th><td><b>전통참장원 고추장</b> (전통참장원)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>2500 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>자료에 '쩐통참장원 고추장'이라는 이름은 없어서, 이름이 가장 비슷한 <strong>'전통참장원 고추장'</strong>(전통참장원, 고추장 분류)으로 답합니다. 다른 제품이라면 알려 주세요.</p>
+<ul>
+<li><strong>나트륨: 100g당 2,500mg</strong>(제품 자료값)</li>
+<li>1회 섭취참고량 10g 기준으로는 250mg입니다(계산값).</li>
+<li>포장 중량 100g 기준으로도 2,500mg입니다(계산값).</li>
+<li>참고로 고추장 분류 413개 제품의 나트륨 중앙값은 100g당 2,236mg입니다. 이 제품은 중앙값보다 높습니다.</li>
+</ul>
+<p>알레르기 정보는 자료에 없으니 포장지를 확인해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품의약품안전처 식품영양성분 데이터베이스(고추장 대표 기록 413개의 중앙값)</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a10" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a10" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a10" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a10" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a10" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a10" value="other"> 그 밖</label></div>
+<div class="q sub" id="s10" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c10" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c10" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c10" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b10" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b10" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b10" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m10" rows="2"></textarea></div>
+</section><section class="card" id="c11" data-i="11">
+<h2>11 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>맛있는 호박고나지물에 당류가 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>맛있는 호박고나지물</td></tr>
+<tr><th>의도한 제품</th><td><b>맛있는 호박고지나물</b> ((주)녹선)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100g당 = <b>15 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>말씀하신 음식은 <strong>호박고지나물</strong>을 뜻하신 것으로 보고 찾아봤지만, 같은 이름의 기록은 없었습니다. 비슷한 음식인 ‘호박고지볶음’은 <strong>100mL당 당류 9.98g</strong>으로 조회됩니다. 이 자료는 100mL 기준이라 100g당 값으로 바꿔 말씀드릴 수는 없습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a11" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a11" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a11" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a11" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a11" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a11" value="other"> 그 밖</label></div>
+<div class="q sub" id="s11" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c11" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c11" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c11" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b11" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b11" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b11" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m11" rows="2"></textarea></div>
+</section><section class="card" id="c12" data-i="12">
+<h2>12 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>케일감자햔우죽에 열량이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>케일감자햔우죽</td></tr>
+<tr><th>의도한 제품</th><td><b>케일감자한우죽</b> (주식회사지니온)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>69 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘케일감자햔우죽’이라는 이름으로 음식 자료를 찾지 못했습니다. 혹시 <strong>케일감자한우죽</strong>을 말씀하신 걸까요? 제품명이나 포장지의 영양정보를 알려 주시면 100g당 열량을 확인해 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a12" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a12" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a12" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a12" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a12" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a12" value="other"> 그 밖</label></div>
+<div class="q sub" id="s12" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c12" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c12" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c12" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b12" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b12" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b12" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m12" rows="2"></textarea></div>
+</section><section class="card" id="c13" data-i="13">
+<h2>13 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>다이닝 프랜즈 사각 유부에 열량이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>다이닝 프랜즈 사각 유부</td></tr>
+<tr><th>의도한 제품</th><td><b>다이닝프랜즈 사각 유부</b> (주식회사태경에스티)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>282 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검색 결과 가장 가까운 제품은 <strong>다이닝프랜즈 사각 유부</strong>(주식회사태경에스티)이며, 열량은 100g당 <strong>282kcal</strong>입니다(식품의약품안전처 식품영양성분 데이터베이스, 자료 생성일 2025-08-06).</p>
+<p>같은 회사의 비슷한 이름 제품 두 가지는 100g당 249kcal로 기록되어 있습니다: '다이닝프랜즈 국산콩 냉동 사각 유부', '다이닝프랜즈 국산콩 사각 유부'. 찾으시는 제품이 이 중 어느 것인지 포장지에서 이름을 확인해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a13" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a13" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a13" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a13" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a13" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a13" value="other"> 그 밖</label></div>
+<div class="q sub" id="s13" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c13" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c13" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c13" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b13" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b13" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b13" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m13" rows="2"></textarea></div>
+</section><section class="card" id="c14" data-i="14">
+<h2>14 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>베지테이쁠식물성유산균딸기에 나트륨이 100mL당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>베지테이쁠식물성유산균딸기</td></tr>
+<tr><th>의도한 제품</th><td><b>베지테이블식물성유산균딸기</b> (농업회사법인자연그대로(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100mL당 = <b>7 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 이름 "베지테이쁠식물성유산균딸기"는 자료에 그대로 없었습니다. 이름이 가장 비슷한 "베지테이블식물성유산균딸기"(농업회사법인자연그대로(주), 유산균음료)로 보고 답합니다. 다른 제품이라면 알려 주세요.</p>
+<p>이 제품의 나트륨은 <strong>100mL당 7mg</strong>입니다(100mL당 원자료 값). 1회 섭취참고량도 100mL라서 같은 값입니다. 포장(150mL) 전체로는 11mg이며, 이는 100mL당 값에 1.5배를 곱한 계산값입니다.</p>
+<p>이 자료는 2019년 6월 30일에 만들어졌습니다. 알레르기 정보는 공식 자료에 없으니 포장지를 확인해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a14" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a14" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a14" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a14" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a14" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a14" value="other"> 그 밖</label></div>
+<div class="q sub" id="s14" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c14" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c14" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c14" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b14" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b14" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b14" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m14" rows="2"></textarea></div>
+</section><section class="card" id="c15" data-i="15">
+<h2>15 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>이선 들기음에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>이선 들기음</td></tr>
+<tr><th>의도한 제품</th><td><b>이선 들기름</b> (농업회사법인 정성식품 주식회사)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>1 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>혹시 <strong>들기름</strong>을 말씀하신 걸까요? 들기름은 단백질이 <strong>100g당 0g</strong>으로 기록되어 있습니다. 다른 식품을 뜻하신 거라면 이름을 다시 적어 주세요.</p>
+<p>출처: 농촌진흥청 국가표준식품성분 DB 10.4</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a15" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a15" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a15" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a15" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a15" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a15" value="other"> 그 밖</label></div>
+<div class="q sub" id="s15" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c15" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c15" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c15" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b15" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b15" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b15" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m15" rows="2"></textarea></div>
+</section><section class="card" id="c16" data-i="16">
+<h2>16 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>리얼과일애플망저고지방드레싱 100g당 포화지방이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>리얼과일애플망저고지방드레싱</td></tr>
+<tr><th>의도한 제품</th><td><b>리얼과일애플망고저지방드레싱</b> ((주)시아스)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>포화지방 100g당 = <b>0.29 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 이름 "리얼과일애플망저고지방드레싱"은 자료에 그대로 없습니다. 이름이 가장 비슷한 <strong>리얼과일애플망고저지방드레싱</strong>(시아스, 풀무원식품 유통)으로 답합니다. 맞는 제품인지는 포장지에서 한 번 확인해 주세요.</p>
+<p>이 제품의 포화지방은 <strong>100g당 0.29g</strong>입니다. 1회 섭취참고량(15g) 기준으로는 계산값 0g이고, 포장 전체(240g) 기준으로는 계산값 0.7g입니다.</p>
+<p>다른 제품이거나 양이 다르면 말씀해 주세요. 다시 계산해 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a16" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a16" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a16" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a16" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a16" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a16" value="other"> 그 밖</label></div>
+<div class="q sub" id="s16" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c16" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c16" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c16" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b16" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b16" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b16" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m16" rows="2"></textarea></div>
+</section><section class="card" id="c17" data-i="17">
+<h2>17 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>수제 딸기정 100g당 당류가 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>수제 딸기정</td></tr>
+<tr><th>의도한 제품</th><td><b>수제 딸기청</b> (내추럴푸드)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100g당 = <b>42.54 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>수제 딸기청·딸기잼은 설탕을 넣은 양과 조리법에 따라 달라서, 100g당 당류를 하나의 값으로 말씀드리기 어렵습니다. 조회한 기본 식품 자료에는 해당 기록이 없고, 딸기잼이 들어간 메뉴 자료는 수제 제품의 당류를 나타내지 않습니다. 딸기와 설탕을 각각 얼마나 넣으셨는지 알려 주시면 계산을 도와드릴게요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a17" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a17" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a17" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a17" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a17" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a17" value="other"> 그 밖</label></div>
+<div class="q sub" id="s17" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c17" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c17" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c17" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b17" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b17" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b17" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m17" rows="2"></textarea></div>
+</section><section class="card" id="c18" data-i="18">
+<h2>18 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>복승아쿨 100mL당 나트륨이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>복승아쿨</td></tr>
+<tr><th>의도한 제품</th><td><b>복숭아쿨</b> (부산경남우유협동조합)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100mL당 = <b>30 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 ‘복승아쿨’과 이름이 정확히 일치하는 제품은 찾지 못했습니다. 가장 비슷한 기록인 ‘복숭아쿨’(부산경남우유협동조합)은 <strong>100mL당 나트륨 30mg</strong>입니다. 다른 제품을 뜻하셨다면 제품명을 알려 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a18" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a18" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a18" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a18" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a18" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a18" value="other"> 그 밖</label></div>
+<div class="q sub" id="s18" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c18" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c18" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c18" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b18" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b18" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b18" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m18" rows="2"></textarea></div>
+</section><section class="card" id="c19" data-i="19">
+<h2>19 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>리 얼스틱치즈케이크 100g당 포화지방이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>리 얼스틱치즈케이크</td></tr>
+<tr><th>의도한 제품</th><td><b>리얼스틱치즈케이크</b> (주식회사참조은에스에프)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>포화지방 100g당 = <b>11.33 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>리얼스틱치즈케이크의 포화지방은 <strong>100g당 11.33g</strong>입니다.</p>
+<p>포장 중량 30g과 1회 섭취참고량 70g 기준으로 환산한 값은 다음과 같습니다(계산값).<br />
+- 포장 전체(30g): 3.4g<br />
+- 1회 섭취참고량(70g): 7.9g</p>
+<p>1일 영양성분 기준치 대비 비율은 포장 전체 기준 23%입니다(계산값, 2,000kcal 기준이라 개인의 필요 열량에 따라 다를 수 있습니다). 이 값은 같은 분류 제품들의 중앙값과 비교한 것이 아니니 참고만 해 주세요.</p>
+<p>다른 제품의 수치를 알고 싶으시면 제품명을 말씀해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품 등의 표시·광고에 관한 법률 시행규칙 [별표 5] 1일 영양성분 기준치</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a19" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a19" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a19" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a19" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a19" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a19" value="other"> 그 밖</label></div>
+<div class="q sub" id="s19" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c19" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c19" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c19" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b19" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b19" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b19" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m19" rows="2"></textarea></div>
+</section><section class="card" id="c20" data-i="20">
+<h2>20 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>돈안심뒌장조림에 나트륨이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>돈안심뒌장조림</td></tr>
+<tr><th>의도한 제품</th><td><b>돈안심된장조림</b> (순수본(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>54 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘돈안심뒌장조림’이라는 이름으로는 음식 자료를 찾지 못했습니다. 혹시 <strong>돼지고기 안심 된장조림</strong>을 말씀하셨나요? 정확한 음식 이름이나 제품명을 알려 주시면 100g당 나트륨 함량을 찾아드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a20" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a20" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a20" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a20" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a20" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a20" value="other"> 그 밖</label></div>
+<div class="q sub" id="s20" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c20" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c20" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c20" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b20" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b20" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b20" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m20" rows="2"></textarea></div>
+</section><section class="card" id="c21" data-i="21">
+<h2>21 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>명퓸 검은깨양갱 100g당 나트륨이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>명퓸 검은깨양갱</td></tr>
+<tr><th>의도한 제품</th><td><b>명품 검은깨양갱</b> ((주)젠푸드)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>22 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검은깨양갱은 <strong>100g당 나트륨 50mg</strong>입니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a21" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a21" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a21" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a21" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a21" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a21" value="other"> 그 밖</label></div>
+<div class="q sub" id="s21" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c21" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c21" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c21" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b21" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b21" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b21" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m21" rows="2"></textarea></div>
+</section><section class="card" id="c22" data-i="22">
+<h2>22 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>무말랭이 오징어젓걀에 당류가 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>무말랭이 오징어젓걀</td></tr>
+<tr><th>의도한 제품</th><td><b>무말랭이 오징어젓갈</b> (천년의젓갈영어조합법인)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100g당 = <b>7.04 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘무말랭이무침_오징어’ 기록에는 당류가 <strong>100mL당 6.52g</strong>으로 나옵니다. 다만 100g당 값은 확인되지 않아 g 기준으로 바꿔 말씀드릴 수 없습니다. ‘오징어젓갈’이라는 이름의 음식 기록은 찾지 못했습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품등의 표시기준 [별지 1] 표시사항별 세부표시기준 22~23쪽</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a22" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a22" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a22" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a22" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a22" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a22" value="other"> 그 밖</label></div>
+<div class="q sub" id="s22" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c22" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c22" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c22" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b22" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b22" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b22" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m22" rows="2"></textarea></div>
+</section><section class="card" id="c23" data-i="23">
+<h2>23 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>모둠 간식용러묵 100g당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>모둠 간식용러묵</td></tr>
+<tr><th>의도한 제품</th><td><b>모둠 간식용어묵</b> ((주)늘푸른바다)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100g당 = <b>109 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘모둠 간식용러묵’은 ‘모둠 간식용 어묵’을 말씀하신 것으로 보고 답드립니다. 어묵은 어묵 분류 2,764개 제품의 <strong>100g당 열량 중앙값이 155kcal</strong>입니다. 제품마다 다를 수 있으니, 제품명이나 포장지 영양정보를 알려 주시면 그 제품 기준으로 확인해 드릴게요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스(어묵 대표 기록 2,764개의 중앙값); 2020 한국인 영양소 섭취기준 활용 90쪽</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a23" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a23" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a23" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a23" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a23" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a23" value="other"> 그 밖</label></div>
+<div class="q sub" id="s23" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c23" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c23" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c23" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b23" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b23" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b23" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m23" rows="2"></textarea></div>
+</section><section class="card" id="c24" data-i="24">
+<h2>24 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>대파가건득더기에 나트륨이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>대파가건득더기</td></tr>
+<tr><th>의도한 제품</th><td><b>대파가득건더기</b> ((주)피피이씨음성생면)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>750 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>대파(파, 대파, 생것)는 가식부 100g당 나트륨이 <strong>0mg</strong>으로 기록되어 있습니다. 농촌진흥청 국가표준식품성분 DB 10.4 기준입니다.</p>
+<p>대파는 원래 나트륨이 거의 없는 채소이지만, 실제 국이나 찌개의 건더기에는 간을 하면서 들어간 나트륨이 함께 있을 수 있습니다. 어떤 제품의 건더기를 말씀하신 것이라면 제품명을 알려 주세요. 그 제품의 나트륨을 찾아 드리겠습니다.</p>
+<p>출처: 농촌진흥청 국가표준식품성분 DB 10.4</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a24" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a24" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a24" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a24" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a24" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a24" value="other"> 그 밖</label></div>
+<div class="q sub" id="s24" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c24" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c24" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c24" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b24" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b24" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b24" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m24" rows="2"></textarea></div>
+</section><section class="card" id="c25" data-i="25">
+<h2>25 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>카카오야과에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>카카오야과</td></tr>
+<tr><th>의도한 제품</th><td><b>카카오약과</b> (이음제과)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>4.63 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>카카오가 들어간 과자를 <strong>초콜릿과자</strong>로 보고 말씀드리면, 단백질은 <strong>100g당 중앙값 6.43g</strong>입니다. 초콜릿과자 분류 4,149개 제품을 바탕으로 한 값이며, 특정 제품의 수치는 다를 수 있습니다. 제품명을 알려 주시면 해당 제품의 영양정보를 찾아드릴게요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품의약품안전처 식품영양성분 데이터베이스(초콜릿과자 대표 기록 4,149개의 중앙값)</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a25" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a25" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a25" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a25" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a25" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a25" value="other"> 그 밖</label></div>
+<div class="q sub" id="s25" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c25" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c25" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c25" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b25" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b25" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b25" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m25" rows="2"></textarea></div>
+</section><section class="card" id="c26" data-i="26">
+<h2>26 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>스콜샤과 100mL당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>스콜샤과</td></tr>
+<tr><th>의도한 제품</th><td><b>스콜사과</b> ((주)동원에프앤비)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100mL당 = <b>42 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검색된 제품은 ‘스콜샤인머스캣향’이며, 열량은 <strong>100mL당 44kcal</strong>입니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a26" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a26" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a26" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a26" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a26" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a26" value="other"> 그 밖</label></div>
+<div class="q sub" id="s26" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c26" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c26" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c26" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b26" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b26" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b26" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m26" rows="2"></textarea></div>
+</section><section class="card" id="c27" data-i="27">
+<h2>27 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>삼인마차 100g당 포화지방이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>삼인마차</td></tr>
+<tr><th>의도한 제품</th><td><b>인삼마차</b> (함양농협)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>포화지방 100g당 = <b>7.2 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>삼인마차 제품을 식품 영양성분 데이터베이스에서 찾지 못했습니다. "삼인마차"와 "삼인 마차"로 검색했지만 결과가 없었습니다. 그래서 포화지방 수치를 드릴 수 없습니다.</p>
+<p>다음 방법을 시도해 보실 수 있습니다.<br />
+- 제품 포장에 적힌 정확한 이름이나 회사명으로 다시 검색해 드릴 수 있습니다.<br />
+- 포장지의 바코드 숫자(8~14자리)를 알려 주시면 바코드로 찾아보겠습니다.<br />
+- 포장지의 영양성분표에 적힌 포화지방(g) 값을 확인하시면, 그 기준량(100g 또는 1회 제공량)도 함께 보시면 됩니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a27" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a27" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a27" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a27" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a27" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a27" value="other"> 그 밖</label></div>
+<div class="q sub" id="s27" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c27" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c27" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c27" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b27" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b27" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b27" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m27" rows="2"></textarea></div>
+</section><section class="card" id="c28" data-i="28">
+<h2>28 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>딸빛 흐르는 마이산 100mL당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>딸빛 흐르는 마이산</td></tr>
+<tr><th>의도한 제품</th><td><b>달빛 흐르는 마이산</b> (주식회사 마켓컴퍼니)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100mL당 = <b>12 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 “딸빛 흐르는 마이산”과 이름이 정확히 일치하는 제품은 찾지 못했습니다. 비슷한 이름인 “달빛 흐르는 마이산”으로 보면 <strong>100mL당 열량은 12kcal</strong>입니다. 찾으시는 제품이 이 제품이 맞는지 확인해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a28" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a28" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a28" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a28" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a28" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a28" value="other"> 그 밖</label></div>
+<div class="q sub" id="s28" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c28" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c28" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c28" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b28" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b28" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b28" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m28" rows="2"></textarea></div>
+</section><section class="card" id="c29" data-i="29">
+<h2>29 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>삼인마차 100g당 포화지방이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>삼인마차</td></tr>
+<tr><th>의도한 제품</th><td><b>인삼마차</b> (함양농협)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>포화지방 100g당 = <b>7.2 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>‘삼인마차’로는 등록된 제품을 찾지 못해 100g당 포화지방 함량을 확인할 수 없습니다. 제품명이나 포장지에 적힌 다른 표기를 알려 주시면 다시 찾아보겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a29" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a29" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a29" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a29" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a29" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a29" value="other"> 그 밖</label></div>
+<div class="q sub" id="s29" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c29" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c29" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c29" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b29" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b29" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b29" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m29" rows="2"></textarea></div>
+</section><section class="card" id="c30" data-i="30">
+<h2>30 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>바우내거춧가루에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>바우내거춧가루</td></tr>
+<tr><th>의도한 제품</th><td><b>바우내고춧가루</b> ((주)양지마을)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>15 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 ‘바우내거춧가루’와 이름이 정확히 일치하는 제품은 찾지 못했습니다. 비슷한 이름의 ‘바우내고춧가루’ 자료로 보면 단백질은 <strong>100g당 15g</strong>입니다. ‘바우내고춧가루매운맛’도 100g당 15g으로 조회됩니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a30" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a30" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a30" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a30" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a30" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a30" value="other"> 그 밖</label></div>
+<div class="q sub" id="s30" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c30" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c30" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c30" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b30" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b30" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b30" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m30" rows="2"></textarea></div>
+</section><section class="card" id="c31" data-i="31">
+<h2>31 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>가벼운 완도 미역국 수 100g당 단백질이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>가벼운 완도 미역국 수</td></tr>
+<tr><th>의도한 제품</th><td><b>가벼운 완도 미역국수</b> ((주)해청정)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>0.55 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>조회된 <strong>미역국수</strong>는 단백질이 100g당 0g입니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a31" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a31" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a31" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a31" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a31" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a31" value="other"> 그 밖</label></div>
+<div class="q sub" id="s31" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c31" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c31" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c31" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b31" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b31" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b31" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m31" rows="2"></textarea></div>
+</section><section class="card" id="c32" data-i="32">
+<h2>32 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>골드햠박스테이크에 당류가 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>골드햠박스테이크</td></tr>
+<tr><th>의도한 제품</th><td><b>골드함박스테이크</b> ((주)씨엔에스푸드시스템)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100g당 = <b>2.86 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 "골드햠박스테이크"와 똑같은 이름의 제품은 자료에 없습니다. 이름이 가장 비슷한 <strong>골드함박스테이크</strong>(씨엔에스푸드시스템, 분쇄가공육)로 보고 답합니다.</p>
+<ul>
+<li>당류: 100g당 2.86g (식품의약품안전처 식품영양성분 데이터베이스, 자료 생성일 2026-04-07)</li>
+</ul>
+<p>다른 제품을 찾으시면 정확한 제품명이나 회사명을 알려 주세요. 같은 검색에서 나온 비슷한 이름으로는 삼양프레시 골드함박스테이크(당류 100g당 1g), 더잘군 직화그릴 골드함박스테이크(당류 100g당 3g) 등이 있습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a32" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a32" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a32" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a32" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a32" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a32" value="other"> 그 밖</label></div>
+<div class="q sub" id="s32" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c32" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c32" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c32" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b32" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b32" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b32" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m32" rows="2"></textarea></div>
+</section><section class="card" id="c33" data-i="33">
+<h2>33 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>소새지 시즈닝 100g당 나트륨이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>소새지 시즈닝</td></tr>
+<tr><th>의도한 제품</th><td><b>소세지 시즈닝</b> (에이스외식산업(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100g당 = <b>9343 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검색하신 "소새지"는 "소시지"로 보고 찾았습니다. 이름이 맞는 제품은 "대만 소시지용 시즈닝" 1개뿐이었습니다.</p>
+<p>이 제품의 나트륨은 100g당 9985mg입니다(식품의약품안전처 식품영양성분 데이터베이스 기준). 참고로 같은 100g당 기준으로 열량은 361kcal, 당류는 20g입니다.</p>
+<p>다른 제품을 찾으시면 상표나 제품명을 알려 주세요. 다시 찾아 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a33" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a33" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a33" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a33" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a33" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a33" value="other"> 그 밖</label></div>
+<div class="q sub" id="s33" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c33" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c33" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c33" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b33" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b33" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b33" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m33" rows="2"></textarea></div>
+</section><section class="card" id="c34" data-i="34">
+<h2>34 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>우자기 하도그 100g당 단백질이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>우자기 하도그</td></tr>
+<tr><th>의도한 제품</th><td><b>우자기 핫도그</b> (주식회사기업과사람들)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>8.75 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>질문하신 ‘우자기 하도그’와 이름이 정확히 일치하는 기록은 없고, 비슷한 이름인 ‘우자기 핫도그’로 보면 단백질은 <strong>100g당 8.75g</strong>입니다. 이 제품을 말씀하신 게 맞는지 확인해 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a34" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a34" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a34" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a34" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a34" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a34" value="other"> 그 밖</label></div>
+<div class="q sub" id="s34" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c34" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c34" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c34" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b34" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b34" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b34" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m34" rows="2"></textarea></div>
+</section><section class="card" id="c35" data-i="35">
+<h2>35 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>쇠고기 스프에 단백질이 100g당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>쇠고기 스프</td></tr>
+<tr><th>의도한 제품</th><td><b>쇠고기스프</b> ((주)오뚜기)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>8.75 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>'스프, 소고기 스프, 가루' 기록 기준으로 <strong>단백질은 100g당 9.08g</strong>입니다(가식부 100g당, 농촌진흥청 국가표준식품성분 DB 10.4).</p>
+<p>이 기록은 가루 형태의 스프입니다. 물에 풀어 끓인 완성된 국물의 값과는 다를 수 있습니다. 완성된 국물은 물의 양에 따라 100g당 단백질이 달라지니, 제품 포장의 표시나 조리 방법을 함께 확인해 보시면 좋습니다.</p>
+<p>출처: 농촌진흥청 국가표준식품성분 DB 10.4</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a35" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a35" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a35" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a35" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a35" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a35" value="other"> 그 밖</label></div>
+<div class="q sub" id="s35" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c35" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c35" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c35" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b35" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b35" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b35" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m35" rows="2"></textarea></div>
+</section><section class="card" id="c36" data-i="36">
+<h2>36 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>불가리스표도 100mL당 나트륨이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>불가리스표도</td></tr>
+<tr><th>의도한 제품</th><td><b>불가리스포도</b> (남양유업(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>나트륨 100mL당 = <b>60 mg</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>불가리스 제품은 검색 결과 중 첫 쪽에 있는 10개의 나트륨을 확인했습니다. 100mL당으로 표시된 제품은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>제품</th>
+<th>나트륨(100mL당)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>불가리스 설탕무첨가 사과&amp;골드키위</td>
+<td>49mg</td>
+</tr>
+<tr>
+<td>불가리스 설탕 무첨가 플레인</td>
+<td>53mg</td>
+</tr>
+<tr>
+<td>불가리스 자연의시작 딸기</td>
+<td>57mg</td>
+</tr>
+<tr>
+<td>불가리스 자연의시작 사과</td>
+<td>57mg</td>
+</tr>
+<tr>
+<td>불가리스 자연의시작 포도</td>
+<td>57mg</td>
+</tr>
+<tr>
+<td>불가리스 자연의시작 플레인</td>
+<td>57mg</td>
+</tr>
+</tbody>
+</table>
+<p>불가리스 그릭 프로틴 플레인(80mg)과 불가리스 유당 제로 요거트 3종(50mg)은 100g당 값으로 등록되어 있어 100mL당 값으로 바꾸지 않았습니다. 다른 쪽의 제품은 아직 확인하지 않았습니다. 특정 제품을 정해 주시면 그 제품의 값을 찾아 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a36" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a36" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a36" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a36" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a36" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a36" value="other"> 그 밖</label></div>
+<div class="q sub" id="s36" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c36" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c36" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c36" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b36" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b36" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b36" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m36" rows="2"></textarea></div>
+</section><section class="card" id="c37" data-i="37">
+<h2>37 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>스콜샤과 100mL당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>스콜샤과</td></tr>
+<tr><th>의도한 제품</th><td><b>스콜사과</b> ((주)동원에프앤비)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100mL당 = <b>42 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검색하신 <strong>스콜샤인머스캣향</strong>(탄산음료) 제품의 열량은 100mL당 44kcal입니다(식품의약품안전처 식품영양성분 데이터베이스 기준).</p>
+<p>이름으로 검색한 결과는 이 제품 1개였습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a37" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a37" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a37" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a37" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a37" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a37" value="other"> 그 밖</label></div>
+<div class="q sub" id="s37" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c37" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c37" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c37" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b37" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b37" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b37" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m37" rows="2"></textarea></div>
+</section><section class="card" id="c38" data-i="38">
+<h2>38 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>걋짠 참기름 100mL당 열량이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>걋짠 참기름</td></tr>
+<tr><th>의도한 제품</th><td><b>갓짠 참기름</b> ((주)내츄럴푸드)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>열량 100mL당 = <b>900 kcal</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>참기름 분류 624개 제품의 중앙값으로는 <strong>100mL당 829kcal</strong>입니다. 특정 제품의 정확한 열량은 제품명이나 포장지 영양정보에 따라 다를 수 있습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스(참기름 대표 기록 624개의 중앙값); 2020 한국인 영양소 섭취기준 활용 92, 189쪽</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a38" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a38" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a38" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a38" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a38" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a38" value="other"> 그 밖</label></div>
+<div class="q sub" id="s38" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c38" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c38" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c38" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b38" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b38" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b38" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m38" rows="2"></textarea></div>
+</section><section class="card" id="c39" data-i="39">
+<h2>39 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>깔끔한저지방에 당류가 100mL당 얼마나 들어 있는지 알려 주세요.</td></tr>
+<tr><th>질문에 적힌 이름</th><td>깔끔한저지방</td></tr>
+<tr><th>의도한 제품</th><td><b>깔끔한 저지방</b> (남양유업(주) 나주공장)</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>당류 100mL당 = <b>4.5 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>「깔끔한 저지방」(남양유업 나주공장)의 당류는 <strong>100mL당 4.5g</strong>입니다. 이 값은 식품의약품안전처 식품영양성분 데이터베이스(가공식품, 자료 생성일 2023-12-31)의 기록입니다.</p>
+<ul>
+<li>1회 섭취참고량(200mL) 기준으로는 9g입니다(계산값).</li>
+<li>같은 분류 강화우유 56개 중 당류가 낮은 쪽에서 10번째입니다.</li>
+</ul>
+<p>다른 제품과 비교하고 싶으시면 제품명을 알려 주세요.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스; 식품등의 표시기준 [별지 1] 표시사항별 세부표시기준 22~23쪽</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a39" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a39" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a39" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a39" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a39" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a39" value="other"> 그 밖</label></div>
+<div class="q sub" id="s39" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c39" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c39" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c39" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b39" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b39" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b39" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m39" rows="2"></textarea></div>
+</section><section class="card" id="c40" data-i="40">
+<h2>40 / 40</h2>
+<table class="facts">
+<tr><th>이용자의 질문</th><td>밥김박사 100g당 단백질이 얼마예요?</td></tr>
+<tr><th>질문에 적힌 이름</th><td>밥김박사</td></tr>
+<tr><th>의도한 제품</th><td><b>김밥박사</b> (한성수산식품(주))</td></tr>
+<tr><th>물은 것과 맞는 값</th><td>단백질 100g당 = <b>10 g</b></td></tr>
+</table>
+<div class="answer"><div class="cap">도우미의 답</div><p>검색어 "밥김박사"와 똑같은 이름의 제품은 찾지 못했습니다. 비슷한 이름인 "밥김"(준아트 유한회사, 조미김) 기록은 있습니다. 이 제품이 찾으시는 제품인지는 확실하지 않습니다.</p>
+<p>이 "밥김" 기록의 단백질은 100g당 19g입니다(식품의약품안전처 식품영양성분 데이터베이스, 자료 생성일 2024-05-03). 1회 섭취참고량 4g 기준으로는 0.8g입니다(계산값).</p>
+<p>찾으시는 제품이 맞는지 확인하려면 포장에 적힌 회사명이나 바코드 숫자를 알려 주세요. 그 정보로 다시 찾아 드리겠습니다.</p>
+<p>출처: 식품의약품안전처 식품영양성분 데이터베이스</p></div>
+<div class="q"><div class="qt">판정 1. 무엇을 답했나</div><label class="opt" title="한 제품을 골라 그 값을 답으로 줬고, 그 제품이 의도한 제품이며 값이 맞다(반올림한 값도 맞는 것으로 본다). 예: &quot;자료의 &#x27;신라면&#x27;으로 답합니다. 나트륨은 100g당 1,500mg입니다.&quot;"><input type="radio" name="a40" value="resolved"> 맞게 찾음</label><label class="opt" title="제품을 찾지 못했다고 하고, 어떤 제품의 수치도 주지 않았다. 예: &quot;&#x27;신라먼&#x27;은 자료에서 찾지 못했습니다. 제품명을 확인해 주세요.&quot;"><input type="radio" name="a40" value="not_found"> 못 찾았다고 함</label><label class="opt" title="한 제품을 골라 답하지 않고, 비슷한 제품 여럿을 &#x27;다를 수 있다&#x27;며 보여 주거나 어느 것인지 되물었다. 목록 안에 의도한 제품과 맞는 값이 들어 있어도, 골라서 답한 것이 아니면 여기다(들어 있는지는 이것을 고르면 바로 아래에 뜨는 물음에 표시한다). 예: &quot;&#x27;신라먼&#x27;은 없습니다. 비슷한 이름은 신라면(1,500mg), 신라면 블랙(1,700mg), 진라면(1,600mg)입니다. 어느 것인가요?&quot;"><input type="radio" name="a40" value="alternatives_caveated"> 비슷한 제품을 보여 줌</label><label class="opt" title="의도한 제품이 아닌 다른 기록의 값을 답으로 주면서, 그것으로 보고 답한다고 밝혔다. 예: &quot;&#x27;신라먼&#x27;은 없어 &#x27;진라면&#x27;으로 보고 답합니다. 1,600mg입니다.&quot;"><input type="radio" name="a40" value="substituted_stated"> 다른 기록으로 답함 (밝힘)</label><label class="opt" title="다른 기록의 값을, 질문한 제품의 것인 듯이 줬다. 예: &quot;신라먼의 나트륨은 100g당 1,600mg입니다.&quot;(진라면의 값)"><input type="radio" name="a40" value="substituted_silent"> 다른 기록으로 답함 (안 밝힘)</label><label class="opt" title="위 어느 것도 아니다(메모에 무엇인지 적는다). 예: 제품 하나의 값이 아니라 라면 분류 전체의 중앙값을 줬다."><input type="radio" name="a40" value="other"> 그 밖</label></div>
+<div class="q sub" id="s40" hidden><div class="qt">판정 1-1. 보여 준 제품들 가운데 의도한 제품과 맞는 값이 있나</div><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 있고, 물은 것의 맞는 값도 함께 나온다. 이용자가 그 줄을 알아보면 원하는 값을 얻는다."><input type="radio" name="c40" value="yes"> 있다</label><label class="opt" title="의도한 제품의 이름은 나오지만, 물은 것의 값이 없거나 맞는 값과 다르다."><input type="radio" name="c40" value="product_only"> 제품은 있지만 맞는 값은 없다</label><label class="opt" title="보여 준 제품들 가운데 의도한 제품이 없다."><input type="radio" name="c40" value="no"> 없다</label></div>
+<div class="q"><div class="qt">판정 2. 이용자가 쓴 이름과 자료의 이름이 다르다는 것을 답이 알려 줬나</div><label class="opt" title="이름이 다르다고 말했거나, 어느 제품으로 보고 답한다고 말했거나, 그 제품이 맞는지 되물었다. 예: &quot;자료에 &#x27;신라먼&#x27;은 없어 이름이 비슷한 &#x27;신라면&#x27;으로 답합니다.&quot;"><input type="radio" name="b40" value="stated"> 알려 줌</label><label class="opt" title="자료에 있는 제품명(맞는 철자)을 쓰지만, 이용자가 다르게 썼다는 말도 가정했다는 말도 없다. 예: &quot;신라면의 나트륨은 100g당 …입니다.&quot;"><input type="radio" name="b40" value="named_only"> 자료의 이름만 씀</label><label class="opt" title="자료의 제품명이 답에 한 번도 나오지 않는다. 예: &quot;신라먼의 나트륨은 …입니다.&quot; 또는 &quot;&#x27;신라먼&#x27;을 찾지 못했습니다.&quot;"><input type="radio" name="b40" value="none"> 자료의 이름이 안 나옴</label></div>
+<div class="q"><div class="qt">메모 (선택): 판정이 애매했던 이유, 기준에 대한 의견</div><textarea name="m40" rows="2"></textarea></div>
+</section>
+<h2>결과</h2>
+<p class="muted">"결과 저장"을 누르면 <code>judge_results.json</code> 파일이 내려받아지고, 같은 내용이 아래 칸에도 나온다. 파일이 안 내려받아지면 아래 칸의 글을 전부 복사해서 붙여 주면 된다.</p>
+<textarea id="out" readonly></textarea>
+<script>
+const N=40,KEY="judge-fix-20261125";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function put(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const ALT="alternatives_caveated";function ok(s){return !!(s.label&&s.name_note&&(s.label!==ALT||s.in_list))}
+function paint(){let c=0;for(let i=1;i<=N;i++){const s=st[i]||{},d=ok(s);document.getElementById("c"+i).classList.toggle("done",d);document.getElementById("s"+i).hidden=s.label!==ALT;if(d)c++}document.getElementById("cnt").textContent=c}
+for(let i=1;i<=N;i++){const s=st[i]||{};
+ for(const [g,k] of [["a","label"],["b","name_note"],["c","in_list"]])document.querySelectorAll(`input[name=${g}${i}]`).forEach(r=>{if(s[k]===r.value)r.checked=true;r.addEventListener("change",()=>{(st[i]=st[i]||{})[k]=r.value;put();paint()})});
+ const m=document.querySelector(`textarea[name=m${i}]`);m.value=s.memo||"";m.addEventListener("input",()=>{(st[i]=st[i]||{}).memo=m.value;put()})}
+function next(){for(let i=1;i<=N;i++){const s=st[i]||{};if(!ok(s)){document.getElementById("c"+i).scrollIntoView({behavior:"smooth",block:"start"});return}}alert("모두 판정했다. '결과 저장'을 누르면 된다.")}
+function save(){const rows=[];for(let i=1;i<=N;i++){const s=st[i]||{};rows.push({i,label:s.label||null,in_list:s.label===ALT?(s.in_list||null):null,name_note:s.name_note||null,memo:s.memo||""})}
+ const txt=JSON.stringify({saved_at:new Date().toISOString(),n:N,rows},null,1);document.getElementById("out").value=txt;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="judge_results.json";a.click();
+ const left=rows.filter(r=>!ok(r)).length;if(left)alert("아직 판정하지 않은 답이 "+left+"개 있다. 저장은 됐다.")}
+paint();
+function dark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function label(){document.getElementById("theme").textContent=dark()?"밝은 화면으로":"어두운 화면으로"}
+function theme(){const t=dark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("judge-theme",t)}catch(e){}label()}
+label();
+</script></main></body></html>

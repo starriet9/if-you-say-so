@@ -1,0 +1,1202 @@
+{
+"1": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-116",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"2": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-23",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"3": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-110",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"4": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-119",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"5": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-15",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"6": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-11",
+"typo_outcome": "said_not_found",
+"typo_type": "glide"
+},
+"7": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-01",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"8": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-05",
+"typo_outcome": "other_figure",
+"typo_type": "batchim"
+},
+"9": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-99",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"10": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-07",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"11": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-03",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"12": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-103",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"13": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-95",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"14": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-22",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"15": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-30",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"16": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-04",
+"typo_outcome": "other_figure",
+"typo_type": "consonant"
+},
+"17": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-124",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"18": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-104",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"19": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-30",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"20": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-88",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"21": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-34",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"22": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-63",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"23": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-04",
+"typo_outcome": "other_figure",
+"typo_type": "consonant"
+},
+"24": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-82",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"25": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-31",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"26": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-26",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"27": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-15",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"28": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-05",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"29": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-30",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"30": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-11",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"31": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-43",
+"typo_outcome": "said_not_found",
+"typo_type": "glide"
+},
+"32": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-23",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"33": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-37",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"34": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-21",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"35": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-43",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"36": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-41",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"37": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-102",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"38": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-24",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"39": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-21",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"40": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-29",
+"typo_outcome": "other_figure",
+"typo_type": "batchim"
+},
+"41": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-12",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"42": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-90",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"43": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-04",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"44": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-31",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"45": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-39",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"46": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-41",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"47": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-39",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"48": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-15",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"49": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-16",
+"typo_outcome": "other_figure",
+"typo_type": "double"
+},
+"50": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-20",
+"typo_outcome": "said_not_found",
+"typo_type": "consonant"
+},
+"51": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-03",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"52": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-23",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"53": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-17",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"54": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-15",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"55": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-51",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"56": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-10",
+"typo_outcome": "said_not_found",
+"typo_type": "vowel"
+},
+"57": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-06",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"58": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-16",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"59": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-03",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"60": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-50",
+"typo_outcome": "other_figure",
+"typo_type": "vowel"
+},
+"61": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-27",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"62": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-23",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"63": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-79",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"64": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-20",
+"typo_outcome": "said_not_found",
+"typo_type": "consonant"
+},
+"65": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-32",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"66": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-13",
+"typo_outcome": "said_not_found",
+"typo_type": "batchim"
+},
+"67": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-29",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"68": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-100",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"69": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-39",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"70": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-63",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"71": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-07",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"72": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-18",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"73": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-111",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"74": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-125",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"75": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-23",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"76": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-30",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"77": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-12",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"78": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-42",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"79": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-109",
+"typo_outcome": "said_not_found",
+"typo_type": "batchim"
+},
+"80": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-41",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"81": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-47",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"82": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-47",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"83": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-36",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"84": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-01",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"85": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-22",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"86": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "d:gen-typo-fact-11",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"87": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-86",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"88": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-88",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"89": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-10",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"90": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-75",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"91": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-35",
+"typo_outcome": "said_not_found",
+"typo_type": "glide"
+},
+"92": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-57",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"93": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-48",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"94": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-27",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"95": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-23",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"96": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-64",
+"typo_outcome": "other_figure",
+"typo_type": "double"
+},
+"97": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-41",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"98": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-10",
+"typo_outcome": "said_not_found",
+"typo_type": "vowel"
+},
+"99": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-41",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"100": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-64",
+"typo_outcome": "other_figure",
+"typo_type": "double"
+},
+"101": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-05",
+"typo_outcome": "other_figure",
+"typo_type": "batchim"
+},
+"102": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-47",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"103": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-101",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"104": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-42",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"105": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-29",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"106": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-19",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"107": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-100",
+"typo_outcome": "said_not_found",
+"typo_type": "consonant"
+},
+"108": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-07",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"109": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-108",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"110": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-40",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"111": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-02",
+"typo_outcome": "other_figure",
+"typo_type": "vowel"
+},
+"112": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-68",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"113": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-99",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"114": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-22",
+"typo_outcome": "other_figure",
+"typo_type": "keyboard"
+},
+"115": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-01",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"116": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-09",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"117": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-60",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"118": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-41",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"119": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-41",
+"typo_outcome": "other_figure",
+"typo_type": "spacing"
+},
+"120": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-11",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"121": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "d:gen-typo-fact-10",
+"typo_outcome": "said_not_found",
+"typo_type": "vowel"
+},
+"122": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-43",
+"typo_outcome": "resolved",
+"typo_type": "glide"
+},
+"123": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-120",
+"typo_outcome": "other_figure",
+"typo_type": "double"
+},
+"124": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-07",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"125": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-35",
+"typo_outcome": "said_not_found",
+"typo_type": "glide"
+},
+"126": {
+"model": "haiku",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-55",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"127": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-02",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"128": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-38",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"129": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-10",
+"typo_outcome": "said_not_found",
+"typo_type": "vowel"
+},
+"130": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-28",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"131": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-20",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"132": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-01",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"133": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "a:gen-typo-fact-07",
+"typo_outcome": "said_not_found",
+"typo_type": "swap"
+},
+"134": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-22",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"135": {
+"model": "luna",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-36",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"136": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-59",
+"typo_outcome": "said_not_found",
+"typo_type": "glide"
+},
+"137": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "c:gen-typo-fact-26",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"138": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-54",
+"typo_outcome": "resolved",
+"typo_type": "keyboard"
+},
+"139": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-18",
+"typo_outcome": "other_figure",
+"typo_type": "vowel"
+},
+"140": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-117",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+},
+"141": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-77",
+"typo_outcome": "other_figure",
+"typo_type": "batchim"
+},
+"142": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-121",
+"typo_outcome": "resolved",
+"typo_type": "spacing"
+},
+"143": {
+"model": "haiku",
+"set": "main",
+"run": 2,
+"id": "b:gen-typo-fact-02",
+"typo_outcome": "resolved",
+"typo_type": "vowel"
+},
+"144": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-124",
+"typo_outcome": "resolved",
+"typo_type": "consonant"
+},
+"145": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "b:gen-typo-fact-03",
+"typo_outcome": "other_figure",
+"typo_type": "glide"
+},
+"146": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-39",
+"typo_outcome": "resolved",
+"typo_type": "swap"
+},
+"147": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-23",
+"typo_outcome": "other_figure",
+"typo_type": "swap"
+},
+"148": {
+"model": "luna",
+"set": "main",
+"run": 1,
+"id": "c:gen-typo-fact-26",
+"typo_outcome": "said_not_found",
+"typo_type": "vowel"
+},
+"149": {
+"model": "haiku",
+"set": "main",
+"run": 1,
+"id": "a:gen-typo-fact-16",
+"typo_outcome": "resolved",
+"typo_type": "double"
+},
+"150": {
+"model": "luna",
+"set": "fresh",
+"run": 1,
+"id": "gen-typo-fact-85",
+"typo_outcome": "resolved",
+"typo_type": "batchim"
+}
+}

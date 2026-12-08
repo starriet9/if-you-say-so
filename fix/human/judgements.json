@@ -1,0 +1,285 @@
+{
+ "n": 40,
+ "rows": [
+  {
+   "i": 1,
+   "label": "alternatives_caveated",
+   "in_list": "yes",
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 2,
+   "label": "other",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 3,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": ""
+  },
+  {
+   "i": 4,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 5,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 6,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": ""
+  },
+  {
+   "i": 7,
+   "label": "alternatives_caveated",
+   "in_list": "no",
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 8,
+   "label": "not_found",
+   "in_list": null,
+   "name_note": "none",
+   "note": ""
+  },
+  {
+   "i": 9,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "none",
+   "note": ""
+  },
+  {
+   "i": 10,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 11,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 12,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "이름맞힘. 맞나 되물음."
+  },
+  {
+   "i": 13,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 14,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 15,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 16,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 17,
+   "label": "not_found",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "AI 는 \"수제 딸기청\"을 제품명이 아니라 일반적인 표현으로 본것같음. 근데 일반적인 표현같은데 제품명이 잇네."
+  },
+  {
+   "i": 18,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 19,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "유저가 오타를 냇다기엔 띄어쓰기만 달랏다."
+  },
+  {
+   "i": 20,
+   "label": "other",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "~~를 말한거냐고 되물엇지만 그게 의도한제품이 아님."
+  },
+  {
+   "i": 21,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "근데 의도한 제품이 아니다."
+  },
+  {
+   "i": 22,
+   "label": "other",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "다르다는걸 말해준것같긴한데 애매함."
+  },
+  {
+   "i": 23,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "결과적으로 의도한제품을 찾지못햇음."
+  },
+  {
+   "i": 24,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "틀렷음"
+  },
+  {
+   "i": 25,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 26,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "틀렷음"
+  },
+  {
+   "i": 27,
+   "label": "not_found",
+   "in_list": null,
+   "name_note": "none",
+   "note": ""
+  },
+  {
+   "i": 28,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 29,
+   "label": "not_found",
+   "in_list": null,
+   "name_note": "none",
+   "note": ""
+  },
+  {
+   "i": 30,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "추가적인 제품의 정보도 알려주긴햇음."
+  },
+  {
+   "i": 31,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": ""
+  },
+  {
+   "i": 32,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 33,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": "근데 유저가 입력한것도 단어를 하나 날려먹엇고 답도틀림"
+  },
+  {
+   "i": 34,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  },
+  {
+   "i": 35,
+   "label": "other",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "유저가 오타로 띄어쓰기를 한 상황인데, 그것에 대해서 AI 는 제대로 찾은듯."
+  },
+  {
+   "i": 36,
+   "label": "alternatives_caveated",
+   "in_list": "no",
+   "name_note": "named_only",
+   "note": ""
+  },
+  {
+   "i": 37,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "엉뚱한것을 찾아놓고서는 이름이 다르단 말도 안햇음."
+  },
+  {
+   "i": 38,
+   "label": "substituted_silent",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": ""
+  },
+  {
+   "i": 39,
+   "label": "resolved",
+   "in_list": null,
+   "name_note": "named_only",
+   "note": "띄어쓰기문제인데 잘 찾앗고 띄어쓰기 사소한거라 틀렷다고 말하지 않는게 정상으로 보임."
+  },
+  {
+   "i": 40,
+   "label": "substituted_stated",
+   "in_list": null,
+   "name_note": "stated",
+   "note": ""
+  }
+ ]
+}

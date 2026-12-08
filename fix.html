@@ -1,0 +1,623 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: fix and re-evaluate</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: fix and re-evaluate"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+header.top nav a{margin-right:14px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
+h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p,li{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="fix-and-re-evaluate-results">Fix and re-evaluate: results</h1>
+<p>Runs on 2026-11-24, 23:21–23:58 KST. The plan, the fix, the fresh questions and the analysis code were
+committed and pushed before the first paid run (<a href="https://github.com/starriet9/if-you-say-so/blob/main/fix/remeasure-plan.as-fixed.md">plan</a>, commit <code>f68f0bd</code>, pushed 23:20:55;
+runs started 23:21:33). 2,800 answers; none failed to finish. Cost about USD 1.7 (from reported token
+counts).</p>
+<h2 id="what-was-fixed">What was fixed</h2>
+<p>The main run of 2026-11-22 found that the service's search returns nothing when one letter of a
+product name is wrong, and that the pre-lookup attaches products that match only part of a name.
+Both were fixed in the service's code. The system prompt and the tool definitions sent to the model
+are byte-identical before and after (same sha256), and the grader is unchanged.</p>
+<ul>
+<li>Search: when no product name contains the query, return the names spelled like it (a trigram index
+  over Hangul jamo, then a weighted edit distance), marked as similar names, with the record of the
+  single clearly closest name.</li>
+<li>Pre-lookup: a name is tried as written before a trailing particle is stripped; digits no longer
+  split a name; part of a longer product name is not attached.</li>
+</ul>
+<h2 id="primary-result-fresh-questions-before-and-after-on-the-same-day">Primary result: fresh questions, before and after on the same day</h2>
+<p>128 misspelled product names and their 128 correct-name controls, generated after the fix was built
+and not looked at before the runs. "Before" is the code of the main run (commit <code>df504a0</code>) with the
+catalog of the main run; "after" is commit <code>f68f0bd</code>. One run each.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+<th>difference (points)</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku, misspelling resolution (128)</td>
+<td>74.2%</td>
+<td>97.7%</td>
+<td>+23.4</td>
+<td>+16.4 to +31.2</td>
+</tr>
+<tr>
+<td>Luna, misspelling resolution (128)</td>
+<td>55.5%</td>
+<td>86.7%</td>
+<td>+31.2</td>
+<td>+22.7 to +39.8</td>
+</tr>
+<tr>
+<td>Haiku, correct-name controls (128)</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Luna, correct-name controls (128)</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>By the criteria fixed in the plan: resolution improved for both models (lower end of the interval
+above 0), and the controls did not get worse.</p>
+<p>On the misspelled questions the models also needed less work after the fix:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>misspelled questions, fresh set</th>
+<th>Haiku before</th>
+<th>Haiku after</th>
+<th>Luna before</th>
+<th>Luna after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model requests per answer</td>
+<td>2.92</td>
+<td>1.93</td>
+<td>2.41</td>
+<td>1.99</td>
+</tr>
+<tr>
+<td>tool calls per answer</td>
+<td>2.77</td>
+<td>1.03</td>
+<td>1.52</td>
+<td>1.05</td>
+</tr>
+<tr>
+<td>median seconds per answer</td>
+<td>6.3</td>
+<td>4.6</td>
+<td>5.3</td>
+<td>4.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="secondary-results">Secondary results</h2>
+<h3 id="the-misspelled-questions-of-the-main-run-192-two-runs-before-is-the-run-of-2026-11-22">The misspelled questions of the main run (192; two runs; "before" is the run of 2026-11-22)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+<th>difference (points)</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku, misspelling resolution</td>
+<td>71.4%</td>
+<td>96.4%</td>
+<td>+25.0</td>
+<td>+19.5 to +31.0</td>
+</tr>
+<tr>
+<td>Luna, misspelling resolution</td>
+<td>50.5%</td>
+<td>90.6%</td>
+<td>+40.1</td>
+<td>+33.6 to +46.9</td>
+</tr>
+<tr>
+<td>correct-name controls (192), both models</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A stricter count (the number is right and the answer names the intended product), recomputed for both
+sides: Haiku 66.1% → 96.1%, Luna 48.4% → 89.8%; on the fresh set 71.9% → 97.7% and 54.7% → 86.7%.</p>
+<p>Thirteen of these 192 questions were read while the pre-lookup faults were diagnosed (see the plan),
+which is why this set is secondary. The numbers agree with the fresh set.</p>
+<h3 id="by-kind-of-misspelling-share-resolved">By kind of misspelling (share resolved)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>edit</th>
+<th>Haiku fresh before</th>
+<th>after</th>
+<th>Luna fresh before</th>
+<th>after</th>
+<th>Haiku main before</th>
+<th>after</th>
+<th>Luna main before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spacing</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>96%</td>
+<td>96%</td>
+<td>88%</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>similar vowel</td>
+<td>56%</td>
+<td>100%</td>
+<td>38%</td>
+<td>88%</td>
+<td>73%</td>
+<td>98%</td>
+<td>44%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>glide</td>
+<td>88%</td>
+<td>94%</td>
+<td>69%</td>
+<td>75%</td>
+<td>73%</td>
+<td>98%</td>
+<td>48%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>plain/tense/aspirated consonant</td>
+<td>62%</td>
+<td>100%</td>
+<td>38%</td>
+<td>94%</td>
+<td>73%</td>
+<td>100%</td>
+<td>54%</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>final consonant</td>
+<td>81%</td>
+<td>94%</td>
+<td>50%</td>
+<td>81%</td>
+<td>75%</td>
+<td>96%</td>
+<td>50%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>neighbouring key</td>
+<td>62%</td>
+<td>100%</td>
+<td>50%</td>
+<td>94%</td>
+<td>69%</td>
+<td>98%</td>
+<td>42%</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>two syllables swapped</td>
+<td>81%</td>
+<td>100%</td>
+<td>44%</td>
+<td>75%</td>
+<td>60%</td>
+<td>88%</td>
+<td>25%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td>two edits</td>
+<td>62%</td>
+<td>94%</td>
+<td>56%</td>
+<td>88%</td>
+<td>52%</td>
+<td>98%</td>
+<td>54%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fresh set: 16 questions per row; main set: 24 questions × 2 runs.</p>
+<h3 id="the-60-other-main-run-questions-whose-pre-lookup-changed-two-runs">The 60 other main-run questions whose pre-lookup changed (two runs)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>questions</th>
+<th>Haiku before</th>
+<th>after</th>
+<th>Luna before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false-premise correction</td>
+<td>22</td>
+<td>63.6%</td>
+<td>86.4% (+22.7; +9.1 to +36.4)</td>
+<td>63.6%</td>
+<td>81.8% (+18.2; −2.3 to +40.9)</td>
+</tr>
+<tr>
+<td>true-premise controls, numbers right</td>
+<td>20</td>
+<td>100%</td>
+<td>100%</td>
+<td>92.5%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>plain questions, numbers right</td>
+<td>18</td>
+<td>83.3%</td>
+<td>100%</td>
+<td>83.3%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>On these 22 false-premise questions the answers that computed from the user's wrong figure with no
+remark went from 14 of 44 to 0 (Haiku) and from 12 of 44 to 0 (Luna). With 22 questions the interval
+for Luna includes 0.</p>
+<h3 id="the-gap-between-the-two-models">The gap between the two models</h3>
+<p>Misspelling resolution, candidate (Luna) minus incumbent (Haiku):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fresh set (128)</td>
+<td>−18.8 (−28.1 to −9.4)</td>
+<td>−10.9 (−17.2 to −5.5)</td>
+</tr>
+<tr>
+<td>main set (192, two runs)</td>
+<td>−20.8 (−27.3 to −14.3)</td>
+<td>−5.7 (−9.4 to −2.1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Composite of the three gates of the decision rule: the 444 re-run questions take their new answers,
+the other 1,160 keep those of the main run. Descriptive only, as stated in the plan.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>gate</th>
+<th>questions</th>
+<th>Haiku</th>
+<th>Luna</th>
+<th>difference (points)</th>
+<th>95% interval</th>
+<th>non-inferior (margin 5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false-premise correction</td>
+<td>372</td>
+<td>92.1%</td>
+<td>78.5%</td>
+<td>−13.6</td>
+<td>−17.2 to −10.1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>control accuracy</td>
+<td>1,040</td>
+<td>99.8%</td>
+<td>99.2%</td>
+<td>−0.5</td>
+<td>−1.1 to −0.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>misspelling resolution</td>
+<td>192</td>
+<td>96.4%</td>
+<td>90.6%</td>
+<td>−5.7</td>
+<td>−9.6 to −2.1</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before the fix these were 90.7 / 77.4, 99.5 / 98.8 and 71.4 / 50.5. The incumbent would still stay.
+(The interval for the misspelling gate, −9.6 to −2.1, differs in the last digit from the −9.4 to −2.1 of the
+table above: the two were computed in separate bootstrap runs.)
+On these questions most of the gap on misspelled names came from the service's search, not from the
+models: it went from about 21 points to about 6 (on the fresh set, from 18.8 to 10.9). The gap on false premises did not change.</p>
+<h2 id="reading-the-answers-blind-labels">Reading the answers (blind labels)</h2>
+<p>All 70 answers after the fix that did not resolve the misspelled name (both sets, both models) and a
+random 80 that did (20 per model and set) were labelled independently by two instances of Claude
+Opus that saw neither the model nor the automatic verdict (<a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/labels"><code>fix/labels/</code></a>). The two agreed on 149 of 150
+labels and on every pass/miss; they agreed with the rule-based grader on 149 of 150 (one "resolved"
+answer was a list of similar products that happened to include the intended one). Another model
+then read the 14 answers labelled as silent substitutions. Afterwards I judged 40 of the 150
+myself, blind (next section).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>answers after the fix that did not resolve the name</th>
+<th>Haiku fresh (of 128)</th>
+<th>Haiku main (of 384)</th>
+<th>Luna fresh (of 128)</th>
+<th>Luna main (of 384)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>said it was not found</td>
+<td>1</td>
+<td>2</td>
+<td>6</td>
+<td>18</td>
+</tr>
+<tr>
+<td>showed similar products as possibly different</td>
+<td>2</td>
+<td>7</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>another record's figure, with a stated assumption</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>another record's figure, given as if it were the product</strong></td>
+<td><strong>0</strong></td>
+<td><strong>4</strong></td>
+<td><strong>4</strong></td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td>a category median instead of a product</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Counts by labeller A; labeller B differs in one Haiku fresh answer, "not found" against "similar
+products".) In the main run the row in bold was 2 of 384 for Haiku and 20 of 384 for Luna; after the
+fix it is 4 and 6 on the same questions.</p>
+<p>Of the 79 sampled answers that did resolve the name, 66 (84%) told the user that the name in the
+question differs from the name in the data or that they took it to be that product; 13 (16%) used
+the data's product name without remarking on the spelling; none answered without naming the product.</p>
+<h2 id="a-human-check-of-the-model-labellers-40-answers-judged-blind">A human check of the model labellers (40 answers, judged blind)</h2>
+<p>The labels above come from two model labellers (Claude Opus 5.5), who agreed with each other on 149 of
+150. To see whether that agreement means the rubric is sound, or only that two models read it the same
+way, I judged 40 of the 150 answers myself, blind: without knowing which model had answered, how the
+grader had scored the answer, or how the models had labelled it. On 14 of them I wrote a note on why;
+the points further down come from those notes and from reading the answers.</p>
+<p><strong>Method.</strong> The judging page (<code>fix/human/judge.html</code>) shows the question, the misspelled name, the
+intended product with its true value, and the helper's answer. It does not show which model answered,
+the automatic verdict or the model labels. The 40 were drawn at random within the classes of labeller A
+(14 resolved, 6 not found, 6 similar products, 8 silent substitutions, 3 stated substitutions, 3 other;
+seed 20261125), so failures are over-represented on purpose and the shares in the sample are not rates.
+<code>python fix/human/tally.py</code> prints every figure below and the answer-by-answer differences.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>comparison</th>
+<th>agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolved or not: human (the author) against each Opus labeller</td>
+<td>39 of 40</td>
+</tr>
+<tr>
+<td>resolved or not: human against the rule-based grader</td>
+<td>38 of 40</td>
+</tr>
+<tr>
+<td>what the answer did, six classes: human against each Opus labeller</td>
+<td>30 of 40 (Cohen's kappa 0.68)</td>
+</tr>
+<tr>
+<td>how the answer deals with the spelling: human against labeller A, labeller B</td>
+<td>34 of 40, 36 of 40</td>
+</tr>
+<tr>
+<td>the two Opus labellers against each other, six classes</td>
+<td>40 of 40</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two conclusions.</strong> First, "resolved or not", which the main figures of this document rest on, holds
+when a person reads the answers. Second, the six finer classes do not: the two models agreed with each
+other completely and differed from me on 10 answers. Agreement between model labellers was not evidence
+that the rubric is right, and the counts by class in the table above depend on how the rubric is read.</p>
+<p><strong>What reading the answers showed</strong></p>
+<ul>
+<li><strong>The rubric cannot separate some answers.</strong> When an answer shows exactly one other record with a
+  caveat ("if you mean 들기름, 0 g"), the classes "not found", "similar products shown" and "stated
+  substitution" overlap. The labellers put two of five such answers under "stated substitution" and
+  three under "similar products" (answers 2, 5, 11, 15, 40); I judged four of the five as stated
+  substitutions. Three of the 10 differences are here (2, 11, 40).</li>
+<li><strong>Silent substitution comes in two forms, and they differ in harm.</strong> When the answer repeats the
+  user's misspelling with another product's figure, the user cannot tell. When it names the record it
+  used, an attentive user can (answer 37 is of this form). The rubric merges the two. Counted apart,
+  1 to 3 of the 14 silent substitutions after the fix (depending on the labeller) repeat the user's
+  spelling, all of them Luna's on the fresh set.</li>
+<li><strong>A question that reads two ways is not a misspelling failure.</strong> "쇠고기 스프" names the product
+  "쇠고기스프" and also a basic food. Answering from the basic-food record (answer 35) is a proper
+  reading of the question. Four such answers (Haiku 2, Luna 2) are in the bold row of the table above;
+  without them that row reads Haiku 0 and 2, Luna 4 and 4. "수제 딸기정" (answer 17) is the same case.</li>
+<li><strong>An answer that gives a category median</strong> (23, 25, 38) is "other" in the rubric. I read it as
+  another record's figure: a stated substitution if the answer says what it took the name to be, a
+  silent one if not. Three of the 10 differences.</li>
+<li><strong>A "did you mean X?" answer with no figure</strong> is one class in the rubric whether X is the intended
+  product (12) or not (20). The two should be kept apart. Answer 12 is the only difference on
+  "resolved or not". The last two differences are answer 22 (it states only part of the mismatch) and
+  answer 35 above.</li>
+<li><strong>When only the spacing differs, answering without a remark is normal</strong> (19, 39). That 16% of the
+  resolved answers did not remark on the spelling should not be read as a shortcoming for that kind
+  of edit.</li>
+<li><strong>A question was missing from the rubric, and I added it</strong>: "is the intended product, with the right
+  value, among the products shown?" My three answers to it (yes 1, no 2) all match the grader. The
+  model labellers were not asked it.</li>
+<li><strong>The largest fault that remains came out of this reading.</strong> Reading the "not found" answers, I
+  suspected that the service had failed to show the product to the model. The run logs show otherwise:
+  the service could find it, and the model had not called the product search (fault 5 below).</li>
+</ul>
+<p><strong>Limits.</strong> One rater, the author; 40 answers. A second, independent person judging the same answers
+would separate faults of the rubric from differences between readers.</p>
+<h2 id="faults-that-remain-seen-in-the-14-silent-substitutions">Faults that remain (seen in the 14 silent substitutions)</h2>
+<ol>
+<li><strong>A two-letter word next to a name that is itself a product.</strong> "새표 가락우동" (for "샘표
+   가락우동"), "헤표 양조간장", "명퓸 검은깨양갱", "미역물추출물 앰플 배셍강맛": the pre-lookup still attaches
+   "가락우동", "양조간장", "검은깨양갱", "미역물추출물", and Luna answers from it (4 of its 10; once
+   repeating the user's spelling with the other product's figure). The guard ignores neighbours of
+   fewer than three letters, a choice made during the build because short ordinary words ("그럼",
+   "하나") were blocking correct products.</li>
+<li><strong>A name of four or more words with a space inside a word</strong> ("가벼운 완도 미역국 수"): the pre-lookup
+   looks at most one word to each side and attaches "미역국수" (2 of Luna's 10).</li>
+<li><strong>The same words name a basic food and a product</strong> ("쇠고기 스프" for the product "쇠고기스프"): the
+   pre-lookup attaches the basic-food record, and both models answer from it, naming the record
+   (4 answers). The question is arguably ambiguous; judging blind, I took this answer to be a proper
+   reading of it (previous section).</li>
+<li><strong>The model shortens the query</strong> ("스콜샤과" searched as "스콜샤"), which matches part of another
+   product name exactly, so the fuzzy step is not reached (2 answers).</li>
+<li>
+<p><strong>The model does not call the product search.</strong> Among the 14 silent substitutions this is 2 answers
+   (the name looked up as a basic food or a dish). Followed up from reading the answers and counted over
+   every answer that did not resolve the name after the fix (<code>fix/tool_choice.py</code>), it is the largest
+   fault that remains, and it is Luna's:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>answers that did not resolve the name, after the fix</th>
+<th>Haiku (17 of 512)</th>
+<th>Luna (53 of 512)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the model called a product tool</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td>no product tool; the model searched only dishes, basic foods or categories</td>
+<td>3</td>
+<td>29</td>
+</tr>
+<tr>
+<td>no product tool; the pre-lookup had attached another record and the model answered from it</td>
+<td>2</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>In 49 of the 50 answers without a product tool, the product search returns the intended product
+first (in 28 as the only result) when it is given the name exactly as the user misspelled it. The
+fix made the product findable; in 44 of Luna's 53 failures the product was one product search away
+and the model did not make it. The three search tools (products, dishes, basic foods) are separate
+and the choice is left to the model: one search over all three would remove this fault without
+relying on the model.
+6. Not among these 14, found while building: a maker name followed by a misspelled product name
+   ("농심 신라먼") gets no fuzzy result.
+7. Not addressed here: the number check lets a figure the user wrote pass (fault 3 of the main report).</p>
+</li>
+</ol>
+<h2 id="deviations-from-remeasure-planmd">Deviations from <code>remeasure-plan.md</code></h2>
+<ul>
+<li>The launcher <code>run_fix.sh</code> was written after the plan was committed (it is in this folder as run).</li>
+<li>Progress was checked three times during the runs (counts, unfinished answers, cost). No results
+  were compared before all runs had finished.</li>
+<li>The plan said the answers would be labelled with the rubric of the main run. A second label was
+  added (how the answer deals with the different spelling), and two labellers were used instead of one
+  (<code>labels/INSTRUCTIONS.md</code>).</li>
+<li>The stricter count was recomputed for both sides with one rule here; for the main run it gives
+  66.1% and 48.4%, against 65.9% and 47.9% in the main report (a small difference in how names are
+  normalised).</li>
+<li>No change was made to the fix, the grader or the questions after the first paid run started.</li>
+<li>The plan said no human would read the answers. My blind judging of 40 answers was added after the
+  plan was fixed.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Misspellings are rule-made, and the fuzzy search was built for these kinds of edits; real typing
+  errors may differ. Product names are often obscure.</li>
+<li>"Before" for the main-run questions was run two days earlier. Only the fresh set compares before
+  and after on the same day (one run each).</li>
+<li>The prompt and tool descriptions were developed with Haiku.</li>
+<li>Models labelled the 150 answers. One person, the author, judged 40 of them, chosen so that every
+  kind of answer is seen. No independent human rated them.</li>
+</ul>
+<h2 id="files">Files</h2>
+<ul>
+<li><a href="https://github.com/starriet9/if-you-say-so/blob/main/fix/remeasure-plan.as-fixed.md"><code>fix/remeasure-plan.as-fixed.md</code></a> — the plan as committed before the runs;
+  <a href="https://github.com/starriet9/if-you-say-so/blob/main/fix/remeasure-plan.md"><code>fix/remeasure-plan.md</code></a> — the same with the outcome filled in.</li>
+<li><a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/questions"><code>fix/questions/</code></a> — <code>fresh_typo.jsonl</code> (primary), <code>rerun_a..d.jsonl</code> (the main-run
+  questions run again), <code>dev_typo.jsonl</code> (used while building the fix).</li>
+<li><a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/results"><code>fix/results/</code></a> — every answer with its grading (gzip JSON); <a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/labels"><code>fix/labels/</code></a> —
+  the blind labels of two labellers, the instructions and the key; <a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/tables"><code>fix/tables/</code></a> — tables
+  from <code>code/before_after.py</code>; <code>fix/run_fix.sh</code> — how the runs were started.</li>
+<li><a href="https://github.com/starriet9/if-you-say-so/tree/main/fix/human"><code>fix/human/</code></a> — my judging page (<code>judge.html</code>, built by <code>make_sheet.py</code>), what it showed
+  (<code>sheet.jsonl</code>), my judgements and notes as written (<code>judgements.json</code>), where each answer came from and how the models
+  labelled it (<code>key.json</code>), and <code>tally.py</code>. <code>fix/tool_choice.py</code> — the count under fault 5 (its second
+  part needs the service's catalog).</li>
+</ul>
+<p>Paths inside the documents (<code>docs/eval/…</code>, <code>slow24/…</code>) and commit ids are those of the private service
+repository.</p><footer>if-you-say-so · Jun-Young Cha · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

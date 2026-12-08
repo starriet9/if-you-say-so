@@ -2,7 +2,7 @@
 
 Made on 2026-11-22 after the run, by instances of Claude Opus that were given only the question, the
 answer and the ground-truth facts — not the model that answered, not the automatic verdict. Each
-answer was read in full; no keyword classifier was used. Claude Fable 5.2 (the model that designed the evaluation) read every pass/miss
+answer was read in full; no keyword classifier was used. Another model read every pass/miss
 disagreement with the rule-based grader and a random sample of agreements.
 
 - `part1.jsonl`, `part2.jsonl` (637 answers): every answer of the two decision runs that missed the
