@@ -52,10 +52,14 @@ def page(src: str, out: str, title: str, desc: str):
            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
            f'<title>{title}</title><meta name="description" content="{desc}"><meta name="author" content="Jun-Young Cha">'
            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+           f'<meta property="og:type" content="article"><meta property="og:url" content="{SITE}{out if out != "index.html" else ""}">'
+           f'<meta property="og:image" content="{SITE}figures/og.png"><meta property="og:image:width" content="1200">'
+           f'<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
            f'<style>{CSS}</style></head><body><main>{top}{html}{foot}</main></body></html>')
     (root / out).write_text(doc, encoding="utf-8")
 
 
+SITE = "https://starriet9.github.io/if-you-say-so/"   # og:url, og:image (figures/og.png from site-src/og.html, 1200x630)
 D = "Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."
 page("README.md", "index.html", "if-you-say-so: does an agent correct a user's wrong number?", D)
 page("report.md", "report.html", "if-you-say-so: full report of the main run", D)
