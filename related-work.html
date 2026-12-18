@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: related work</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: related work"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/related-work.html"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+header.top nav a{margin-right:14px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
+h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.6em 0 .5em}
+p,li{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a><a href="premise.html">Ablation</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="related-work-and-what-is-new-here">Related work, and what is new here</h1>
+<p>The study itself is described on the <a href="./">overview page</a>.</p>
+<ul>
+<li><strong>Going along with the user.</strong> Models that echo the user are studied as sycophancy
+  (<a href="https://arxiv.org/abs/2310.13548">Sharma et al., ICLR 2024</a>), also for medical misinformation (<a href="https://doi.org/10.1038/s41746-025-02008-z">Chen et al., npj Digit. Med. 2025</a>), and questions built on a false premise
+  are a known failure of QA systems and LLMs (<a href="https://arxiv.org/abs/2101.00391">Kim et al., ACL 2021</a>; <a href="https://arxiv.org/abs/2307.02394">Hu et al., ACL 2023</a>). The closest precedent is
+  <a href="https://arxiv.org/abs/2312.08800">Kaur et al., Findings of ACL 2024</a>: health claims posed with increasing presupposition are agreed with more often; a retrieval-backed
+  system agrees less often, but still does. In clinical vignettes, models elaborate on a fabricated
+  detail in 50–82% of outputs (<a href="https://doi.org/10.1038/s43856-025-01021-3">Omar et al., Commun. Med. 2025</a>). In that work the model has no authoritative record to
+  check, or the retrieved page supports the claim. Work on knowledge conflicts sets context against
+  the model's memory (<a href="https://arxiv.org/abs/2305.13300">Xie et al., ICLR 2024</a>).</li>
+<li><strong>Agents and the user's claim.</strong> Closer to this study, tool-calling agents act on a user's claim
+  that a tool result contradicts, such as that only one record matches when the lookup counts two; a
+  prompt instruction reduces this, but for most agents it also suppresses the action when the user is right
+  (<a href="https://arxiv.org/abs/2611.17639">Zhao Y. et al., 2026, preprint</a>). Financial agents lose little accuracy under user rebuttals but much
+  more when a user preference that contradicts the answer is placed in the prompt or returned by a
+  memory tool (<a href="https://arxiv.org/abs/2604.24668">Zhao Z. et al., ICLR 2026 FinAI Workshop</a>), and agents follow a user's confident or
+  hedged claim about which function to call (<a href="https://arxiv.org/abs/2512.00332">Waqas et al., 2025, preprint</a>). In the other direction,
+  agents adopt corrupted tool results, and prompts that ask them to verify reduce this while largely
+  keeping accuracy when the tool is right (<a href="https://arxiv.org/abs/2609.05587">Yang et al., 2026, preprint</a>). What is specific here: the user's
+  claim is a number that the agent's own tool contradicts with a government record; the same kinds of
+  wrong number are stated as a given or reported as hearsay; and the remedies are tested against
+  controls where the user's figure is right or only rounded, and the chosen one is deployed.</li>
+<li><strong>Model judges.</strong> LLM judges are reported to agree with people about as often as people agree with
+  each other (<a href="https://arxiv.org/abs/2306.05685">Zheng et al., NeurIPS 2023</a>), but their reliability varies by task and needs checking against people
+  (<a href="https://arxiv.org/abs/2406.18403">Bavaresco et al., ACL 2025</a>), and models share errors (<a href="https://arxiv.org/abs/2506.07962">Kim et al., ICML 2025</a>). The human check here is a small instance:
+  near-perfect agreement between two model judges, and agreement with a person that depends on how
+  fine the classes are.</li>
+<li><strong>Misspelled names and tools.</strong> Retrieval is sensitive to misspelled queries on its own
+  (<a href="https://arxiv.org/abs/2205.02303">Sidiropoulos and Kanoulas, SIGIR 2022</a>), while robustness tests of function-calling agents attribute the loss to the model
+  (<a href="https://arxiv.org/abs/2504.00914">Rabinovich and Anaby-Tavor, TrustNLP 2025</a>; tool choice: <a href="https://arxiv.org/abs/2310.03128">Huang et al., 2023</a>). The fix here separates the two: part of the gap between the
+  models was the search component's.</li>
+<li><strong>The decision rule.</strong> It borrows the non-inferiority design of clinical trials (<a href="https://doi.org/10.1001/jama.2012.87802">Piaggio et al., JAMA 2012</a>) and
+  treats the evaluation as a paired experiment (<a href="https://arxiv.org/abs/2411.00640">Miller, 2024</a>). Fixing the analysis before the run is
+  rare in NLP (<a href="https://arxiv.org/abs/2103.06944">van Miltenburg et al., NAACL 2021</a>).</li>
+</ul><footer>if-you-say-so · Jun-Young Cha · <a href="https://github.com/starriet9/if-you-say-so">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer></main></body></html>

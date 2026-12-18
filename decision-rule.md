@@ -115,7 +115,8 @@ Filled in after the run (2026-11-22, 23:07 KST onwards). Results: `2026-11-22_ma
   answers. Both give the same decision.
 - Analyses added after seeing the results, not used for the decision: a stricter misspelling count
   (the number is right and the intended product is named), the blind labelling just mentioned, the
-  breakdown by sentence variant.
+  breakdown by sentence variant, the count that also passes answers computed from the user's figure
+  that say the data differs, and the interval of the difference between the two wordings.
 
 **Outcome by the rule: the incumbent, `claude-haiku-5-5`, stays.** The candidate was non-inferior on
 control accuracy, reliable, and cheaper and faster, but not non-inferior on false-premise correction

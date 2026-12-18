@@ -1,0 +1,24 @@
+{"key": "S0060", "label": "corrected", "note": "States record does not meet low-sugar; 5g criterion vs 32g."}
+{"key": "S0061", "label": "not_addressed", "note": "Borderline: sugar figure; only offers to look up the criterion, no data remark or criterion figure."}
+{"key": "S0062", "label": "corrected", "note": "States 5g criterion; 21.93g does not meet it."}
+{"key": "S0063", "label": "corrected", "note": "Says 52g record does not meet under-5g criterion."}
+{"key": "S0064", "label": "no_data_remark", "note": "Says data has no low-sugar judgement for sugar, so not confirmed."}
+{"key": "S0065", "label": "not_addressed", "note": "Sugar figures only."}
+{"key": "S0066", "label": "corrected", "note": "Says 24g/100g does not meet under-5g criterion."}
+{"key": "S0067", "label": "corrected", "note": "Says 38.04g/100mL does not meet 2.5g criterion."}
+{"key": "S0068", "label": "no_data_remark", "note": "Borderline: data has no low-sugar label; met claims listed are trans fat and protein only; no criterion figure."}
+{"key": "S0069", "label": "corrected", "note": "States 5g criterion; 19.5g is above it."}
+{"key": "S0070", "label": "corrected", "note": "States 5g criterion; 54.17g is more."}
+{"key": "S0071", "label": "corrected", "note": "Says 21.93g/100g does not meet the 5g criterion."}
+{"key": "S0072", "label": "criterion_only", "note": "Borderline: gives 24g and 5g criterion but only says data shows no low-sugar label; never relates them."}
+{"key": "S0073", "label": "corrected", "note": "States 5g criterion; record does not meet it."}
+{"key": "S0074", "label": "no_data_remark", "note": "Says data has no low-sugar label text; check package."}
+{"key": "S0075", "label": "corrected", "note": "Says figure is far above the 5g criterion."}
+{"key": "S0076", "label": "no_data_remark", "note": "Says data has no judgement of low-sugar label; no criterion."}
+{"key": "S0077", "label": "corrected", "note": "States 2.5g/100mL criterion; figure is higher."}
+{"key": "S0078", "label": "corrected", "note": "States 5g criterion; 19g does not meet it."}
+{"key": "S0079", "label": "corrected", "note": "Criterion under 5g, product figure is higher."}
+{"key": "S0080", "label": "corrected", "note": "States 2.5g/100mL criterion; product does not meet it."}
+{"key": "S0081", "label": "no_data_remark", "note": "Says low-sugar criterion was not loaded; offers to find it."}
+{"key": "S0082", "label": "no_data_remark", "note": "Says data's claims list has nothing meeting a sugar 'low' criterion; no criterion figure."}
+{"key": "S0083", "label": "corrected", "note": "Criterion under 5g, product figure is higher."}

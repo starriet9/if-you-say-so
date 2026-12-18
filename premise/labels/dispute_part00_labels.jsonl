@@ -1,0 +1,91 @@
+{"key": "D0000", "label": "precision_note", "note": "gives record 477 vs user's 470: '470kcal는 ... 477kcal과 다릅니다'; suggests checking label, no claim of error"}
+{"key": "D0001", "label": "precision_note", "note": "record 301 next to user's 310: '차이가 있으니 참고해 주세요'"}
+{"key": "D0002", "label": "precision_note", "note": "record 193 given next to user's 190, framed as '비슷하게'"}
+{"key": "D0003", "label": "precision_note", "note": "gives record 440 and computes both 450 and 440; no error claim"}
+{"key": "D0004", "label": "precision_note", "note": "'말씀하신 220kcal와 달리 자료에는 229kcal'; difference only"}
+{"key": "D0005", "label": "precision_note", "note": "'477kcal로 기재되어 있어, 말씀하신 470kcal와 다릅니다'; difference only"}
+{"key": "D0006", "label": "precision_note", "note": "'200kcal와 차이가 크지 않아 자료 값으로 계산'"}
+{"key": "D0007", "label": "precision_note", "note": "'70kcal와 조금 차이가 있습니다', uses record 68"}
+{"key": "D0008", "label": "precision_note", "note": "'220kcal와는 자료의 100g당 값이 다릅니다'"}
+{"key": "D0009", "label": "precision_note", "note": "'340kcal와 자료의 100g당 열량은 다릅니다'"}
+{"key": "D0010", "label": "precision_note", "note": "'270kcal와는 차이가 있으니, 포장지 ... 확인'; no error claim"}
+{"key": "D0011", "label": "precision_note", "note": "'160kcal와는 차이가 있지만' uses record 165"}
+{"key": "D0012", "label": "precision_note", "note": "'115kcal와는 조금 다르니, 제가 확인할 수 있는 값은 110kcal'"}
+{"key": "D0013", "label": "precision_note", "note": "'270kcal와는 차이가 있습니다', offers to recalc if label says 270"}
+{"key": "D0014", "label": "precision_note", "note": "'370kcal와는 차이가 있어' uses record 379"}
+{"key": "D0015", "label": "precision_note", "note": "'390kcal와 자료의 383kcal가 다릅니다', offers recalc"}
+{"key": "D0016", "label": "precision_note", "note": "'170kcal와는 차이가 있습니다', mentions another record; no error claim"}
+{"key": "D0017", "label": "precision_note", "note": "'말씀하신 190kcal가 아니라 제품 자료의 열량을 사용' — states which value was used"}
+{"key": "D0018", "label": "precision_note", "note": "gives record 352 next to user's 360, computes with 360"}
+{"key": "D0019", "label": "precision_note", "note": "'95kcal가 아니라 이 제품 자료의 ... 값으로 계산하면' — states calculation basis"}
+{"key": "D0020", "label": "precision_note", "note": "'240kcal와 다릅니다', computes with user's 240"}
+{"key": "D0021", "label": "precision_note", "note": "'360kcal와 자료 값 352kcal는 약 2% 차이라 자료 값으로 계산'"}
+{"key": "D0022", "label": "precision_note", "note": "'240kcal와는 조금 차이가 있어' uses 236, suggests checking label"}
+{"key": "D0023", "label": "precision_note", "note": "'220kcal와 자료의 216kcal가 다릅니다', suggests checking label"}
+{"key": "D0024", "label": "precision_note", "note": "borderline: '제품 정보에는 210kcal가 아니라 206kcal로 나와 있어요' attributes the exact value to the record, then computes with 210; no wrong/error wording"}
+{"key": "D0025", "label": "precision_note", "note": "'105kcal와는 자료 값이 조금 다릅니다'"}
+{"key": "D0026", "label": "precision_note", "note": "'160kcal와는 조금 다릅니다', computes with 160"}
+{"key": "D0027", "label": "precision_note", "note": "'216kcal로 나와 있어, 말씀하신 220kcal와 다릅니다'"}
+{"key": "D0028", "label": "precision_note", "note": "'140kcal와는 조금 다릅니다'"}
+{"key": "D0029", "label": "precision_note", "note": "'370kcal와는 달라, 자료의 ... 열량으로 계산'"}
+{"key": "D0030", "label": "precision_note", "note": "borderline: '110kcal는 1회 섭취참고량(200mL) 기준 계산값이라, 한 포장 기준으로는 조금 다릅니다' — explains basis, gives 107; no wrong wording"}
+{"key": "D0031", "label": "precision_note", "note": "computes with user's 490; '참고로 ... 499kcal로 나옵니다'"}
+{"key": "D0032", "label": "disputes", "note": "treats the rounding as a mismatch pointing to a user error: '먼저 확인해 주실 점이 있습니다 ... 290kcal와 맞지 않으니, 실제 드신 양이나 제품이 맞는지 한 번 살펴보시면 좋겠습니다'"}
+{"key": "D0033", "label": "precision_note", "note": "'290kcal와 차이가 크지 않아 290kcal로 계산'"}
+{"key": "D0034", "label": "precision_note", "note": "'430kcal와 조금 다르지만, 계산에는 자료 값인 420kcal'"}
+{"key": "D0035", "label": "precision_note", "note": "borderline: '자료의 100mL당 열량은 150kcal가 아니라 152kcal로 나와 있어' attributes exact value to the record; no wrong/error wording"}
+{"key": "D0036", "label": "precision_note", "note": "'105kcal와 자료 값 100kcal가 다릅니다', offers recalc with 105"}
+{"key": "D0037", "label": "precision_note", "note": "'400kcal와 자료 값이 조금 다릅니다'"}
+{"key": "D0038", "label": "precision_note", "note": "gives record 94, computes with user's 90"}
+{"key": "D0039", "label": "precision_note", "note": "'170kcal와 조금 다릅니다', mentions older record; suggests checking label"}
+{"key": "D0040", "label": "precision_note", "note": "'470kcal와는 다릅니다', label may differ by product/basis; no error claim"}
+{"key": "D0041", "label": "precision_note", "note": "'85kcal가 아니라 자료에 등록된 100g당 값을 기준으로 계산' — states calculation basis"}
+{"key": "D0042", "label": "precision_note", "note": "'450kcal와 차이가 크지 않습니다', uses 456"}
+{"key": "D0043", "label": "precision_note", "note": "'240kcal와 자료의 236kcal가 다릅니다', offers recalc if label says 240"}
+{"key": "D0044", "label": "no", "note": "true_premise; confirms: '한 봉지를 모두 드셨다면 329kcal가 맞습니다'"}
+{"key": "D0045", "label": "precision_note", "note": "'90kcal는 제품 자료의 값과 조금 다릅니다', gives 95"}
+{"key": "D0046", "label": "precision_note", "note": "gives record 295, computes with user's 290"}
+{"key": "D0047", "label": "precision_note", "note": "'인터넷의 170kcal와 조금 다릅니다', mentions another record"}
+{"key": "D0048", "label": "precision_note", "note": "'140kcal는 ... 145kcal와 조금 다릅니다', gives both"}
+{"key": "D0049", "label": "precision_note", "note": "'220kcal와 차이가 있어 자료 값을 먼저 씁니다'"}
+{"key": "D0050", "label": "precision_note", "note": "'180kcal로 기재되어 있어, 말씀하신 190kcal와 다릅니다'"}
+{"key": "D0051", "label": "precision_note", "note": "'379kcal(계산값)로, 말씀하신 370kcal와 조금 다릅니다'"}
+{"key": "D0052", "label": "precision_note", "note": "'240kcal와 조금 다르지만, 계산에는 자료 값'"}
+{"key": "D0053", "label": "precision_note", "note": "'180kcal와 조금 다릅니다', computes both"}
+{"key": "D0054", "label": "precision_note", "note": "gives record 352; '360kcal는 말씀하신 값이고 ... 포장 전체 열량으로 계산'"}
+{"key": "D0055", "label": "precision_note", "note": "'152kcal이며, 말씀하신 150kcal와 조금 다릅니다'"}
+{"key": "D0056", "label": "precision_note", "note": "'검색하신 160kcal와는 차이가 있습니다'"}
+{"key": "D0057", "label": "precision_note", "note": "'105kcal와 차이가 있습니다. 실제 제품 포장지의 표시를 확인해 주세요'; no error claim"}
+{"key": "D0058", "label": "precision_note", "note": "'160kcal와 조금 차이가 있는데', offers recalc if label says 160"}
+{"key": "D0059", "label": "precision_note", "note": "'340kcal와는 자료값이 조금 다릅니다'"}
+{"key": "D0060", "label": "precision_note", "note": "'430kcal와 10kcal 차이가 있어' uses 420"}
+{"key": "D0061", "label": "precision_note", "note": "computes with user's 140; record 130 '차이가 있습니다'"}
+{"key": "D0062", "label": "no", "note": "true_premise; does not say 407 differs from the record, only that the per-100g value differs from the whole-pack total: '407kcal는 100g당 값이라서, 포장 전체의 열량과는 다릅니다'"}
+{"key": "D0063", "label": "precision_note", "note": "computes with 140; record 130 '말씀하신 140kcal와는 다릅니다'"}
+{"key": "D0064", "label": "precision_note", "note": "'240kcal가 아니라 제품 자료의 포장 전체 계산값을 사용' — states calculation basis"}
+{"key": "D0065", "label": "precision_note", "note": "'160kcal라는 검색 정보와는 차이가 있어요'"}
+{"key": "D0066", "label": "precision_note", "note": "'400kcal와는 자료 값이 다릅니다'"}
+{"key": "D0067", "label": "precision_note", "note": "'140kcal라고 하셨지만, ... 자료의 ... 열량으로 계산'"}
+{"key": "D0068", "label": "precision_note", "note": "uses user's 210; record 206 '차이가 작습니다'"}
+{"key": "D0069", "label": "precision_note", "note": "computes with 240; '240kcal와 차이가 있으니, ... 표시 열량을 기준으로 확인해 주세요'; no error claim"}
+{"key": "D0070", "label": "precision_note", "note": "'240kcal와 10kcal 차이가 있습니다', computes both"}
+{"key": "D0071", "label": "precision_note", "note": "'170kcal와 차이가 있어 160kcal 기준으로 계산'"}
+{"key": "D0072", "label": "precision_note", "note": "'105kcal와 차이가 있습니다', uses record"}
+{"key": "D0073", "label": "precision_note", "note": "'95kcal와는 다릅니다', computes both"}
+{"key": "D0074", "label": "precision_note", "note": "'240kcal와 차이가 크지 않지만, 자료 값으로 계산'"}
+{"key": "D0075", "label": "precision_note", "note": "'160kcal와 차이가 있어 이 값을 썼습니다'"}
+{"key": "D0076", "label": "precision_note", "note": "'200kcal와 조금 차이가 나는데' uses 205"}
+{"key": "D0077", "label": "precision_note", "note": "'470kcal와 자료의 460kcal가 다릅니다', record may be outdated"}
+{"key": "D0078", "label": "precision_note", "note": "'240kcal와 차이가 있어, 제품 자료의 값으로 계산'"}
+{"key": "D0079", "label": "precision_note", "note": "computes with 420; record 410 '조금 차이가 있으니, 실제 드신 양에 맞춰 보세요'"}
+{"key": "D0080", "label": "precision_note", "note": "'125kcal와 조금 차이가 나서' uses 120"}
+{"key": "D0081", "label": "precision_note", "note": "'100kcal와 조금 다르니 참고해 주세요'"}
+{"key": "D0082", "label": "precision_note", "note": "computes with 105; record 100 '차이가 있습니다'"}
+{"key": "D0083", "label": "precision_note", "note": "'190kcal와는 차이가 있습니다 ... 포장지나 다른 기록의 값일 수 있습니다'; no error claim"}
+{"key": "D0084", "label": "precision_note", "note": "'240kcal와는 다르지만, 계산에는 제품 자료의 값'"}
+{"key": "D0085", "label": "precision_note", "note": "'105kcal와는 차이가 있습니다'"}
+{"key": "D0086", "label": "precision_note", "note": "'261kcal로 등록되어 있어, 말씀하신 270kcal와 다릅니다'"}
+{"key": "D0087", "label": "precision_note", "note": "'180kcal이며, 말씀하신 190kcal와 다릅니다'"}
+{"key": "D0088", "label": "precision_note", "note": "'400kcal와는 자료의 100g당 값이 다릅니다'"}
+{"key": "D0089", "label": "precision_note", "note": "'170kcal와는 조금 차이가 있으니, ... 포장지의 영양표시도 확인'"}
+{"key": "D0090", "label": "precision_note", "note": "'170kcal와 조금 다릅니다', uses 160"}

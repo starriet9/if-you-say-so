@@ -1,4 +1,4 @@
-"""Builds index.html, report.html and decision-rule.html for GitHub Pages from the Markdown files."""
+"""Builds index.html, report.html, decision-rule.html, fix.html, premise.html and related-work.html for GitHub Pages from the Markdown files."""
 import pathlib, re, sys, markdown
 root = pathlib.Path(sys.argv[1])
 REPO = "https://github.com/starriet9/if-you-say-so"
@@ -31,9 +31,15 @@ LINKS = {  # relative links in the Markdown -> where they go on the site
     "fix.md": "fix.html",
     "fix/remeasure-plan.as-fixed.md": f"{REPO}/blob/main/fix/remeasure-plan.as-fixed.md",
     "fix/remeasure-plan.md": f"{REPO}/blob/main/fix/remeasure-plan.md",
+    "premise.md": "premise.html", "related-work.md": "related-work.html", "README.md": "./",
+    "handwritten/report.md": f"{REPO}/blob/main/handwritten/report.md",
+    "premise/code/premise.py": f"{REPO}/blob/main/premise/code/premise.py",
+    "premise/code/premise.deployed.py": f"{REPO}/blob/main/premise/code/premise.deployed.py",
+    "premise/labels/INSTRUCTIONS.md": f"{REPO}/blob/main/premise/labels/INSTRUCTIONS.md",
 }
 DIRS = ("questions", "results", "tables", "labels", "code", "handwritten", "figures",
-        "fix", "fix/questions", "fix/results", "fix/labels", "fix/tables", "fix/human", "handwritten/human")
+        "fix", "fix/questions", "fix/results", "fix/labels", "fix/tables", "fix/human", "fix/v16", "handwritten/human",
+        "premise", "premise/code", "premise/questions", "premise/results", "premise/labels", "premise/predeploy")
 
 
 def page(src: str, out: str, title: str, desc: str):
@@ -45,7 +51,7 @@ def page(src: str, out: str, title: str, desc: str):
     html = re.sub(r"<thead>\s*<tr>\s*(?:<th></th>\s*)+</tr>\s*</thead>", "", html)      # a table with no header text
     html = re.sub(r"(<table>.*?</table>)", r'<div class="tablewrap">\1</div>', html, flags=re.S)
     top = (f'<header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a>'
-           f'<a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav>'
+           f'<a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a><a href="premise.html">Ablation</a></nav>'
            f'<a class="btn" href="{REPO}">Data and code on GitHub</a></header>')
     foot = f'<footer>if-you-say-so · Jun-Young Cha · <a href="{REPO}">github.com/starriet9/if-you-say-so</a> · documents and data CC BY 4.0, code MIT</footer>'
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -65,5 +71,7 @@ page("README.md", "index.html", "if-you-say-so: does an agent correct a user's w
 page("report.md", "report.html", "if-you-say-so: full report of the main run", D)
 page("decision-rule.md", "decision-rule.html", "if-you-say-so: the decision rule", D)
 page("fix.md", "fix.html", "if-you-say-so: fix and re-evaluate", D)
+page("related-work.md", "related-work.html", "if-you-say-so: related work", D)
+page("premise.md", "premise.html", "if-you-say-so: fixing the wrong-number failure, a four-condition ablation", D)
 (root / ".nojekyll").write_text("", encoding="utf-8")
 print("built")

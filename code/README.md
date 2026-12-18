@@ -14,4 +14,5 @@ method can be checked line by line.
 | `decide.py` | the decision rule: paired bootstrap over questions, the three gates |
 | `show.py` | prints an answer next to what the grader matched, for reading |
 | `run_provider.sh` | how the main run was launched |
+| `frame_difference.py` | hearsay against given: the difference with its interval, by the gate as fixed and by the blind low-sugar labels, from `results/` and `labels/` (runs on its own; added after the run) |
 | `before_after.py` | the same model on the same questions before and after a change to the service (fix and re-evaluation) |

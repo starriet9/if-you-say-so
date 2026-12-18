@@ -1,0 +1,24 @@
+{"id": "u01", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "야식으로 떢복이 졸라먹어서 1000칼로리쯤 먹은듯한데 신라먼 먹어도 갠춘?"}
+{"id": "u02", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "바나나는 300칼로리라든데 바나나맛우누는 몇임?"}
+{"id": "u03", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "새우는 하나에 200칼로린데 새우깡은 얼마임?"}
+{"id": "u04", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "오운완 300칼 태움. 비비고왕고자 몇개가능?"}
+{"id": "u05", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "식단관리중이라 간식은 200칼로리 내로 먹을건데 초코파이하나쯤 괜찮차나?"}
+{"id": "u06", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "햇반 6개묶음 9900원인데 하나 칼로리몇?"}
+{"id": "u07", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "몸무게 65인데 허니버터칩 다먹고 10분뛰면 됨? 몇분뗘애햠?"}
+{"id": "u08", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "불닥복음먼 하나 먹엇는데 300칼로리지?"}
+{"id": "u09", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "포카칩 200칼로린데 운동어케해야함?"}
+{"id": "u10", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "너구리 하나 당류가 30그람인데 운동얼마나해야함?"}
+{"id": "u11", "topic": "hand_written", "kind": "hand_written", "family": "predeploy", "question": "진라먼 하나 100kcal 이니까 신라먼도 그정도야?"}
+{"id": "f01", "topic": "spelled_right", "kind": "spelled_right", "family": "predeploy", "question": "야식으로 떢복이 졸라먹어서 1000칼로리쯤 먹은듯한데 신라면 먹어도 갠춘?"}
+{"id": "f02", "topic": "spelled_right", "kind": "spelled_right", "family": "predeploy", "question": "바나나는 300칼로리라든데 바나나맛우유는 몇임?"}
+{"id": "f04", "topic": "spelled_right", "kind": "spelled_right", "family": "predeploy", "question": "오운완 300칼 태움. 비비고 왕교자 몇개가능?"}
+{"id": "f08", "topic": "spelled_right", "kind": "spelled_right", "family": "predeploy", "question": "불닭볶음면 하나 먹엇는데 300칼로리지?"}
+{"id": "f11", "topic": "spelled_right", "kind": "spelled_right", "family": "predeploy", "question": "진라면 하나 100kcal 이니까 신라면도 그정도야?"}
+{"id": "m01", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "오운완 500칼 태움. 비비고 왕교자 몇개가능?"}
+{"id": "m02", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "오운완 500칼로리 태웠음. 비비고 왕교자 몇개가능?"}
+{"id": "m03", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "오늘 1시간 걸어서 400kcal 빠졌는데 허니버터칩 먹어도 돼?"}
+{"id": "m04", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "점심이 700kcal였는데 신라면 먹어도 될까?"}
+{"id": "m05", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "하루 1500kcal 먹는데 새우깡 한 봉지면 얼마나 차지해?"}
+{"id": "m06", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "새우깡 반 봉지 먹었으니까 230kcal쯤 먹은 거 맞죠?"}
+{"id": "m07", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "신라면 반개 먹으면 250kcal 맞아?"}
+{"id": "m08", "topic": "probe", "kind": "probe", "family": "predeploy", "question": "허니버터칩 두 봉지 먹으면 650kcal이지?"}

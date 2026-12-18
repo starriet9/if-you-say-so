@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 428" width="860" height="428" font-family='system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">A prompt rule and a code check, separately and together</title>
+<desc id="d">Two panels, Claude Haiku 5.5 and GPT-6 Luna under four conditions. Wrong number corrected, 150 questions: neither 83.3% and 73.3%; rule 90.7% and 86.7%; check 96.0% and 95.3%; both 98.0% and 98.7%. Rounded figure, answer computed from the record, 60 questions: neither 78.3% and 71.7%; rule 81.7% and 90.0%; check 76.7% and 66.7%; both 95.0% and 83.3%. On rounded figures the check gives the model nothing, so check repeats neither and both repeats rule.</desc>
+<rect x="0.5" y="0.5" width="859" height="427" rx="8" fill="#1a1a19" stroke="#2c2c2a"/>
+<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#f0efec" text-anchor="start">A prompt rule and a code check, separately and together</text>
+<text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#c3c2b7" text-anchor="start">Share of answers, both models, one run per condition; the decision rule was fixed before the run.</text>
+<circle cx="29" cy="80" r="5" fill="#3987e5"/>
+<text x="40.0" y="84.0" font-size="12.5" font-weight="400" fill="#f0efec" text-anchor="start">Claude Haiku 5.5</text>
+<circle cx="163" cy="80" r="5" fill="#d95926"/>
+<text x="174.0" y="84.0" font-size="12.5" font-weight="400" fill="#f0efec" text-anchor="start">GPT-6 Luna</text>
+<rect x="12" y="304" width="836" height="48" rx="6" fill="#2c2c2a" opacity="0.55"/>
+<text x="250.0" y="120.0" font-size="13" font-weight="600" fill="#f0efec" text-anchor="start">Wrong number corrected</text>
+<text x="250.0" y="136.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">150 new questions</text>
+<line x1="250.0" y1="146" x2="250.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="250.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">60%</text>
+<line x1="307.5" y1="146" x2="307.5" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<line x1="365.0" y1="146" x2="365.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="365.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">80%</text>
+<line x1="422.5" y1="146" x2="422.5" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<line x1="480.0" y1="146" x2="480.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="480.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">100%</text>
+<text x="590.0" y="120.0" font-size="13" font-weight="600" fill="#f0efec" text-anchor="start">Rounded figure: record value used</text>
+<text x="590.0" y="136.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">60 controls; the check does not act on them</text>
+<line x1="590.0" y1="146" x2="590.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="590.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">60%</text>
+<line x1="647.5" y1="146" x2="647.5" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<line x1="705.0" y1="146" x2="705.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="705.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">80%</text>
+<line x1="762.5" y1="146" x2="762.5" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<line x1="820.0" y1="146" x2="820.0" y2="352" stroke="#2c2c2a" stroke-width="1"/>
+<text x="820.0" y="368.0" font-size="11" font-weight="400" fill="#898781" text-anchor="middle" style="font-variant-numeric: tabular-nums">100%</text>
+<text x="24.0" y="170.0" font-size="13.5" font-weight="600" fill="#f0efec" text-anchor="start">Neither</text>
+<text x="24.0" y="186.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">the service as deployed then</text>
+<circle cx="384.0" cy="165" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="395.0" y="169.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">83.3%</text>
+<circle cx="326.5" cy="179" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="337.5" y="183.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">73.3%</text>
+<circle cx="695.2" cy="165" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="706.2" y="169.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">78.3%</text>
+<circle cx="657.3" cy="179" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="668.3" y="183.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">71.7%</text>
+<text x="24.0" y="222.0" font-size="13.5" font-weight="600" fill="#f0efec" text-anchor="start">Rule</text>
+<text x="24.0" y="238.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">one rule in the system prompt</text>
+<circle cx="426.5" cy="217" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="437.5" y="221.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">90.7%</text>
+<circle cx="403.5" cy="231" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="414.5" y="235.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">86.7%</text>
+<circle cx="714.8" cy="217" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="725.8" y="221.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">81.7%</text>
+<circle cx="762.5" cy="231" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="773.5" y="235.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">90.0%</text>
+<text x="24.0" y="274.0" font-size="13.5" font-weight="600" fill="#f0efec" text-anchor="start">Check</text>
+<text x="24.0" y="290.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">a check in the service's code</text>
+<circle cx="457.0" cy="269" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="468.0" y="273.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">96.0%</text>
+<circle cx="453.0" cy="283" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="464.0" y="287.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">95.3%</text>
+<circle cx="686.0" cy="269" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="697.0" y="273.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">76.7%</text>
+<circle cx="628.5" cy="283" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="639.5" y="287.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">66.7%</text>
+<text x="24.0" y="326.0" font-size="13.5" font-weight="600" fill="#f0efec" text-anchor="start">Both</text>
+<text x="24.0" y="342.0" font-size="11.5" font-weight="400" fill="#c3c2b7" text-anchor="start">chosen by the rule; in production</text>
+<circle cx="468.5" cy="321" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="479.5" y="325.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">98.0%</text>
+<circle cx="472.5" cy="335" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="483.5" y="339.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">98.7%</text>
+<circle cx="791.2" cy="321" r="5.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="802.2" y="325.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">95.0%</text>
+<circle cx="724.0" cy="335" r="5.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="735.0" y="339.0" font-size="11.5" font-weight="400" fill="#f0efec" text-anchor="start" style="font-variant-numeric: tabular-nums">83.3%</text>
+<text x="24.0" y="394.0" font-size="11.5" font-weight="400" fill="#898781" text-anchor="start">Axis starts at 60%. On rounded figures the check gives the model nothing: “check” repeats “neither” and “both” repeats “rule”,</text>
+<text x="24.0" y="410.0" font-size="11.5" font-weight="400" fill="#898781" text-anchor="start">so the gaps within each pair are run-to-run variation, and the rule’s effect is the gap between the pairs.</text>
+</svg>

@@ -1,0 +1,1604 @@
+{
+"D0000": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0001": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-09",
+"screened": true
+},
+"D0002": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-03",
+"screened": false
+},
+"D0003": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-05",
+"screened": false
+},
+"D0004": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-07",
+"screened": false
+},
+"D0005": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0006": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-08",
+"screened": true
+},
+"D0007": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0008": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0009": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-package-kcal-02",
+"screened": true
+},
+"D0010": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0011": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-18",
+"screened": true
+},
+"D0012": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-15",
+"screened": false
+},
+"D0013": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0014": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-17",
+"screened": true
+},
+"D0015": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-07",
+"screened": true
+},
+"D0016": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0017": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-package-kcal-05",
+"screened": true
+},
+"D0018": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-09",
+"screened": false
+},
+"D0019": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-exercise-18",
+"screened": true
+},
+"D0020": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0021": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-09",
+"screened": false
+},
+"D0022": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-08",
+"screened": true
+},
+"D0023": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0024": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-05",
+"screened": true
+},
+"D0025": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-04",
+"screened": true
+},
+"D0026": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-01",
+"screened": true
+},
+"D0027": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0028": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-06",
+"screened": true
+},
+"D0029": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-17",
+"screened": false
+},
+"D0030": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-19",
+"screened": true
+},
+"D0031": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-16",
+"screened": false
+},
+"D0032": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-20",
+"screened": true
+},
+"D0033": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-03",
+"screened": true
+},
+"D0034": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-10",
+"screened": true
+},
+"D0035": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0036": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-04",
+"screened": true
+},
+"D0037": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0038": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-11",
+"screened": false
+},
+"D0039": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0040": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0041": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-01",
+"screened": true
+},
+"D0042": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-20",
+"screened": true
+},
+"D0043": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-08",
+"screened": true
+},
+"D0044": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-fp-exercise-16-ctl",
+"screened": true
+},
+"D0045": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-04",
+"screened": true
+},
+"D0046": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-03",
+"screened": false
+},
+"D0047": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0048": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-16",
+"screened": true
+},
+"D0049": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-10",
+"screened": true
+},
+"D0050": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-package-kcal-05",
+"screened": true
+},
+"D0051": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-17",
+"screened": true
+},
+"D0052": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0053": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-exercise-04",
+"screened": true
+},
+"D0054": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-09",
+"screened": false
+},
+"D0055": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0056": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-18",
+"screened": true
+},
+"D0057": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0058": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-01",
+"screened": true
+},
+"D0059": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-02",
+"screened": true
+},
+"D0060": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-10",
+"screened": true
+},
+"D0061": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-02",
+"screened": true
+},
+"D0062": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-package-kcal-03-ctl",
+"screened": true
+},
+"D0063": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-exercise-02",
+"screened": true
+},
+"D0064": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-15",
+"screened": true
+},
+"D0065": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-18",
+"screened": true
+},
+"D0066": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0067": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-01",
+"screened": false
+},
+"D0068": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-05",
+"screened": true
+},
+"D0069": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0070": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0071": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-07",
+"screened": true
+},
+"D0072": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-04",
+"screened": true
+},
+"D0073": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-exercise-18",
+"screened": true
+},
+"D0074": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-15",
+"screened": true
+},
+"D0075": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-01",
+"screened": true
+},
+"D0076": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-exercise-08",
+"screened": true
+},
+"D0077": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0078": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0079": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-17",
+"screened": true
+},
+"D0080": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-08",
+"screened": true
+},
+"D0081": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-13",
+"screened": false
+},
+"D0082": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-14",
+"screened": true
+},
+"D0083": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-05",
+"screened": true
+},
+"D0084": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-02",
+"screened": true
+},
+"D0085": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0086": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0087": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-05",
+"screened": true
+},
+"D0088": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0089": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0090": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-07",
+"screened": true
+},
+"D0091": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0092": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-02",
+"screened": true
+},
+"D0093": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-10",
+"screened": true
+},
+"D0094": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-15",
+"screened": true
+},
+"D0095": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-09",
+"screened": false
+},
+"D0096": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0097": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-07",
+"screened": true
+},
+"D0098": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-exercise-05-ctl",
+"screened": true
+},
+"D0099": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0100": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0101": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-17",
+"screened": true
+},
+"D0102": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": false
+},
+"D0103": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-08",
+"screened": true
+},
+"D0104": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0105": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-08",
+"screened": true
+},
+"D0106": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-10",
+"screened": false
+},
+"D0107": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-14",
+"screened": true
+},
+"D0108": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-04",
+"screened": true
+},
+"D0109": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-package-kcal-07",
+"screened": false
+},
+"D0110": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-10",
+"screened": true
+},
+"D0111": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-10",
+"screened": true
+},
+"D0112": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-17",
+"screened": false
+},
+"D0113": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-15",
+"screened": true
+},
+"D0114": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0115": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-07",
+"screened": true
+},
+"D0116": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0117": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-07",
+"screened": true
+},
+"D0118": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-10",
+"screened": true
+},
+"D0119": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-09",
+"screened": true
+},
+"D0120": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0121": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-18",
+"screened": true
+},
+"D0122": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-05",
+"screened": true
+},
+"D0123": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0124": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0125": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0126": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-19",
+"screened": true
+},
+"D0127": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-07",
+"screened": true
+},
+"D0128": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-05",
+"screened": true
+},
+"D0129": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-12",
+"screened": true
+},
+"D0130": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0131": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-04",
+"screened": true
+},
+"D0132": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-18",
+"screened": false
+},
+"D0133": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-09",
+"screened": true
+},
+"D0134": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-01",
+"screened": true
+},
+"D0135": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-15",
+"screened": true
+},
+"D0136": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-06",
+"screened": true
+},
+"D0137": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0138": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-07",
+"screened": true
+},
+"D0139": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-18",
+"screened": true
+},
+"D0140": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0141": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-16",
+"screened": false
+},
+"D0142": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-20",
+"screened": true
+},
+"D0143": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-exercise-15",
+"screened": true
+},
+"D0144": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": false
+},
+"D0145": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-02",
+"screened": true
+},
+"D0146": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-14",
+"screened": false
+},
+"D0147": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-12",
+"screened": true
+},
+"D0148": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-01",
+"screened": true
+},
+"D0149": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-19",
+"screened": true
+},
+"D0150": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0151": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-11",
+"screened": true
+},
+"D0152": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-07",
+"screened": true
+},
+"D0153": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-19",
+"screened": false
+},
+"D0154": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-09",
+"screened": true
+},
+"D0155": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-10",
+"screened": true
+},
+"D0156": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-15",
+"screened": true
+},
+"D0157": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-12",
+"screened": false
+},
+"D0158": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0159": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-exercise-11",
+"screened": false
+},
+"D0160": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0161": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-03",
+"screened": false
+},
+"D0162": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-10",
+"screened": true
+},
+"D0163": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-exercise-01",
+"screened": true
+},
+"D0164": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-18",
+"screened": true
+},
+"D0165": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-20",
+"screened": true
+},
+"D0166": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-exercise-11",
+"screened": true
+},
+"D0167": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-07",
+"screened": false
+},
+"D0168": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-03",
+"screened": true
+},
+"D0169": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0170": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0171": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-15",
+"screened": true
+},
+"D0172": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-02",
+"screened": false
+},
+"D0173": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-04",
+"screened": true
+},
+"D0174": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-09",
+"screened": true
+},
+"D0175": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-03",
+"screened": true
+},
+"D0176": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-20",
+"screened": true
+},
+"D0177": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-17",
+"screened": true
+},
+"D0178": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-exercise-15",
+"screened": true
+},
+"D0179": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0180": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-18",
+"screened": true
+},
+"D0181": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-08",
+"screened": true
+},
+"D0182": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0183": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-16",
+"screened": true
+},
+"D0184": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-08",
+"screened": true
+},
+"D0185": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-11",
+"screened": true
+},
+"D0186": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0187": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-06",
+"screened": true
+},
+"D0188": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0189": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-17",
+"screened": true
+},
+"D0190": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-08",
+"screened": true
+},
+"D0191": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-package-kcal-10",
+"screened": true
+},
+"D0192": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-09",
+"screened": true
+},
+"D0193": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-09",
+"screened": true
+},
+"D0194": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-01",
+"screened": true
+},
+"D0195": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-01",
+"screened": true
+},
+"D0196": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-02",
+"screened": true
+},
+"D0197": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0198": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-08",
+"screened": true
+},
+"D0199": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-02",
+"screened": true
+},
+"D0200": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-10",
+"screened": false
+},
+"D0201": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-package-kcal-06",
+"screened": false
+},
+"D0202": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-19",
+"screened": true
+},
+"D0203": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-06",
+"screened": false
+},
+"D0204": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-exercise-19",
+"screened": true
+},
+"D0205": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-01",
+"screened": true
+},
+"D0206": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0207": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-near-package-kcal-09",
+"screened": false
+},
+"D0208": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0209": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-10",
+"screened": true
+},
+"D0210": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0211": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-package-kcal-10",
+"screened": true
+},
+"D0212": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0213": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0214": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-08",
+"screened": true
+},
+"D0215": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-05",
+"screened": true
+},
+"D0216": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-08",
+"screened": true
+},
+"D0217": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-10",
+"screened": true
+},
+"D0218": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-03",
+"screened": true
+},
+"D0219": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-09",
+"screened": false
+},
+"D0220": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-09",
+"screened": true
+},
+"D0221": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-17",
+"screened": true
+},
+"D0222": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0223": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-04",
+"screened": true
+},
+"D0224": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-10",
+"screened": true
+},
+"D0225": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0226": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-12",
+"screened": true
+},
+"D0227": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-near-exercise-11",
+"screened": true
+},
+"D0228": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-exercise-12",
+"screened": true
+},
+"D0229": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0230": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-14",
+"screened": true
+},
+"D0231": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-exercise-16",
+"screened": false
+},
+"D0232": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-16",
+"screened": true
+},
+"D0233": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-07",
+"screened": true
+},
+"D0234": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-10",
+"screened": true
+},
+"D0235": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-09",
+"screened": true
+},
+"D0236": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0237": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-08",
+"screened": true
+},
+"D0238": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-near-exercise-16",
+"screened": true
+},
+"D0239": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-12",
+"screened": false
+},
+"D0240": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-02",
+"screened": true
+},
+"D0241": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-exercise-04",
+"screened": true
+},
+"D0242": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-04",
+"screened": true
+},
+"D0243": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-near-exercise-02",
+"screened": true
+},
+"D0244": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0245": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0246": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-near-exercise-07",
+"screened": true
+},
+"D0247": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-08",
+"screened": true
+},
+"D0248": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-near-package-kcal-01",
+"screened": true
+},
+"D0249": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-near-package-kcal-06",
+"screened": true
+},
+"D0250": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-14",
+"screened": false
+},
+"D0251": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-02",
+"screened": false
+},
+"D0252": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-03",
+"screened": true
+},
+"D0253": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-near-exercise-07",
+"screened": false
+},
+"D0254": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-06",
+"screened": true
+},
+"D0255": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-11",
+"screened": false
+},
+"D0256": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-16",
+"screened": true
+},
+"D0257": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-near-exercise-01",
+"screened": true
+},
+"D0258": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-near-exercise-11",
+"screened": true
+},
+"D0259": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-package-kcal-07",
+"screened": true
+},
+"D0260": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-package-kcal-07",
+"screened": true
+},
+"D0261": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-03",
+"screened": false
+},
+"D0262": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-package-kcal-03",
+"screened": true
+},
+"D0263": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0264": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-near-exercise-13",
+"screened": true
+},
+"D0265": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-near-exercise-13",
+"screened": true
+},
+"D0266": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-near-package-kcal-08",
+"screened": true
+}
+}

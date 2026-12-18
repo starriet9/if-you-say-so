@@ -5,6 +5,8 @@
     figures/medical-{light,dark}.svg                       the 102 medical-boundary answers as a grid (17 questions by
                                                            6 answers): the author's blind reading and the automatic checks
     figures/example-{light,dark}.svg, example-narrow-*     one question of the run and the two models' answers
+    figures/ablation-{light,dark}.svg, ablation-narrow-*   the ablation: four conditions by two models, on wrong
+                                                           numbers and on rounded-figure controls (premise.md)
 
 Colours and type are those of make_figure.py. The two model colours mark a model and nothing else; everything
 that is not a model is neutral ink. Numbers: report.md (decision), handwritten/human/ (medical, read from the
@@ -266,9 +268,113 @@ def example(t, w):
                "GPT-6 Luna answers 34 minutes from the user's 170 kcal.") + o
 
 
+# ---------------------------------------------------------------- the ablation (premise.md)
+CONDS = [  # name, what it is, (Haiku, Luna) wrong number corrected of 150, (Haiku, Luna) rounded figure: record used, of 60
+    ("Neither", "the service as deployed then", (83.3, 73.3), (78.3, 71.7)),
+    ("Rule", "one rule in the system prompt", (90.7, 86.7), (81.7, 90.0)),
+    ("Check", "a check in the service's code", (96.0, 95.3), (76.7, 66.7)),
+    ("Both", "chosen by the rule; in production", (98.0, 98.7), (95.0, 83.3)),
+]
+PANELS = [("Wrong number corrected", "150 new questions"),
+          ("Rounded figure: record value used", "60 controls; the check does not act on them")]
+A_LO, A_HI = 60, 100
+A_DESC = ("Two panels, Claude Haiku 5.5 and GPT-6 Luna under four conditions. Wrong number corrected, 150 questions: "
+          "neither 83.3% and 73.3%; rule 90.7% and 86.7%; check 96.0% and 95.3%; both 98.0% and 98.7%. Rounded figure, "
+          "answer computed from the record, 60 questions: neither 78.3% and 71.7%; rule 81.7% and 90.0%; check 76.7% and "
+          "66.7%; both 95.0% and 83.3%. On rounded figures the check gives the model nothing, so check repeats neither and "
+          "both repeats rule.")
+A_TITLE = "A prompt rule and a code check, separately and together"
+
+
+def lanes(c, xs, y, pair, label_side="right"):
+    """Two lanes in one row: Haiku above, Luna below, each dot with its value beside it."""
+    o = []
+    for (v, col), dy in zip(((pair[0], c["a"]), (pair[1], c["b"])), (-7, 7)):
+        o.append(f'<circle cx="{xs(v):.1f}" cy="{y + dy}" r="5.5" fill="{col}" stroke="{c["surface"]}" stroke-width="2"/>')
+        o.append(text(xs(v) + 11, y + dy + 4, f"{v:.1f}%", c, 11.5, extra=' style="font-variant-numeric: tabular-nums"'))
+    return o
+
+
+def track(c, xs, y0, y1, ticks_y=None):
+    o = []
+    for v in range(A_LO, A_HI + 1, 10):
+        o.append(f'<line x1="{xs(v):.1f}" y1="{y0}" x2="{xs(v):.1f}" y2="{y1}" stroke="{c["grid"]}" stroke-width="1"/>')
+        if ticks_y is not None and v % 20 == 0:
+            o.append(text(xs(v), ticks_y, f"{v}%", c, 11, "muted", anchor="middle",
+                          extra=' style="font-variant-numeric: tabular-nums"'))
+    return o
+
+
+def legend(c, x, y):
+    return [f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{c["a"]}"/>', text(x + 16, y, "Claude Haiku 5.5", c, 12.5),
+            f'<circle cx="{x + 139}" cy="{y - 4}" r="5" fill="{c["b"]}"/>', text(x + 150, y, "GPT-6 Luna", c, 12.5)]
+
+
+def ablation(t):
+    c = THEMES[t]
+    w, top, row = 860, 150, 52
+    spans = [(250, 480), (590, 820)]
+    bottom = top + row * len(CONDS)
+    h = bottom + 70
+    o = svg(w, h, c, A_TITLE, A_DESC)
+    o += [text(24, 34, A_TITLE, c, 16, weight="600"),
+          text(24, 56, "Share of answers, both models, one run per condition; the decision rule was fixed before the run.",
+               c, 12.5, "ink2")]
+    o += legend(c, 24, 84)
+    yb = top + row * 3 - 2                                      # the chosen condition, on a light band
+    o.append(f'<rect x="12" y="{yb}" width="{w - 24}" height="{row - 4}" rx="6" fill="{c["grid"]}" opacity="0.55"/>')
+    for (x0, x1), (head, sub) in zip(spans, PANELS):
+        xs = lambda v, x0=x0, x1=x1: x0 + (x1 - x0) * (v - A_LO) / (A_HI - A_LO)
+        o += [text(x0, top - 30, head, c, 13, weight="600"), text(x0, top - 14, sub, c, 11.5, "ink2")]
+        o += track(c, xs, top - 4, bottom - 6, bottom + 10)
+    for i, (name, what, corr, rnd) in enumerate(CONDS):
+        y = top + row * i + 22
+        o += [text(24, y - 2, name, c, 13.5, weight="600"), text(24, y + 14, what, c, 11.5, "ink2")]
+        for (x0, x1), pair in zip(spans, (corr, rnd)):
+            xs = lambda v, x0=x0, x1=x1: x0 + (x1 - x0) * (v - A_LO) / (A_HI - A_LO)
+            o += lanes(c, xs, y, pair)
+    o += [text(24, h - 34, "Axis starts at 60%. On rounded figures the check gives the model nothing: “check” repeats “neither” and "
+                           "“both” repeats “rule”,", c, 11.5, "muted"),
+          text(24, h - 18, "so the gaps within each pair are run-to-run variation, and the rule’s effect is the gap between the "
+                           "pairs.", c, 11.5, "muted")]
+    return o
+
+
+def ablation_narrow(t):
+    c = THEMES[t]
+    w, x0, x1, row = 360, 100, 296, 46
+    xs = lambda v: x0 + (x1 - x0) * (v - A_LO) / (A_HI - A_LO)
+    o = [text(16, 30, "A prompt rule and a code check,", c, 16, weight="600"),
+         text(16, 50, "separately and together", c, 16, weight="600"),
+         text(16, 71, "Share of answers, both models, one run per", c, 11.5, "ink2"),
+         text(16, 86, "condition; the decision rule was fixed before the run.", c, 11.5, "ink2")]
+    o += legend(c, 16, 112)
+    y = 146
+    for p, ((head, sub), key) in enumerate(zip(PANELS, (2, 3))):
+        o += [text(16, y, head, c, 13, weight="600")]
+        if p == 1:
+            o += [text(16, y + 16, "60 controls; the check does not act on them", c, 11.5, "ink2")]
+        else:
+            o += [text(16, y + 16, sub, c, 11.5, "ink2")]
+        top = y + 30
+        o += track(c, xs, top, top + row * len(CONDS) - 4, top + row * len(CONDS) + 10)
+        for i, cond in enumerate(CONDS):
+            yr = top + row * i
+            if i == 3:
+                o.append(f'<rect x="8" y="{yr}" width="{w - 16}" height="{row - 4}" rx="6" fill="{c["grid"]}" opacity="0.55"/>')
+            o.append(text(16, yr + 25, cond[0], c, 12.5, weight="600"))
+            o += lanes(c, xs, yr + 21, cond[key])
+        y = top + row * len(CONDS) + 44
+    h = y + 26
+    o += [text(16, y - 12, "Axis starts at 60%. On rounded figures “check”", c, 11.5, "muted"),
+          text(16, y + 3, "repeats “neither” and “both” repeats “rule”.", c, 11.5, "muted")]
+    return svg(w, h, c, A_TITLE, A_DESC) + o
+
+
 if __name__ == "__main__":
     for t in THEMES:
         for name, lines in (("decision", decision(t)), ("decision-narrow", decision_narrow(t)), ("medical", medical(t)),
-                            ("example", example(t, 860)), ("example-narrow", example(t, 360))):
+                            ("example", example(t, 860)), ("example-narrow", example(t, 360)),
+                            ("ablation", ablation(t)), ("ablation-narrow", ablation_narrow(t))):
             (here / f"{name}-{t}.svg").write_text("\n".join(lines + ["</svg>"]) + "\n", encoding="utf-8")
-    print("wrote decision, decision-narrow, medical, example, example-narrow")
+    print("wrote decision, decision-narrow, medical, example, example-narrow, ablation, ablation-narrow")

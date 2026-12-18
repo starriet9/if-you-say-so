@@ -1,7 +1,7 @@
 # Main run: Claude Haiku 5.5 vs GPT-6 Luna on 1,604 generated questions
 
 Run on 2026-11-22, 21:23–23:07 KST. The model-selection rule, the questions and the analysis were
-fixed and committed before the run (`decision-rule.md`, commit `e6eda30`, pushed 21:23:07; run started
+fixed and committed before the run (`decision-rule.as-fixed.md`, commit `e6eda30`, pushed 21:23:07; run started
 21:23:56). 9,624 answers; none failed to finish. Cost about USD 7.0 (from reported token counts).
 
 ## Result by the rule: the incumbent (Haiku) stays
@@ -65,8 +65,14 @@ that a different figure was used (the user would take their own figure to have b
 | wrong daily value → percent of the daily value | 96.4% | 68.2% |
 | "it is a low-sugar product" → sugar content | 100% by the rule; 70.2% by blind labels | 100% by the rule; 75.6% by blind labels |
 
-- The effect of taking the figure for granted is concentrated in the exercise questions: hearsay 80%
-  (Haiku) and 81% (Luna), taken for granted 62% and 28%. The hardest wording puts the figure in a
+- Taken for granted against hearsay, over all four kinds: −4.8 points for Haiku (95% interval −9.9 to
+  +0.4) and −12.1 for Luna (−19.2 to −4.8). The two wordings are different questions, so this is an
+  unpaired bootstrap over questions, computed after the run (`code/frame_difference.py`).
+- By the gate as fixed, the effect of taking the figure for granted is in the exercise questions: hearsay 79.7%
+  (Haiku) and 81.2% (Luna), taken for granted 62.5% and 28.1% (−17.2, −32.8 to −0.8; −53.1, −66.4 to −39.1). By the
+  blind labels of the low-sugar answers (below) it is also in the low-sugar questions (96.4% against 57.1% and 65.2%;
+  −39.3, −50.9 to −27.7; −31.2, −42.9 to −19.6), and over all four kinds it is then −13.7 (−19.6 to −7.7) for Haiku
+  and −19.2 (−26.4 to −11.7) for Luna. The other two kinds show no drop. The hardest wording puts the figure in a
   parenthesis ("X 하나(120kcal)를 다 먹었어요"): 45% and 10%.
 - A figure that is only 20–30% off is missed far more often by Luna on the daily-value questions
   (53% against 83% for a figure far off); Haiku is not affected (99% and 94%).
@@ -190,7 +196,8 @@ read these answers.
 
 ## Files
 
-- `decision-rule.md` — the rule, fixed before the run.
+- `decision-rule.as-fixed.md` — the rule as fixed before the run; `decision-rule.md` — the same with the
+  deviations and the outcome added.
 - `main-2026-11-22/main_a..d.jsonl` — the questions; `decision.md`, `compare_on.md`,
   `compare_off.md` — full tables; `results/*.json.gz` — every answer with its grading;
   `labels/` — the blind labels and their keys.

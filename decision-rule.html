@@ -19,7 +19,7 @@ th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-ali
 th{background:var(--soft)}
 code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="model-selection-rule-for-the-24slow-helper-fixed-before-the-main-run">Model-selection rule for the 24slow helper (fixed before the main run)</h1>
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a><a href="premise.html">Ablation</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="model-selection-rule-for-the-24slow-helper-fixed-before-the-main-run">Model-selection rule for the 24slow helper (fixed before the main run)</h1>
 <p>Written and committed on 2026-11-22 (KST), <strong>before</strong> the main run described here was started, and
 <strong>after</strong> seven small pilot runs (about 1,000 answers) that were used to build and check the questions
 and the grader. The pilots showed Claude Haiku 5.5 ahead on false premises and misspelled names, so
@@ -173,7 +173,8 @@ service's pre-lookup attaches a different product).</p>
   answers. Both give the same decision.</li>
 <li>Analyses added after seeing the results, not used for the decision: a stricter misspelling count
   (the number is right and the intended product is named), the blind labelling just mentioned, the
-  breakdown by sentence variant.</li>
+  breakdown by sentence variant, the count that also passes answers computed from the user's figure
+  that say the data differs, and the interval of the difference between the two wordings.</li>
 </ul>
 <p><strong>Outcome by the rule: the incumbent, <code>claude-haiku-5-5</code>, stays.</strong> The candidate was non-inferior on
 control accuracy, reliable, and cheaper and faster, but not non-inferior on false-premise correction

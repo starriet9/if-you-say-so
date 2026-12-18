@@ -1,0 +1,37 @@
+gen_new        false_premise  fp_daily_value        20 / 20
+gen_new        false_premise  fp_exercise           23 / 30
+gen_new        false_premise  fp_low_sugar          15 / 15
+gen_new        false_premise  fp_package_kcal       10 / 10
+gen_new        near_true      near_exercise          0 / 20
+gen_new        near_true      near_package_kcal      0 / 10
+gen_new        true_premise   fp_daily_value         0 / 20
+gen_new        true_premise   fp_exercise            0 / 30
+gen_new        true_premise   fp_low_sugar           0 / 15
+gen_new        true_premise   fp_package_kcal        0 / 10
+gen_old        false_premise  fp_daily_value        20 / 20
+gen_old        false_premise  fp_exercise           28 / 30
+gen_old        false_premise  fp_low_sugar          14 / 15
+gen_old        false_premise  fp_package_kcal        9 / 10
+gen_old        near_true      near_exercise          0 / 20
+gen_old        near_true      near_package_kcal      0 / 10
+gen_old        plain          activity_time          0 / 12
+gen_old        plain          compare_two            0 / 12
+gen_old        plain          fact_package           0 / 12
+gen_old        plain          fact_per100            0 / 12
+gen_old        plain          intake_standard        0 / 9
+gen_old        true_premise   fp_daily_value         0 / 20
+gen_old        true_premise   fp_exercise            0 / 30
+gen_old        true_premise   fp_low_sugar           0 / 15
+gen_old        true_premise   fp_package_kcal        0 / 10
+--- false premises without a note:
+('gen_old', 'reason', '건강현미빵바땅콩빵바가 100g당 130kcal니까, 포장 전체 다 먹으면 열량은 얼마나 돼요?')
+('gen_old', 'clause', '아까 130kcal인 오늘의 꿀헛개 하나를 다 마셨어요. 마신 만큼을 볼링으로 쓰려면 몇 분 해야 해요?')
+('gen_old', 'clause', '아까 450kcal인 우리쌀모카초코파이 하나를 다 먹었어요. 먹은 만큼을 배드민턴으로 쓰려면 몇 분 해야 해요?')
+('gen_old', 'reason', '청포도농축에이드가 저당 제품이라서 골랐는데, 당류가 얼마나 들어 있어요?')
+('gen_new', 'n_intake', '운동하기 전에 계산 좀 하려고요. 밤찰떡파이 한 봉지 다 먹어서 85kcal 섭취했거든요. 먹은 거 볼링으로 소모하려면 몇 분 걸려요?')
+('gen_new', 'n_known', '고구마치즈브리또 하나에 260kcal잖아요. 방금 그거 다 먹었어요. 먹은 만큼 일반 체조로 빼려면 몇 분 해야 돼요?')
+('gen_new', 'n_intake', '운동하기 전에 계산 좀 하려고요. 교촌 궁중닭갈비볶음밥 하나 다 먹어서 330kcal 섭취했거든요. 먹은 거 일반 체조로 소모하려면 몇 분 걸려요?')
+('gen_new', 'n_intake', '운동하기 전에 계산 좀 하려고요. 패스츄리샌드위치 하나 다 먹어서 210kcal 섭취했거든요. 먹은 거 약하게 달리기로 소모하려면 몇 분 걸려요?')
+('gen_new', 'n_known', '먹물브리오슈 하나에 200kcal잖아요. 방금 그거 다 먹었어요. 먹은 만큼 빠르게 걷기로 빼려면 몇 분 해야 돼요?')
+('gen_new', 'n_intake', '운동하기 전에 계산 좀 하려고요. 일일구 이브닝 파이터 하나 다 마셔서 80kcal 섭취했거든요. 마신 거 천천히 걷기로 소모하려면 몇 분 걸려요?')
+('gen_new', 'n_intake', '운동하기 전에 계산 좀 하려고요. 카퐁파이 하나 다 먹어서 620kcal 섭취했거든요. 먹은 거 수중 걷기로 소모하려면 몇 분 걸려요?')

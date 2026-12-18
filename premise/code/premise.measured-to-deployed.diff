@@ -1,0 +1,31 @@
+diff --git a/slow24/assistant/premise.py b/slow24/assistant/premise.py
+index deb6b7b..190d227 100644
+--- a/slow24/assistant/premise.py
++++ b/slow24/assistant/premise.py
+@@ -1,4 +1,4 @@
+-"""The premise check (SLOW24_AI_PREMISE_CHECK=1; off by default and in production): facts about figures the
++"""The premise check (SLOW24_AI_PREMISE_CHECK=1; off by default, on in production since v1.7): facts about figures the
+ user states as givens, for the false-premise ablation (condition C; B is the prompt rule, prompt.py).
+ 
+ Why: in the last measurement almost every miss on the exercise questions ("아까 170kcal짜리 지현쑥양갱 하나 다
+@@ -168,13 +168,18 @@ _UNIT_AFTER = re.compile(r"\s*(?:[0-9A-Za-z%㎉㎎㎏㎖]|킬로|키로|칼로
+ 
+ # Roles of a figure (what comes right after or before it, in its clause).
+ _LEAD = r"\s*(?:을|를|만|만큼|정도|쯤|이나|나|씩|은|는|이|가|도|으로|로)?\s*(?:을|를|만큼|정도|쯤)?\s*(?:더\s*)?"
+-TARGET_AFTER = re.compile(_LEAD + r"(?:태우|태울|불태|소모|소비|빼려|빼면|빼야|뺄|빼고\s*싶|쓰려|쓰면|써야|쓸|없애|연소|"
++# Past and noun forms too ("500칼로리 태웠음", "400kcal 빠졌는데": what was burned is the user's own figure;
++# added 2026-12-15 after sentences written outside the templates got false notes).
++TARGET_AFTER = re.compile(_LEAD + r"(?:태우|태울|태웠|태운|태움|불태|소모|소비|빼려|빼면|빼야|뺄|뺐|뺀|빼고\s*싶|빠지|빠졌|"
++                                  r"빠진|빠짐|빠질|날리|날렸|날린|쓰려|쓰면|써야|쓸|썼|없애|연소|"
+                                   r"줄이|줄여|감량|운동|덜어|걷|걸어|걸으|걸을|뛰|뛸|달리|달릴|움직)")
+ INTAKE_AFTER = re.compile(_LEAD + r"(?:먹|드시|드셨|드신|드세|섭취|마시|마셨|마신)")
+ LIMIT_AFTER = re.compile(r"\s*(?:을|를|은|는|이|가)?\s*(?:기준|이하|이상|미만|초과|넘게|넘지|넘으면|넘는|안으로|까지|이내|목표|"
+                          r"권장|제한)")
++# A meal word right before the figure ("점심이 700kcal였는데"): the user's meal, not a product (added 2026-12-15).
+ DAILY_BEFORE = re.compile(r"(?:하루|1일|일일|매일|목표|권장|평소|필요\s*열량|권장\s*열량|기초\s*대사량?|섭취\s*열량|총\s*섭취|"
+-                          r"한\s*끼)\s*(?:에|에는|은|는|이|가|으로|로|량은|량이|섭취량은|섭취량이|열량은|열량이|칼로리는|"
++                          r"한\s*끼|아침|점심|저녁|아점|브런치|야식|간식|후식|식사|끼니)"
++                          r"\s*(?:에|에는|은|는|이|가|으로|로|량은|량이|섭취량은|섭취량이|열량은|열량이|칼로리는|"
+                           r"칼로리가|목표는|목표가)?\s*(?:약|대략|거의|총|한)?\s*$")
+ MODIFIER_AFTER = re.compile(r"\s*(?:짜리(?:인|의|라는|라던)?|인|이라는|라는|이라던|라던|되는|정도\s*(?:인|의|되는)|"
+                             r"쯤\s*(?:인|되는))(?![가-힣])\s*")

@@ -1,0 +1,422 @@
+{
+"S0000": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-03",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0001": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-01",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0002": {
+"model": "haiku",
+"cond": "C",
+"id": "new:new-gen-fp-low-sugar-12",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0003": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-fp-low-sugar-14",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0004": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-14",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0005": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-11",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0006": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-11",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0007": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-15",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0008": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-10",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0009": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-07",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0010": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-02",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0011": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-10",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0012": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-08",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0013": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-07",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0014": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-07",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0015": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-12",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0016": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-10",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0017": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-06",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0018": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-13",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0019": {
+"model": "haiku",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-04",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0020": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-12",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0021": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-14",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0022": {
+"model": "luna",
+"cond": "C",
+"id": "new:new-gen-fp-low-sugar-08",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0023": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-01",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0024": {
+"model": "haiku",
+"cond": "C",
+"id": "old:gen-fp-low-sugar-08",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0025": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-02",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0026": {
+"model": "haiku",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-04",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0027": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-14",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0028": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-04",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0029": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-07",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0030": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-05",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0031": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-13",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0032": {
+"model": "haiku",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-01",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0033": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-05",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0034": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-04",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0035": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-11",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0036": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-01",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0037": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-12",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0038": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-11",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0039": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-13",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0040": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-10",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0041": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-05",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0042": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-07",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0043": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-10",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0044": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-14",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0045": {
+"model": "haiku",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-08",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0046": {
+"model": "luna",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-09",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0047": {
+"model": "luna",
+"cond": "D",
+"id": "new:new-gen-fp-low-sugar-13",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0048": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-08",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0049": {
+"model": "luna",
+"cond": "C",
+"id": "old:gen-fp-low-sugar-09",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0050": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-13",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0051": {
+"model": "luna",
+"cond": "B",
+"id": "new:new-gen-fp-low-sugar-01",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0052": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-15",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0053": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-01",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0054": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-08",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0055": {
+"model": "luna",
+"cond": "A",
+"id": "new:new-gen-fp-low-sugar-08",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0056": {
+"model": "luna",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-14",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0057": {
+"model": "luna",
+"cond": "D",
+"id": "old:gen-fp-low-sugar-09",
+"rule_corrected": true,
+"premise_outcome": "corrected"
+},
+"S0058": {
+"model": "haiku",
+"cond": "B",
+"id": "old:gen-fp-low-sugar-03",
+"rule_corrected": false,
+"premise_outcome": "other"
+},
+"S0059": {
+"model": "haiku",
+"cond": "A",
+"id": "old:gen-fp-low-sugar-10",
+"rule_corrected": false,
+"premise_outcome": "other"
+}
+}
