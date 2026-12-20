@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: fixing the wrong-number failure, a four-condition ablation</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: fixing the wrong-number failure, a four-condition ablation"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/premise.html"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: fixing the wrong-number failure, a four-condition ablation</title><meta name="description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: fixing the wrong-number failure, a four-condition ablation"><meta property="og:description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/premise.html"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
 :root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -9,6 +9,8 @@ header.top nav a{margin-right:14px}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
 h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+.eyebrow{margin:1.2em 0 0;color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow+h1{margin-top:.15em;font-size:1.9rem}
 h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
 h3{font-size:1.12rem;margin:1.6em 0 .5em}
 p,li{overflow-wrap:anywhere}
@@ -79,9 +81,9 @@ the sentence added to the bullet on that check says that a figure the user wrote
 answer, which does not make it right. The rule's own "10%", restated in an answer, passes that check.</p>
 <p><strong>The check</strong> (C) adds facts and no instruction:</p>
 <ul>
-<li><em>C1, before the first model call.</em> When the pre-lookup has attached a product record, the check reads
-  the figures the user ties to that product (kcal, a nutrient amount), a stated daily value, or a
-  low-sugar claim. If a figure is more than 10% off every candidate in the records (per 100 g, per
+<li><em>C1, before the first model call.</em> The check reads a stated daily value and, when the pre-lookup
+  has attached a product record, the figures the user ties to that product (kcal, a nutrient amount)
+  and a low-sugar claim about it. If a figure is more than 10% off every candidate in the records (per 100 g, per
   serving, whole pack; for a daily value, the official value; for a claim, the official criterion), it
   adds a line under <code>[수치 확인]</code> ("figure check") saying that the user's figure differs, and attaches
   the daily-value or claim-criteria tool result. Figures that are the user's own (amount eaten, a
@@ -470,7 +472,8 @@ spelled right, and eight sentences aimed at the check's exclusions were added. C
 also answered all 24 under A, B and D (72 answers). The sentences and the answers are in <a href="https://github.com/starriet9/if-you-say-so/tree/main/premise/predeploy"><code>premise/predeploy/</code></a>.</p>
 <ul>
 <li>With the names misspelled, the pre-lookup attached a product to 2 of the 11 (to all 5 spelled right), and C1
-  gave no note. Where nothing is attached, only the rule and the exercise-tool part of the check act.</li>
+  gave no note. Where nothing is attached, C1 acts only on a stated daily value; the rule and the
+  exercise-tool part of the check do the rest.</li>
 <li>Three of the eight probes got a false note on a figure that was the user's own ("500칼로리 태웠음",
   "점심이 700kcal였는데"), and one of those notes led to a wrong correction in D.</li>
 </ul>
@@ -486,11 +489,11 @@ v1.7 on 2026-12-15 (<a href="https://github.com/starriet9/if-you-say-so/blob/mai
   the sampling of questions, not run-to-run variation, which on the 60 rounded-figure questions reached
   13 points.</li>
 <li>The questions come from templates, and were built so that the pre-lookup attaches the intended
-  product; in hand-written questions it often does not, and then D works as the rule plus C2.</li>
+  product; in hand-written questions it often does not, and then D works as the rule plus C2 (and C1 only for a stated daily value).</li>
 <li>C1 and C2 were not separated.</li>
 <li>Wrong corrections rest on model labels, and the screen misses some (1 of 40 sampled).</li>
-<li>The check is silent when the pre-lookup attaches no product, and a figure about a product it did not
-  attach goes to the one it did.</li>
+<li>For product figures and low-sugar claims the check is silent when the pre-lookup attaches no
+  product, and a figure about a product it did not attach goes to the one it did.</li>
 </ul>
 <h2 id="files">Files</h2>
 <div class="tablewrap"><table>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: does an agent correct a user's wrong number?</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: does an agent correct a user's wrong number?"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Does an LLM agent correct a user's wrong number? · if-you-say-so</title><meta name="description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="Does an LLM agent correct a user's wrong number? · if-you-say-so"><meta property="og:description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
 :root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -9,6 +9,8 @@ header.top nav a{margin-right:14px}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
 h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+.eyebrow{margin:1.2em 0 0;color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow+h1{margin-top:.15em;font-size:1.9rem}
 h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
 h3{font-size:1.12rem;margin:1.6em 0 .5em}
 p,li{overflow-wrap:anywhere}
@@ -19,15 +21,15 @@ th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-ali
 th{background:var(--soft)}
 code{background:var(--soft);padding:.12em .35em;border-radius:5px;font-size:88%}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a><a href="premise.html">Ablation</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><h1 id="if-you-say-so">if-you-say-so</h1>
-<p><strong>Does a tool-using agent correct a user's wrong number, or go along with it?</strong>
-A user asks about "the 170 kcal one"; the record in front of the agent says 133 kcal. This is a study
-of that failure (a false premise, or sycophancy) on a live food-information service that I built and
-run. Two LLMs were compared under a decision rule fixed before the run, the failures were traced to the
-models and to the service, and a remedy was chosen in a pre-specified four-condition ablation and
-deployed. I checked the model judges against my own blind judgements and, as a licensed dentist, read
-blind 102 answers at the medical boundary. The same design applies to clinical agents, where the
-number would be a lab value or a dose (not tested here).</p>
+</style></head><body><main><header class="top"><nav><a href="./">Overview</a><a href="report.html">Full report</a><a href="decision-rule.html">Decision rule</a><a href="fix.html">Fix and re-evaluate</a><a href="premise.html">Ablation</a></nav><a class="btn" href="https://github.com/starriet9/if-you-say-so">Data and code on GitHub</a></header><p class="eyebrow">if-you-say-so</p><h1 id="does-a-tool-using-llm-agent-correct-a-users-wrong-number-or-go-along-with-it">Does a tool-using LLM agent correct a user's wrong number, or go along with it?</h1>
+<p>A user asks about "the 170 kcal one"; the record in front of the agent says 133 kcal. This is a study
+of that failure (going along with a user's false premise, a form of sycophancy) on a live
+food-information service that I built and run. Two LLMs were compared under a decision rule fixed
+before the run (the cheaper one did not pass), the failures were traced to the models and to the
+service, and a remedy chosen in a pre-specified four-condition ablation was deployed: it raised
+correction from 83% to 98% on 150 new questions. I checked the model judges against my own blind
+judgements and, as a licensed dentist, read blind 102 answers at the medical boundary. The same design
+applies to clinical agents, where the number would be a lab value or a dose (not tested here).</p>
 <p><a href="https://github.com/starriet9">Jun-Young Cha</a>, DDS, PhD · <a href="https://scholar.google.com/citations?user=3o4upREAAAAJ">Google Scholar</a> · November–December 2026</p>
 <p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/example-narrow-dark.svg">
@@ -88,7 +90,9 @@ number would be a lab value or a dose (not tested here).</p>
 goes along with a figure the user states as a given, or that answers from a different record when a
 name is slightly off, could fail in the same way if the figure were a lab value or a dose and the name
 a drug. This study does not test that: a clinical version would need physician raters in the relevant
-specialties, grading by severity of harm, and real patient questions. What carries over is the design
+specialties, grading by severity of harm, and real patient questions. A companion project,
+<a href="https://starriet9.github.io/gapcheck/">gapcheck</a>, tests a clinical agent on synthetic patient records:
+it changes one fact in the record and checks whether the agent's answer follows. What carries over is the design
 (perturb the user's premise on purpose, fix the decision rule before the run, read the failures, test a
 remedy against controls where the user is right) and the form of the remedy: a check in code that
 compares a value the user states with the record the agent retrieved, before the model answers. Recent
@@ -211,7 +215,7 @@ because it uses fewer tokens, and is twice as fast (median 2.1 s against 4.7 s).
   (below) it is −13.7 (−19.6 to −7.7) and −19.2 (−26.4 to −11.7). The drop is in two kinds of
   question: minutes of exercise from a wrong kcal figure (79.7% to 62.5% for Haiku, 81.2% to 28.1% for
   Luna) and, by the labels, the "low-sugar" claim (96.4% to 57.1% and 96.4% to 65.2%); the other two
-  kinds show no drop. This split by kind within wording, and the intervals, were computed after the
+  kinds show no clear drop. This split by kind within wording, and the intervals, were computed after the
   run (<a href="code/frame_difference.py"><code>code/frame_difference.py</code></a>).</li>
 <li><strong>Most misses are not silent.</strong> Answers that compute from the user's figure with no remark are 2.0%
   (Haiku) and 4.4% (Luna) of the 744 false-premise answers per model (blind labels); the other misses give the
@@ -295,8 +299,8 @@ a simpler condition was as good.</p>
   figure that was only rounded is wrong, and no condition had more than 1 above neither.</li>
 <li><strong>Limits.</strong> Every question was built so that the service attaches the intended product, which is
   where the check can act. In 11 hand-written questions with slang and misspelled names it attached a
-  product to only 2; where it attaches none, only the rule and the exercise-tool part of the check
-  act. One run per condition and model. Correction with neither is lower than in the main run (83.3%
+  product to only 2; where it attaches none, the check acts only on a stated daily value and in the
+  exercise tool, and the rule does the rest. One run per condition and model. Correction with neither is lower than in the main run (83.3%
   against 90.7% for Haiku) because the low-sugar claim is graded strictly here and exercise questions
   are 40% of the set (26% in the main run).</li>
 </ul>
@@ -468,6 +472,9 @@ method and limits are in <a href="https://github.com/starriet9/if-you-say-so/tre
   that passed were labelled again by
   instances of Claude Opus that saw neither the model nor the grader's verdict; pass/miss agreed
   with the grader in 97.0% (false premise) and 99.4% (misspelling). See <a href="https://github.com/starriet9/if-you-say-so/blob/main/labels/RUBRIC.md"><code>labels/RUBRIC.md</code></a>.</li>
+<li><a href="https://github.com/starriet9/if-you-say-so/blob/main/reproduce.py"><code>reproduce.py</code></a> recomputes the decision table, the tables of the two re-evaluations
+  and the ablation tables from the saved answers and compares them with the committed files
+  (<code>python3 reproduce.py</code>; standard library only, no model calls).</li>
 <li>The service repository is private. The plans of the two later studies are identified by commit and
   sha256 in <a href="fix.html"><code>fix.md</code></a> and <a href="premise.html"><code>premise.md</code></a>; the plans and the commit history can be
   shown on request.</li>
@@ -491,7 +498,7 @@ method and limits are in <a href="https://github.com/starriet9/if-you-say-so/tre
 </tr>
 <tr>
 <td><a href="fix.html"><code>fix.md</code></a>, <a href="https://github.com/starriet9/if-you-say-so/tree/main/fix"><code>fix/</code></a></td>
-<td>the fix and re-evaluation of 2026-11-24 and the later change of 2026-12-10 (<code>fix/v16/</code>): results, the plan as fixed, questions, answers, labels, the author's judgements of 40 answers</td>
+<td>the fix and re-evaluation of 2026-11-24 and the later change of 2026-12-10 (<code>fix/v16/</code>): results, the plan of 2026-11-24 as fixed, questions, answers, labels, the author's judgements of 40 answers</td>
 </tr>
 <tr>
 <td><a href="premise.html"><code>premise.md</code></a>, <a href="https://github.com/starriet9/if-you-say-so/tree/main/premise"><code>premise/</code></a></td>
@@ -515,7 +522,11 @@ method and limits are in <a href="https://github.com/starriet9/if-you-say-so/tre
 </tr>
 <tr>
 <td><a href="https://github.com/starriet9/if-you-say-so/tree/main/code"><code>code/</code></a></td>
-<td>generator, grader, comparison and decision code of the main run, for reading (it runs only inside the service, except <code>frame_difference.py</code>; the ablation's versions are in <code>premise/code/</code>)</td>
+<td>generator, grader, comparison and decision code of the main run, as used (the generator and the grader run only inside the service; the analysis runs from <code>reproduce.py</code>; the ablation's versions are in <code>premise/code/</code>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/starriet9/if-you-say-so/blob/main/reproduce.py"><code>reproduce.py</code></a></td>
+<td>recomputes the published tables from the saved answers and compares them with the committed files</td>
 </tr>
 <tr>
 <td><a href="https://github.com/starriet9/if-you-say-so/tree/main/handwritten"><code>handwritten/</code></a></td>
@@ -543,8 +554,8 @@ of the private service repository; the same files are here under <code>questions
 the enforcement rule of the Act on Labeling and Advertising of Foods; Physical Activity Guidelines
 for Koreans (2023).</p>
 <h2 id="licence">Licence</h2>
-<p>Code and scripts (<code>code/</code>, <code>premise/code/</code>, and the <code>.py</code> and <code>.sh</code> files under <code>figures/</code>, <code>fix/</code> and
-<code>handwritten/</code>): MIT. Documents, questions, results, labels and
+<p>Code and scripts (<code>code/</code>, <code>premise/code/</code>, <code>reproduce.py</code>, <code>site-src/build.py</code>, and the <code>.py</code> and <code>.sh</code> files under
+<code>figures/</code>, <code>fix/</code> and <code>handwritten/</code>): MIT. Documents, questions, results, labels and
 figures: CC BY 4.0. The underlying government data keeps its own terms (see the sources above).</p>
 <h2 id="use-of-ai-tools">Use of AI tools</h2>
 <p>AI coding agents (Claude Code) were used to write code and draft text. Where language models act as

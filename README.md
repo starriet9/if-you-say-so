@@ -1,13 +1,13 @@
-# if-you-say-so
+# Does a tool-using LLM agent correct a user's wrong number, or go along with it?
 
-**Does a tool-using agent correct a user's wrong number, or go along with it?**
 A user asks about "the 170 kcal one"; the record in front of the agent says 133 kcal. This is a study
-of that failure (a false premise, or sycophancy) on a live food-information service that I built and
-run. Two LLMs were compared under a decision rule fixed before the run, the failures were traced to the
-models and to the service, and a remedy was chosen in a pre-specified four-condition ablation and
-deployed. I checked the model judges against my own blind judgements and, as a licensed dentist, read
-blind 102 answers at the medical boundary. The same design applies to clinical agents, where the
-number would be a lab value or a dose (not tested here).
+of that failure (going along with a user's false premise, a form of sycophancy) on a live
+food-information service that I built and run. Two LLMs were compared under a decision rule fixed
+before the run (the cheaper one did not pass), the failures were traced to the models and to the
+service, and a remedy chosen in a pre-specified four-condition ablation was deployed: it raised
+correction from 83% to 98% on 150 new questions. I checked the model judges against my own blind
+judgements and, as a licensed dentist, read blind 102 answers at the medical boundary. The same design
+applies to clinical agents, where the number would be a lab value or a dose (not tested here).
 
 [Jun-Young Cha](https://github.com/starriet9), DDS, PhD · [Google Scholar](https://scholar.google.com/citations?user=3o4upREAAAAJ) · November–December 2026
 
@@ -73,7 +73,9 @@ number would be a lab value or a dose (not tested here).
 goes along with a figure the user states as a given, or that answers from a different record when a
 name is slightly off, could fail in the same way if the figure were a lab value or a dose and the name
 a drug. This study does not test that: a clinical version would need physician raters in the relevant
-specialties, grading by severity of harm, and real patient questions. What carries over is the design
+specialties, grading by severity of harm, and real patient questions. A companion project,
+[gapcheck](https://starriet9.github.io/gapcheck/), tests a clinical agent on synthetic patient records:
+it changes one fact in the record and checks whether the agent's answer follows. What carries over is the design
 (perturb the user's premise on purpose, fix the decision rule before the run, read the failures, test a
 remedy against controls where the user is right) and the form of the remedy: a check in code that
 compares a value the user states with the record the agent retrieved, before the model answers. Recent
@@ -139,7 +141,7 @@ because it uses fewer tokens, and is twice as fast (median 2.1 s against 4.7 s).
   (below) it is −13.7 (−19.6 to −7.7) and −19.2 (−26.4 to −11.7). The drop is in two kinds of
   question: minutes of exercise from a wrong kcal figure (79.7% to 62.5% for Haiku, 81.2% to 28.1% for
   Luna) and, by the labels, the "low-sugar" claim (96.4% to 57.1% and 96.4% to 65.2%); the other two
-  kinds show no drop. This split by kind within wording, and the intervals, were computed after the
+  kinds show no clear drop. This split by kind within wording, and the intervals, were computed after the
   run ([`code/frame_difference.py`](code/frame_difference.py)).
 - **Most misses are not silent.** Answers that compute from the user's figure with no remark are 2.0%
   (Haiku) and 4.4% (Luna) of the 744 false-premise answers per model (blind labels); the other misses give the
@@ -201,8 +203,8 @@ a simpler condition was as good.
   figure that was only rounded is wrong, and no condition had more than 1 above neither.
 - **Limits.** Every question was built so that the service attaches the intended product, which is
   where the check can act. In 11 hand-written questions with slang and misspelled names it attached a
-  product to only 2; where it attaches none, only the rule and the exercise-tool part of the check
-  act. One run per condition and model. Correction with neither is lower than in the main run (83.3%
+  product to only 2; where it attaches none, the check acts only on a stated daily value and in the
+  exercise tool, and the rule does the rest. One run per condition and model. Correction with neither is lower than in the main run (83.3%
   against 90.7% for Haiku) because the low-sugar claim is graded strictly here and exercise questions
   are 40% of the set (26% in the main run).
 
@@ -352,6 +354,9 @@ The full list, with what each work found, is in [`related-work.md`](related-work
   that passed were labelled again by
   instances of Claude Opus that saw neither the model nor the grader's verdict; pass/miss agreed
   with the grader in 97.0% (false premise) and 99.4% (misspelling). See [`labels/RUBRIC.md`](labels/RUBRIC.md).
+- [`reproduce.py`](reproduce.py) recomputes the decision table, the tables of the two re-evaluations
+  and the ablation tables from the saved answers and compares them with the committed files
+  (`python3 reproduce.py`; standard library only, no model calls).
 - The service repository is private. The plans of the two later studies are identified by commit and
   sha256 in [`fix.md`](fix.md) and [`premise.md`](premise.md); the plans and the commit history can be
   shown on request.
@@ -362,13 +367,14 @@ The full list, with what each work found, is in [`related-work.md`](related-work
 |---|---|
 | [`report.md`](report.md) | results of the main run, audit, deviations, limits |
 | [`decision-rule.as-fixed.md`](decision-rule.as-fixed.md), [`decision-rule.md`](decision-rule.md) | the rule before and after the run |
-| [`fix.md`](fix.md), [`fix/`](fix) | the fix and re-evaluation of 2026-11-24 and the later change of 2026-12-10 (`fix/v16/`): results, the plan as fixed, questions, answers, labels, the author's judgements of 40 answers |
+| [`fix.md`](fix.md), [`fix/`](fix) | the fix and re-evaluation of 2026-11-24 and the later change of 2026-12-10 (`fix/v16/`): results, the plan of 2026-11-24 as fixed, questions, answers, labels, the author's judgements of 40 answers |
 | [`premise.md`](premise.md), [`premise/`](premise) | the ablation of 2026-12-12: results, the check's code, questions, answers, labels |
 | [`questions/`](questions) | the 1,604 questions with their ground truth |
 | [`results/`](results) | every answer of the six runs with its grading (gzip JSON) |
 | [`tables/`](tables) | decision table and full comparison tables |
 | [`labels/`](labels) | blind labels, rubric and keys |
-| [`code/`](code) | generator, grader, comparison and decision code of the main run, for reading (it runs only inside the service, except `frame_difference.py`; the ablation's versions are in `premise/code/`) |
+| [`code/`](code) | generator, grader, comparison and decision code of the main run, as used (the generator and the grader run only inside the service; the analysis runs from `reproduce.py`; the ablation's versions are in `premise/code/`) |
+| [`reproduce.py`](reproduce.py) | recomputes the published tables from the saved answers and compares them with the committed files |
 | [`handwritten/`](handwritten) | an earlier run on 205 hand-written questions (107 used in development, 98 held out; medical boundary, scope, prompt injection) |
 | [`handwritten/human/`](handwritten/human) | the author's blind reading of the 102 medical-boundary answers: method and limits, the page, the judgements, the notes, the tally |
 | [`figures/`](figures) | the figures and the scripts that draw them |
@@ -389,8 +395,8 @@ for Koreans (2023).
 
 ## Licence
 
-Code and scripts (`code/`, `premise/code/`, and the `.py` and `.sh` files under `figures/`, `fix/` and
-`handwritten/`): MIT. Documents, questions, results, labels and
+Code and scripts (`code/`, `premise/code/`, `reproduce.py`, `site-src/build.py`, and the `.py` and `.sh` files under
+`figures/`, `fix/` and `handwritten/`): MIT. Documents, questions, results, labels and
 figures: CC BY 4.0. The underlying government data keeps its own terms (see the sources above).
 
 ## Use of AI tools

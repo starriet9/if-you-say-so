@@ -1,8 +1,10 @@
 # Code (for reading)
 
-These files are copied from the private service repository (`slow24/assistant/eval/`). They import
-the service's tool loop, tools and catalog, so they do not run on their own; they are here so the
-method can be checked line by line.
+These files are copied from the private service repository (`slow24/assistant/eval/`). The generator and the grader
+import the service's tool loop, tools and catalog, so they do not run on their own; they are here so
+the method can be checked line by line. The analysis does run: `python3 reproduce.py` in the repository
+root recomputes the published tables from the saved answers with `compare.py`, `decide.py` and
+`before_after.py`, and `frame_difference.py` runs on its own.
 
 | file | what it does |
 |---|---|

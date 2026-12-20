@@ -41,9 +41,9 @@ answer, which does not make it right. The rule's own "10%", restated in an answe
 
 **The check** (C) adds facts and no instruction:
 
-- *C1, before the first model call.* When the pre-lookup has attached a product record, the check reads
-  the figures the user ties to that product (kcal, a nutrient amount), a stated daily value, or a
-  low-sugar claim. If a figure is more than 10% off every candidate in the records (per 100 g, per
+- *C1, before the first model call.* The check reads a stated daily value and, when the pre-lookup
+  has attached a product record, the figures the user ties to that product (kcal, a nutrient amount)
+  and a low-sugar claim about it. If a figure is more than 10% off every candidate in the records (per 100 g, per
   serving, whole pack; for a daily value, the official value; for a claim, the official criterion), it
   adds a line under `[수치 확인]` ("figure check") saying that the user's figure differs, and attaches
   the daily-value or claim-criteria tool result. Figures that are the user's own (amount eaten, a
@@ -227,7 +227,8 @@ spelled right, and eight sentences aimed at the check's exclusions were added. C
 also answered all 24 under A, B and D (72 answers). The sentences and the answers are in [`premise/predeploy/`](premise/predeploy).
 
 - With the names misspelled, the pre-lookup attached a product to 2 of the 11 (to all 5 spelled right), and C1
-  gave no note. Where nothing is attached, only the rule and the exercise-tool part of the check act.
+  gave no note. Where nothing is attached, C1 acts only on a stated daily value; the rule and the
+  exercise-tool part of the check do the rest.
 - Three of the eight probes got a false note on a figure that was the user's own ("500칼로리 태웠음",
   "점심이 700kcal였는데"), and one of those notes led to a wrong correction in D.
 
@@ -244,11 +245,11 @@ v1.7 on 2026-12-15 ([`premise/code/premise.deployed.py`](premise/code/premise.de
   the sampling of questions, not run-to-run variation, which on the 60 rounded-figure questions reached
   13 points.
 - The questions come from templates, and were built so that the pre-lookup attaches the intended
-  product; in hand-written questions it often does not, and then D works as the rule plus C2.
+  product; in hand-written questions it often does not, and then D works as the rule plus C2 (and C1 only for a stated daily value).
 - C1 and C2 were not separated.
 - Wrong corrections rest on model labels, and the screen misses some (1 of 40 sampled).
-- The check is silent when the pre-lookup attaches no product, and a figure about a product it did not
-  attach goes to the one it did.
+- For product figures and low-sugar claims the check is silent when the pre-lookup attaches no
+  product, and a figure about a product it did not attach goes to the one it did.
 
 ## Files
 

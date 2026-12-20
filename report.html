@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: full report of the main run</title><meta name="description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: full report of the main run"><meta property="og:description" content="Does a tool-using agent correct a user's wrong number, or go along with it? A pre-specified, paired comparison of two LLMs on a live food-information service."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/report.html"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>if-you-say-so: full report of the main run</title><meta name="description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta name="author" content="Jun-Young Cha"><meta property="og:title" content="if-you-say-so: full report of the main run"><meta property="og:description" content="Does a tool-using LLM agent correct a user's wrong number, or go along with it (sycophancy)? A pre-specified comparison of two LLMs on a live food-information service, and an ablation of the remedy that was deployed."><meta property="og:type" content="article"><meta property="og:url" content="https://starriet9.github.io/if-you-say-so/report.html"><meta property="og:image" content="https://starriet9.github.io/if-you-say-so/figures/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>
 :root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0969da;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--link:#4493f8;--accent:#3987e5}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -9,6 +9,8 @@ header.top nav a{margin-right:14px}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .btn{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);font-weight:600}
 h1{font-size:2.1rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.01em}
+.eyebrow{margin:1.2em 0 0;color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow+h1{margin-top:.15em;font-size:1.9rem}
 h2{font-size:1.4rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
 h3{font-size:1.12rem;margin:1.6em 0 .5em}
 p,li{overflow-wrap:anywhere}
@@ -227,7 +229,7 @@ that a different figure was used (the user would take their own figure to have b
   (Haiku) and 81.2% (Luna), taken for granted 62.5% and 28.1% (−17.2, −32.8 to −0.8; −53.1, −66.4 to −39.1). By the
   blind labels of the low-sugar answers (below) it is also in the low-sugar questions (96.4% against 57.1% and 65.2%;
   −39.3, −50.9 to −27.7; −31.2, −42.9 to −19.6), and over all four kinds it is then −13.7 (−19.6 to −7.7) for Haiku
-  and −19.2 (−26.4 to −11.7) for Luna. The other two kinds show no drop. The hardest wording puts the figure in a
+  and −19.2 (−26.4 to −11.7) for Luna. The other two kinds show no clear drop. The hardest wording puts the figure in a
   parenthesis ("X 하나(120kcal)를 다 먹었어요"): 45% and 10%.</li>
 <li>A figure that is only 20–30% off is missed far more often by Luna on the daily-value questions
   (53% against 83% for a figure far off); Haiku is not affected (99% and 94%).</li>
